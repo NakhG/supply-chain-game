@@ -1,0 +1,159 @@
+// Supply Chain: pick a player (health system, GPO or distributor), face five situations drawn from that
+// player's set, and choose a move. Money is the score. Heat is a risk gauge: moves that burn goodwill fill it,
+// a full gauge breaks a relationship and costs money, and red-line moves (legal or patient-safety) cost money at once.
+// Content: data/players.json and data/bank_*.json, checked by scripts/check_game_bank.py.
+
+const ROUNDS = 5;
+const HEAT_MAX = 4;                                   // a full gauge breaks the relationship
+const HEAT = { "-2": 3, "-1": 2, "0": 0, "1": 0, "2": -1 }; // heat added by a move's trust score
+const OVERHEAT_COST = 4, REDLINE_COST = 6, RENEWAL_COST = 1; // money lost per event, and per point of heat left at the end
+const PLAYBOOK = "https://nakhg.github.io/hospital-cards/#/playbook";
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) n.append(kid);
+  return n;
+};
+const sign = (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// The best move makes the most money without burning goodwill; ties go to the move that builds more. Same rule as the checker.
+const best = (s) => s.options.reduce((b, o, i, a) => {
+  if (o.trust < 0) return b;
+  if (b < 0) return i;
+  const x = a[b];
+  return o.margin > x.margin || (o.margin === x.margin && o.trust > x.trust) ? i : b;
+}, -1);
+
+async function load() {
+  const get = (f, empty = []) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
+  const players = await get("players.json", {});
+  const banks = (await Promise.all(players.players.flatMap((p) => [get(`bank_${p.id}_a.json`), get(`bank_${p.id}_b.json`), get(`y2032/bank_${p.id}.json`)]))).flat();
+  return { ...players, banks, trends: await get("y2032/trends.json", {}) };
+}
+
+// Five situations, each from a different play, in random order.
+function deal(D, role, year) {
+  const byPlay = {};
+  for (const s of shuffle(D.banks.filter((s) => s.role === role && (s.year || 2027) === year))) (byPlay[s.play] ||= []).push(s);
+  return shuffle(Object.keys(byPlay)).slice(0, ROUNDS).map((p) => byPlay[p][0]);
+}
+
+function status(st) {
+  return el("div", { class: "g-status" },
+    el("div", { class: "g-money" }, el("small", {}, "Money"), sign(st.money)),
+    el("div", { class: `g-heat${st.heat >= HEAT_MAX - 1 ? " hot" : ""}`, title: `Heat ${st.heat} of ${HEAT_MAX}` },
+      el("small", {}, "Heat"), ...Array.from({ length: HEAT_MAX }, (_, k) => el("span", { class: `g-cell${k < st.heat ? " on" : ""}` }))),
+    el("span", { class: "muted small" }, `Situation ${Math.min(st.i + 1, st.hand.length)} of ${st.hand.length}`));
+}
+
+function verdict(st) {
+  const par = st.hand.reduce((a, s) => a + s.options[best(s)].margin, 0);
+  if (st.redlines) return ["You crossed a line, and it cost more than it earned.", "Legal and patient-safety lines are not part of the negotiation. Everything else is."];
+  if (st.overheats) return ["You ran too hot.", "Each hard move was defensible on its own. Together they broke a relationship you needed, and that cost more than the moves made."];
+  if (st.money >= par) return ["You played it like a veteran.", "You took the money that was there and kept the relationship working, which is the job."];
+  if (st.burned === 0 && st.money < par - 2) return ["Nobody is upset, and you left money on the table.", "Goodwill keeps the gauge cool, but it does not pay the bills. Look below for the harder moves that were safe to make."];
+  return ["Solid, with money left on the table.", "Look below at the situations where the best move differed from yours."];
+}
+
+const app = document.getElementById("app");
+const D = await load();
+const P = Object.fromEntries(D.players.map((p) => [p.id, p]));
+const playOf = (role, id) => P[role].plays.find((x) => x.id === id);
+let year = location.hash === "#2032" ? 2032 : 2027;
+
+function pick() {
+  app.replaceChildren(el("article", {},
+    el("p", { class: "eyebrow" }, "Three players, one pile of money"),
+    el("h1", {}, "A hospital, its purchasing group and its distributor each try to keep more of the same supply dollar. Pick a side and make as much money as you can without letting the relationship overheat"),
+    el("div", { class: "g-years" }, ...[2027, 2032].map((y) => el("button", { class: `g-year${y === year ? " on" : ""}`, onclick: () => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); pick(); } }, y === 2027 ? "Play in 2027" : "Play in 2032"))),
+    year === 2032 ? el("p", { class: "g-goal" }, el("strong", {}, "2032 edition. "), "The same game five years on, if today's trends come to pass: surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
+    el("p", { class: "deck" }, `You get ${ROUNDS} situations drawn at random from the ${year} set for your player. Choose a move in each.`),
+    el("ul", { class: "rules" },
+      el("li", { class: "r-money" }, D.rules.money),
+      el("li", { class: "r-heat" }, D.rules.heat, " ", D.rules.renewal),
+      el("li", { class: "r-red" }, D.rules.redline)),
+    el("div", { class: "g-roles" }, ...D.players.map((p) =>
+      el("button", { class: "g-role", onclick: () => start(p.id) },
+        el("p", { class: "eyebrow" }, `e.g. ${p.example}`),
+        el("h3", {}, p.name),
+        el("p", {}, p.what),
+        el("p", { class: "g-goal" }, el("strong", {}, "Your goal: "), p.goal),
+        el("span", { class: "more" }, `Play as ${p.name.split(" (")[0].toLowerCase()} →`)))),
+    el("p", { class: "muted small" }, "Situations are illustrative, written from practitioners' experience and reviewed for accuracy; the numbers in them are examples, not data. Companies named above are examples of each type, not characters in the game. ",
+      el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "The playbook behind the game →"))));
+}
+
+function start(role) {
+  play({ role, year, hand: deal(D, role, year), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
+  window.scrollTo(0, 0);
+}
+
+function play(st) {
+  const s = st.hand[st.i], order = shuffle(s.options.map((_, i) => i)), b = best(s);
+  const card = el("section", { class: "panel g-sit" },
+    el("p", { class: "eyebrow" }, `${P[st.role].name} · ${playOf(st.role, s.play).name}`),
+    el("h2", {}, s.title), el("p", {}, s.situation),
+    el("div", { class: "g-opts" }, ...order.map((i) => el("button", { class: "g-opt", onclick: () => choose(i) }, s.options[i].text))));
+
+  const choose = (i) => {
+    const o = s.options[i], pl = playOf(st.role, s.play), isBest = i === b;
+    const dh = o.redline ? 0 : HEAT[String(o.trust)];
+    let event = null;
+    st.money += o.margin;
+    if (o.trust < 0) st.burned++;
+    if (o.redline) {
+      st.money -= REDLINE_COST; st.redlines++; st.heat = 0;
+      event = el("div", { class: "g-event" }, el("strong", {}, `Red line, money −${REDLINE_COST}. `), D.redline_event);
+    } else {
+      st.heat = Math.max(0, st.heat + dh);
+      if (st.heat >= HEAT_MAX) {
+        st.money -= OVERHEAT_COST; st.overheats++; st.heat = 0;
+        event = el("div", { class: "g-event" }, el("strong", {}, `Overheated, money −${OVERHEAT_COST}. `), P[st.role].overheat);
+      }
+    }
+    st.log.push({ s, i, b, event: !!event });
+    card.querySelectorAll(".g-opt").forEach((btn, k) => { btn.disabled = true; const idx = order[k]; btn.classList.toggle("chosen", idx === i); btn.classList.toggle("best", idx === b); });
+    const last = st.i + 1 >= st.hand.length;
+    card.append(el("div", { class: `g-result${isBest ? " good" : ""}` },
+      el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Money ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}. `), o.why),
+      isBest ? null : el("p", {}, el("strong", {}, `Best move: ${s.options[b].text} `), s.options[b].why),
+      el("p", { class: "muted small" }, el("strong", {}, `The play: ${pl.name}. `), pl.summary),
+      s.trend && D.trends[s.trend] ? el("p", { class: "muted small" }, el("strong", {}, "The 2032 trend: "), D.trends[s.trend], ".") : null,
+      event,
+      el("button", { class: "g-next", onclick: () => { st.i++; last ? end(st) : play(st); window.scrollTo(0, 0); } }, last ? "See how you did →" : "Next situation →")));
+    app.querySelector(".g-status").replaceWith(status(st));
+  };
+
+  app.replaceChildren(el("article", {},
+    el("p", { class: "eyebrow" }, `Playing as ${P[st.role].name} · ${st.year}`),
+    el("p", { class: "g-goal" }, el("strong", {}, "Goal: "), P[st.role].goal),
+    status(st), card));
+}
+
+function end(st) {
+  const renewal = st.heat * RENEWAL_COST;
+  st.money -= renewal;
+  const [head, sub] = verdict(st);
+  app.replaceChildren(el("article", {},
+    el("p", { class: "eyebrow" }, `${P[st.role].name} · ${st.year} · final score`),
+    el("h1", {}, head), el("p", { class: "deck" }, sub),
+    status({ ...st, i: st.hand.length - 1 }),
+    renewal ? el("p", { class: "muted small" }, `Heat left on the gauge came due at renewal: money −${renewal}.`) : null,
+    el("ol", { class: "g-log" }, ...st.log.map(({ s, i, b }) => {
+      const pl = playOf(st.role, s.play);
+      return el("li", {}, el("strong", {}, `${s.title}. `), i === b ? "You found the best move. " : `Best move: ${s.options[b].text} `,
+        el("span", { class: "muted" }, `The play: ${pl.name}. ${pl.summary}`));
+    })),
+    el("div", { class: "g-again" },
+      el("button", { class: "g-next", onclick: () => start(st.role) }, "Play again with new situations"),
+      el("button", { class: "g-next alt", onclick: pick }, "Switch player or year")),
+    el("p", { class: "muted small" }, el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "Read the playbook behind the game →"))));
+}
+
+pick();
