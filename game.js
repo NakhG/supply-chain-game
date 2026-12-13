@@ -1,5 +1,5 @@
 // Supply Chain: pick a player (health system, GPO or distributor), face five situations drawn from that
-// player's set, and choose a move. Money is the score. Heat is a risk gauge: moves that burn goodwill fill it,
+// player's set, and choose a move. Margin is the score. Heat is a risk gauge: moves that burn goodwill fill it,
 // a full gauge breaks a relationship and costs money, and red-line moves (legal or patient-safety) cost money at once.
 // Content: data/players.json and data/bank_*.json, checked by scripts/check_game_bank.py.
 
@@ -46,7 +46,7 @@ function deal(D, role, year) {
 
 function status(st) {
   return el("div", { class: "g-status" },
-    el("div", { class: "g-money" }, el("small", {}, "Money"), sign(st.money)),
+    el("div", { class: "g-money" }, el("small", {}, "Margin"), sign(st.money)),
     el("div", { class: `g-heat${st.heat >= HEAT_MAX - 1 ? " hot" : ""}`, title: `Heat ${st.heat} of ${HEAT_MAX}` },
       el("small", {}, "Heat"), ...Array.from({ length: HEAT_MAX }, (_, k) => el("span", { class: `g-cell${k < st.heat ? " on" : ""}` }))),
     el("span", { class: "muted small" }, `Situation ${Math.min(st.i + 1, st.hand.length)} of ${st.hand.length}`));
@@ -56,9 +56,9 @@ function verdict(st) {
   const par = st.hand.reduce((a, s) => a + s.options[best(s)].margin, 0);
   if (st.redlines) return ["You crossed a line, and it cost more than it earned.", "Legal and patient-safety lines are not part of the negotiation. Everything else is."];
   if (st.overheats) return ["You ran too hot.", "Each hard move was defensible on its own. Together they broke a relationship you needed, and that cost more than the moves made."];
-  if (st.money >= par) return ["You played it like a veteran.", "You took the money that was there and kept the relationship working, which is the job."];
-  if (st.burned === 0 && st.money < par - 2) return ["Nobody is upset, and you left money on the table.", "Goodwill keeps the gauge cool, but it does not pay the bills. Look below for the harder moves that were safe to make."];
-  return ["Solid, with money left on the table.", "Look below at the situations where the best move differed from yours."];
+  if (st.money >= par) return ["You played it like a veteran.", "You took the margin that was there and kept the relationship working, which is the job."];
+  if (st.burned === 0 && st.money < par - 2) return ["Nobody is upset, and you left margin on the table.", "Goodwill keeps the gauge cool, but it does not pay the bills. Look below for the harder moves that were safe to make."];
+  return ["Solid, with margin left on the table.", "Look below at the situations where the best move differed from yours."];
 }
 
 const app = document.getElementById("app");
@@ -69,8 +69,8 @@ let year = location.hash === "#2032" ? 2032 : 2027;
 
 function pick() {
   app.replaceChildren(el("article", {},
-    el("p", { class: "eyebrow" }, "Three players, one pile of money"),
-    el("h1", {}, "A hospital, its purchasing group and its distributor each try to keep more of the same supply dollar. Pick a side and make as much money as you can without letting the relationship overheat"),
+    el("p", { class: "eyebrow" }, "Three players, one supply dollar"),
+    el("h1", {}, "A hospital, its purchasing group and its distributor each try to keep more of the same supply dollar. Pick a side and build as much margin as you can without letting the relationship overheat"),
     el("div", { class: "g-years" }, ...[2027, 2032].map((y) => el("button", { class: `g-year${y === year ? " on" : ""}`, onclick: () => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); pick(); } }, y === 2027 ? "Play in 2027" : "Play in 2032"))),
     year === 2032 ? el("p", { class: "g-goal" }, el("strong", {}, "2032 edition. "), "The same game five years on, if today's trends come to pass: surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
     el("p", { class: "deck" }, `You get ${ROUNDS} situations drawn at random from the ${year} set for your player. Choose a move in each.`),
@@ -109,19 +109,19 @@ function play(st) {
     if (o.trust < 0) st.burned++;
     if (o.redline) {
       st.money -= REDLINE_COST; st.redlines++; st.heat = 0;
-      event = el("div", { class: "g-event" }, el("strong", {}, `Red line, money −${REDLINE_COST}. `), D.redline_event);
+      event = el("div", { class: "g-event" }, el("strong", {}, `Red line, margin −${REDLINE_COST}. `), D.redline_event);
     } else {
       st.heat = Math.max(0, st.heat + dh);
       if (st.heat >= HEAT_MAX) {
         st.money -= OVERHEAT_COST; st.overheats++; st.heat = 0;
-        event = el("div", { class: "g-event" }, el("strong", {}, `Overheated, money −${OVERHEAT_COST}. `), P[st.role].overheat);
+        event = el("div", { class: "g-event" }, el("strong", {}, `Overheated, margin −${OVERHEAT_COST}. `), P[st.role].overheat);
       }
     }
     st.log.push({ s, i, b, event: !!event });
     card.querySelectorAll(".g-opt").forEach((btn, k) => { btn.disabled = true; const idx = order[k]; btn.classList.toggle("chosen", idx === i); btn.classList.toggle("best", idx === b); });
     const last = st.i + 1 >= st.hand.length;
     card.append(el("div", { class: `g-result${isBest ? " good" : ""}` },
-      el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Money ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}. `), o.why),
+      el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Margin ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}. `), o.why),
       isBest ? null : el("p", {}, el("strong", {}, `Best move: ${s.options[b].text} `), s.options[b].why),
       el("p", { class: "muted small" }, el("strong", {}, `The play: ${pl.name}. `), pl.summary),
       s.trend && D.trends[s.trend] ? el("p", { class: "muted small" }, el("strong", {}, "The 2032 trend: "), D.trends[s.trend], ".") : null,
@@ -144,7 +144,7 @@ function end(st) {
     el("p", { class: "eyebrow" }, `${P[st.role].name} · ${st.year} · final score`),
     el("h1", {}, head), el("p", { class: "deck" }, sub),
     status({ ...st, i: st.hand.length - 1 }),
-    renewal ? el("p", { class: "muted small" }, `Heat left on the gauge came due at renewal: money −${renewal}.`) : null,
+    renewal ? el("p", { class: "muted small" }, `Heat left on the gauge came due at renewal: margin −${renewal}.`) : null,
     el("ol", { class: "g-log" }, ...st.log.map(({ s, i, b }) => {
       const pl = playOf(st.role, s.play);
       return el("li", {}, el("strong", {}, `${s.title}. `), i === b ? "You found the best move. " : `Best move: ${s.options[b].text} `,

@@ -2,11 +2,11 @@
 
 A browser game about who keeps the hospital supply dollar. Play a health system, a group purchasing organization (GPO) or a distributor. Each round deals five situations from that player's set, drawn at random, and you choose a move in each.
 
-- **Money is the score.** Each move adds to or takes from your margin.
-- **Heat is the risk.** Moves that burn goodwill with customers, surgeons, members or regulators fill a gauge. A full gauge breaks a relationship and costs money; heat left at the end comes due at renewal.
-- **Red lines cost money at once.** A few moves cross a legal or patient-safety line.
+- **Margin is the score.** Each move adds to or takes from your organization's margin: cost taken out per case for a health system, net fees for a GPO, gross margin after cost to serve for a distributor.
+- **Heat is the risk.** Moves that burn goodwill with customers, surgeons, members or regulators fill a gauge. A full gauge breaks a relationship and costs margin; heat left at the end comes due at renewal.
+- **Red lines cost margin at once.** A few moves cross a legal or patient-safety line.
 
-The best move in each situation is the one that makes the most money without burning goodwill. In simulation, always taking the kindest move scores about 3.5 a round, the best move about 5.9, and always taking the most money about 0.3, because it overheats 93% of the time.
+The best move in each situation is the one that earns the most margin without burning goodwill. In simulation, always taking the kindest move scores about 3.5 a round, the best move about 5.9, and always taking the most margin about 0.3, because it overheats 93% of the time.
 
 There are two editions: **2027**, today's market, and **2032**, the same game if current trends come to pass (surgery leaving the hospital, bundled payments, tariffs and nearshoring, AI purchasing agents, tracked implants).
 

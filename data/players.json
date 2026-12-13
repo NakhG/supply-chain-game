@@ -212,10 +212,10 @@
   }
  ],
  "rules": {
-  "money": "Money is your score: what each move adds to your margin this year and next.",
-  "heat": "Heat is the goodwill a move burns with customers, surgeons, members or regulators. You can survive a little, but it rarely pays for itself: let the gauge fill and the relationship breaks, which costs money. Moves that build goodwill cool it down.",
-  "redline": "A few moves cross a legal or patient-safety line. Those cost money at once, whatever they earned.",
-  "renewal": "Heat still on the gauge at the end comes due at renewal and costs money too."
+  "money": "Margin is your score: what each move adds to your organization's margin this year and next. For a health system that is cost taken out per case; for a GPO, fees net of what it returns to members; for a distributor, gross margin after the cost to serve.",
+  "heat": "Heat is the goodwill a move burns with customers, surgeons, members or regulators. You can survive a little, but it rarely pays for itself: let the gauge fill and the relationship breaks, which costs margin. Moves that build goodwill cool it down.",
+  "redline": "A few moves cross a legal or patient-safety line. Those cost margin at once, whatever they earned.",
+  "renewal": "Heat still on the gauge at the end comes due at renewal and costs margin too."
  },
  "redline_event": "It surfaced in an audit, a lawsuit or the press. The fine, the refunds and the lost business cost more than the move earned."
 }
