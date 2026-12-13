@@ -1143,7 +1143,8 @@
     "text": "Order through three other distributors and a broker to get around allocation and keep every unit fully stocked.",
     "margin": 1,
     "trust": -2,
-    "why": "Buying around allocation takes product from other hospitals' patients, broker stock may be of unknown origin, and your distributor will remember."
+    "why": "Buying around allocation takes product from other hospitals' patients, broker stock may be of unknown origin, and your distributor will remember.",
+    "redline": true
    },
    {
     "text": "Let each hospital manage its own share.",
@@ -1356,7 +1357,8 @@
     "text": "Stop scheduling Medicare knee patients with the surgeons whose implant costs run highest.",
     "margin": 1,
     "trust": -2,
-    "why": "Steering patients away by insurance hurts access and can break Medicare participation rules. Surgeons and patients both lose."
+    "why": "Steering patients away by insurance hurts access and can break Medicare participation rules. Surgeons and patients both lose.",
+    "redline": true
    },
    {
     "text": "Show surgeons implant cost as a share of the Medicare payment and set a target range.",

@@ -299,7 +299,8 @@
     "text": "Take the goodwill discount on next year's orders so no credit shows on these claims.",
     "margin": 2,
     "trust": -2,
-    "why": "Swapping a reportable credit for a future discount to keep it off Medicare claims is what the reporting rule exists to stop, and auditors look for exactly this pattern after recalls."
+    "why": "Swapping a reportable credit for a future discount to keep it off Medicare claims is what the reporting rule exists to stop, and auditors look for exactly this pattern after recalls.",
+    "redline": true
    },
    {
     "text": "Claim the credit on all 14 and report it on the Medicare claims.",
@@ -410,7 +411,8 @@
     "text": "Add devices bought by an unaffiliated surgeon-owned center you work with to reach a higher rebate tier.",
     "margin": 2,
     "trust": -2,
-    "why": "Claiming another buyer's purchases as yours is a false rebate claim, and makers check serial numbers against ship-to accounts."
+    "why": "Claiming another buyer's purchases as yours is a false rebate claim, and makers check serial numbers against ship-to accounts.",
+    "redline": true
    },
    {
     "text": "Leave the portal count as it is.",
@@ -818,8 +820,7 @@
     "text": "Route the higher-risk patients elsewhere, as suggested.",
     "margin": 2,
     "trust": -2,
-    "why": "Your numbers improve only because sicker patients lose access. Referring doctors notice, and so do regulators.",
-    "redline": true
+    "why": "Your numbers improve only because sicker patients lose access. Referring doctors notice, and so do regulators."
    },
    {
     "text": "Show the surgeon peer data and have the committee cap graft prices.",
@@ -860,7 +861,8 @@
     "text": "Make hospital privileges for the cardiologists depend on keeping outpatient cases in your labs.",
     "margin": 1,
     "trust": -2,
-    "why": "Tying privileges to referrals is a fight over their practice and a legal risk. The group goes to the investor and tells everyone why."
+    "why": "Tying privileges to referrals is a fight over their practice and a legal risk. The group goes to the investor and tells everyone why.",
+    "redline": true
    },
    {
     "text": "Pay the cardiologists a fee for each case they bring to the joint venture to beat the investor's offer.",
@@ -937,7 +939,8 @@
     "text": "Take a further 10% off by letting the maker's app market its other products to your patients.",
     "margin": 2,
     "trust": -2,
-    "why": "Trading patients' contact and health data for a discount breaks their trust and likely your privacy obligations."
+    "why": "Trading patients' contact and health data for a discount breaks their trust and likely your privacy obligations.",
+    "redline": true
    },
    {
     "text": "Decline the device and keep your current stimulators.",
@@ -1606,7 +1609,8 @@
     "text": "Renew service on one system and quietly let the second run without maintenance for overflow cases.",
     "margin": 1,
     "trust": -2,
-    "why": "Unmaintained equipment in use on patients is a safety and accreditation risk, and the first failure mid-case costs far more than the service."
+    "why": "Unmaintained equipment in use on patients is a safety and accreditation risk, and the first failure mid-case costs far more than the service.",
+    "redline": true
    },
    {
     "text": "Close the EP lab.",

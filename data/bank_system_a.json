@@ -115,7 +115,8 @@
     "text": "Ask the rep (the vendor's salesperson) to swap the credits for free disposables for the cardiology lab, kept off the books.",
     "margin": 1,
     "trust": -2,
-    "why": "Goods taken off the books break your own accounting rules and can look like a gift tied to future purchases. Auditors and compliance would both object."
+    "why": "Goods taken off the books break your own accounting rules and can look like a gift tied to future purchases. Auditors and compliance would both object.",
+    "redline": true
    },
    {
     "text": "Ask for a refund check through the vendor's 90-day process, which keeps the credits separate from your normal invoice payments.",
@@ -756,7 +757,8 @@
     "text": "Take the product credit and leave it off your purchase records, so departments see the items as free.",
     "margin": 2,
     "trust": -2,
-    "why": "Unrecorded discounts break the rules that protect supplier discounts and can misstate costs you report to Medicare."
+    "why": "Unrecorded discounts break the rules that protect supplier discounts and can misstate costs you report to Medicare.",
+    "redline": true
    }
   ]
  },
@@ -1242,8 +1244,7 @@
     "text": "Keep converting, since the own brand still looks slightly cheaper per patient on paper.",
     "margin": 1,
     "trust": -2,
-    "why": "The paper saving is a few cents a patient, while cracked lids spill fluid that can spread infection and nurses stop trusting the next conversion.",
-    "redline": true
+    "why": "The paper saving is a few cents a patient, while cracked lids spill fluid that can spread infection and nurses stop trusting the next conversion."
    },
    {
     "text": "Ban all own-brand products from the distributor across the system.",
@@ -1276,7 +1277,8 @@
     "text": "Ask the distributor to pass part of its incentives from the syringe maker to you, off the invoice.",
     "margin": 2,
     "trust": -2,
-    "why": "Side payments off the invoice can break the rules that protect supplier discounts."
+    "why": "Side payments off the invoice can break the rules that protect supplier discounts.",
+    "redline": true
    },
    {
     "text": "Have the distributor reset the defaults to contract items and credit the price difference.",
@@ -1414,7 +1416,8 @@
     "text": "Switch to the rival this quarter and skip the lab's validation runs to meet the budget date.",
     "margin": 2,
     "trust": -2,
-    "why": "Skipping validation risks wrong results for patients."
+    "why": "Skipping validation risks wrong results for patients.",
+    "redline": true
    },
    {
     "text": "Bid both on five-year total cost, and switch only after your lab validates the rival.",

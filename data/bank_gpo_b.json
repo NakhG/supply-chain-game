@@ -208,7 +208,8 @@
     "text": "Ask the distributor to pay you an administrative fee (the fee a supplier pays a GPO on members' purchases) on its private-label dressing sales to that member.",
     "margin": 2,
     "trust": -2,
-    "why": "A fee outside a written, disclosed agreement falls outside the legal protection for GPO fees, and it rewards the swap the member never approved."
+    "why": "A fee outside a written, disclosed agreement falls outside the legal protection for GPO fees, and it rewards the swap the member never approved.",
+    "redline": true
    },
    {
     "text": "Tell the distributor to end the swap within 30 days and credit the member any price difference since supply returned.",
@@ -280,7 +281,8 @@
     "text": "Ask the maker to pay the rebate to your GPO instead, so it can flow back through share-backs (the part of supplier fees a GPO returns to members).",
     "margin": 1,
     "trust": -2,
-    "why": "Money meant for members becomes a payment to you outside your written fee terms, which the legal protection for GPO fees does not cover, and members get less than the maker offered."
+    "why": "Money meant for members becomes a payment to you outside your written fee terms, which the legal protection for GPO fees does not cover, and members get less than the maker offered.",
+    "redline": true
    },
    {
     "text": "Send members the rebate offer beside each awarded catheter's cost per use, and suggest a nurse trial before any switch.",
@@ -433,8 +435,7 @@
     "text": "Let the orders flow; fees are up.",
     "margin": 1,
     "trust": -2,
-    "why": "Hoarders sit on stock while other hospitals cannot test patients for infection. Members blame the GPO that watched.",
-    "redline": true
+    "why": "Hoarders sit on stock while other hospitals cannot test patients for infection. Members blame the GPO that watched."
    },
    {
     "text": "Set up a member exchange so hospitals with surplus can pass bottles at cost to those that are short.",
@@ -1290,8 +1291,7 @@
     "text": "Add it to the contract for its volume.",
     "margin": 2,
     "trust": -2,
-    "why": "A GPO award gives cover to an arrangement regulators have flagged. Members' legal teams will object.",
-    "redline": true
+    "why": "A GPO award gives cover to an arrangement regulators have flagged. Members' legal teams will object."
    },
    {
     "text": "Add it but require it to disclose its surgeon owners to members.",

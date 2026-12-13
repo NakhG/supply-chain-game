@@ -213,7 +213,7 @@
  ],
  "rules": {
   "money": "Money is your score: what each move adds to your margin this year and next.",
-  "heat": "Heat is the goodwill a move burns with customers, surgeons, members or regulators. Some heat is normal in a hard negotiation. Let the gauge fill and the relationship breaks, which costs money. Moves that build goodwill cool it down.",
+  "heat": "Heat is the goodwill a move burns with customers, surgeons, members or regulators. You can survive a little, but it rarely pays for itself: let the gauge fill and the relationship breaks, which costs money. Moves that build goodwill cool it down.",
   "redline": "A few moves cross a legal or patient-safety line. Those cost money at once, whatever they earned.",
   "renewal": "Heat still on the gauge at the end comes due at renewal and costs money too."
  },

@@ -1039,7 +1039,8 @@
     "text": "Keep filing the nursing home chargebacks as before, since the maker has never objected to them.",
     "margin": 2,
     "trust": -2,
-    "why": "Continuing claims you know are ineligible turns a mistake into a deliberate one, and maker audits look back years."
+    "why": "Continuing claims you know are ineligible turns a mistake into a deliberate one, and maker audits look back years.",
+    "redline": true
    },
    {
     "text": "Stop filing them going forward and say nothing about the past.",

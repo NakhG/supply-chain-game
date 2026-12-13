@@ -29,6 +29,7 @@ for f in sorted(G.glob("bank_*.json")) + sorted(G.glob("y2032/bank_*.json")):
             b = tot.index(max(tot)); best_pos[(len(o), b)] += 1
             if o[b]["trust"] < 0: e("best option loses trust")
         if not any(x["margin"] > 0 and x["trust"] < 0 for x in o): e("no tempting option")
+        if any(x.get("redline") and x["trust"] != -2 for x in o): e("redline on an option that is not trust -2")
         text = " ".join([s.get("title", ""), s.get("situation", "")] + [x.get("text", "") + " " + x.get("why", "") for x in o])
         if bad.search(text): e(f"style: {bad.search(text).group(0)!r}")
         if names.search(text): e(f"names a company: {names.search(text).group(0)}")

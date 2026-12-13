@@ -227,7 +227,8 @@
     "text": "Keep claiming until the maker finishes its audit.",
     "margin": 1,
     "trust": -2,
-    "why": "Every new claim after the warning adds to what you will repay with penalties. The maker will also question your other chargebacks."
+    "why": "Every new claim after the warning adds to what you will repay with penalties. The maker will also question your other chargebacks.",
+    "redline": true
    },
    {
     "text": "Pause the chargebacks, tell the system, and fix the center's contract.",
@@ -692,7 +693,8 @@
     "text": "Take the fee and have reps recommend the maker's system, which is a strong product the centers might well have chosen anyway.",
     "margin": 2,
     "trust": -2,
-    "why": "Centers trust your reps as neutral, and the steer would be paid for in secret. When a center learns why its rep pushed one system, you lose every center in that group."
+    "why": "Centers trust your reps as neutral, and the steer would be paid for in secret. When a center learns why its rep pushed one system, you lose every center in that group.",
+    "redline": true
    },
    {
     "text": "Decline the steering fee and sell the maker a disclosed delivery service, since the centers rely on your reps.",
@@ -808,8 +810,7 @@
     "text": "Bid labor at cost to win, and earn your margin through the instrument repair markup, which is within the contract's terms.",
     "margin": 2,
     "trust": -2,
-    "why": "Hidden markups in a service you run are found the first time someone compares repair invoices. Then the whole contract looks rigged.",
-    "redline": true
+    "why": "Hidden markups in a service you run are found the first time someone compares repair invoices. Then the whole contract looks rigged."
    },
    {
     "text": "Decline to bid and stay out of staffing, which is outside your expertise.",
@@ -1094,7 +1095,8 @@
     "text": "Share the weekly list with your home care team.",
     "margin": 2,
     "trust": -2,
-    "why": "Patient information given to you for delivery belongs to that purpose. Using it to market against your customer breaks privacy rules and the contract."
+    "why": "Patient information given to you for delivery belongs to that purpose. Using it to market against your customer breaks privacy rules and the contract.",
+    "redline": true
    },
    {
     "text": "Share only zip code counts with the home care team.",
@@ -1205,7 +1207,8 @@
     "text": "Buy at the high price with the exclusive contract.",
     "margin": 2,
     "trust": -2,
-    "why": "Paying surgeon owners above value tied to business you receive invites legal trouble and angers the hospital customer."
+    "why": "Paying surgeon owners above value tied to business you receive invites legal trouble and angers the hospital customer.",
+    "redline": true
    }
   ]
  },
@@ -1402,7 +1405,8 @@
     "text": "Accept the shorter cycle to keep kits flowing.",
     "margin": 2,
     "trust": -2,
-    "why": "Gas residue on products that touch patients is a safety risk. A recall and the headlines would cost far more than a month of short supply."
+    "why": "Gas residue on products that touch patients is a safety risk. A recall and the headlines would cost far more than a month of short supply.",
+    "redline": true
    },
    {
     "text": "Accept the shorter cycle only on kits for low-risk procedures.",

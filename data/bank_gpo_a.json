@@ -669,7 +669,8 @@
     "text": "Pay share-backs as credits toward your consulting services, so there is no cash to book.",
     "margin": 2,
     "trust": -2,
-    "why": "It boosts your consulting revenue but hides the payment's nature, and members still have to report the value. It creates the problem it claims to solve."
+    "why": "It boosts your consulting revenue but hides the payment's nature, and members still have to report the value. It creates the problem it claims to solve.",
+    "redline": true
    }
   ]
  },
@@ -1111,8 +1112,7 @@
     "text": "Let the director take part and vote as usual, bringing his industry insight to the board.",
     "margin": 1,
     "trust": -2,
-    "why": "His knowledge may be real, but members and regulators will see a supplier executive voting on a policy that helps his company.",
-    "redline": true
+    "why": "His knowledge may be real, but members and regulators will see a supplier executive voting on a policy that helps his company."
    },
    {
     "text": "Have the director recuse and record it in the minutes.",
@@ -1151,8 +1151,7 @@
     "text": "Tell members the reps misspoke and leave it there.",
     "margin": 1,
     "trust": -2,
-    "why": "Calling a false claim a slip, with no fix, makes members wonder what else your reps say.",
-    "redline": true
+    "why": "Calling a false claim a slip, with no fix, makes members wonder what else your reps say."
    },
    {
     "text": "Correct the claim in writing, coach the reps, claw back bonuses won with false claims, and keep the plan.",
@@ -1467,8 +1466,7 @@
     "text": "Push back that member data is confidential.",
     "margin": 0,
     "trust": -2,
-    "why": "The safe harbor already requires this disclosure, and resisting it makes a routine request look like a problem.",
-    "redline": true
+    "why": "The safe harbor already requires this disclosure, and resisting it makes a routine request look like a problem."
    },
    {
     "text": "Have counsel confirm the scope of the request, then provide the data promptly.",

@@ -458,7 +458,8 @@
     "text": "Buy the full lot and resell it at a markup to the hospitals that are shortest on reloads.",
     "margin": 2,
     "trust": -2,
-    "why": "Product of unknown origin may be counterfeit or stored badly, and you could not trace it in a recall. Selling it puts patients and your license at risk."
+    "why": "Product of unknown origin may be counterfeit or stored badly, and you could not trace it in a recall. Selling it puts patients and your license at risk.",
+    "redline": true
    },
    {
     "text": "Buy the lot but sell it at cost, with a note that its origin is unknown.",
@@ -680,8 +681,7 @@
     "text": "Pass the invoices to the bid team.",
     "margin": 2,
     "trust": -2,
-    "why": "Using a customer's confidential data against it breaks the contract and gives the hospital a reason to fire you from both roles. It may also raise antitrust questions.",
-    "redline": true
+    "why": "Using a customer's confidential data against it breaks the contract and gives the hospital a reason to fire you from both roles. It may also raise antitrust questions."
    },
    {
     "text": "Give the bid team only the item volumes from receiving logs, leaving out the rival's prices.",
