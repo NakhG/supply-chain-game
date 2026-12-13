@@ -681,7 +681,8 @@
     "text": "Pass the invoices to the bid team.",
     "margin": 2,
     "trust": -2,
-    "why": "Using a customer's confidential data against it breaks the contract and gives the hospital a reason to fire you from both roles. It may also raise antitrust questions."
+    "why": "Using a customer's confidential data against it breaks the contract and gives the hospital a reason to fire you from both roles. It may also raise antitrust questions.",
+    "redline": true
    },
    {
     "text": "Give the bid team only the item volumes from receiving logs, leaving out the rival's prices.",
@@ -1443,7 +1444,8 @@
     "text": "Rely on the maker's own recall notice to reach the hospital's recall team in time.",
     "margin": 1,
     "trust": -2,
-    "why": "The maker's notice goes to the hospital's recall team, which may not know the substitute is on its shelves. You are the only one who knows where it went."
+    "why": "The maker's notice goes to the hospital's recall team, which may not know the substitute is on its shelves. You are the only one who knows where it went.",
+    "redline": true
    },
    {
     "text": "Tell the recall coordinator which lots went where and help pull them.",

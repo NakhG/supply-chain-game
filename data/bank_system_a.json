@@ -1078,7 +1078,8 @@
     "text": "Tell the GPO you know about the fee and will stay quiet if it adds a matching amount to your share-back.",
     "margin": 2,
     "trust": -2,
-    "why": "You get money, but you have traded silence for a payment and left a disclosure gap in place for every other member."
+    "why": "You get money, but you have traded silence for a payment and left a disclosure gap in place for every other member.",
+    "redline": true
    },
    {
     "text": "Ask the supplier to pay the marketing fee to you directly instead of to the GPO.",

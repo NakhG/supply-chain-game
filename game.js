@@ -7,6 +7,7 @@ const ROUNDS = 5;
 const HEAT_MAX = 4;                                   // a full gauge breaks the relationship
 const HEAT = { "-2": 3, "-1": 2, "0": 0, "1": 0, "2": -1 }; // heat added by a move's trust score
 const OVERHEAT_COST = 4, REDLINE_COST = 6, RENEWAL_COST = 1; // money lost per event, and per point of heat left at the end
+const REPO = "https://github.com/NakhG/supply-chain-game";
 const PLAYBOOK = "https://nakhg.github.io/hospital-cards/#/playbook";
 
 const el = (tag, attrs = {}, ...kids) => {
@@ -70,14 +71,16 @@ let year = location.hash === "#2032" ? 2032 : 2027;
 function pick() {
   app.replaceChildren(el("article", {},
     el("p", { class: "eyebrow" }, "Three players, one supply dollar"),
-    el("h1", {}, "A hospital, its purchasing group and its distributor each try to keep more of the same supply dollar. Pick a side and build as much margin as you can without letting the relationship overheat"),
+    el("h1", {}, "Keep more of the hospital supply dollar without breaking the relationship"),
+    el("p", { class: "deck" }, "A hospital, its purchasing group and its distributor all want a bigger share of the same supply spending. Pick a side, face five situations, and choose a move in each."),
     el("div", { class: "g-years" }, ...[2027, 2032].map((y) => el("button", { class: `g-year${y === year ? " on" : ""}`, onclick: () => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); pick(); } }, y === 2027 ? "Play in 2027" : "Play in 2032"))),
-    year === 2032 ? el("p", { class: "g-goal" }, el("strong", {}, "2032 edition. "), "The same game five years on, if today's trends come to pass: surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
-    el("p", { class: "deck" }, `You get ${ROUNDS} situations drawn at random from the ${year} set for your player. Choose a move in each.`),
+    year === 2032 ? el("p", { class: "g-goal g-2032" }, el("strong", {}, "2032 edition. "), "The same game five years on, if today's trends come to pass: surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
     el("ul", { class: "rules" },
-      el("li", { class: "r-money" }, D.rules.money),
-      el("li", { class: "r-heat" }, D.rules.heat, " ", D.rules.renewal),
-      el("li", { class: "r-red" }, D.rules.redline)),
+      el("li", { class: "r-money" }, el("strong", {}, "Margin"), " is your score: each move adds up to 2 or takes up to 2."),
+      el("li", { class: "r-heat" }, el("strong", {}, "Heat"), ` is goodwill you burn. Fill all ${HEAT_MAX} bars and the relationship breaks: margin −${OVERHEAT_COST}.`),
+      el("li", { class: "r-red" }, el("strong", {}, "Red lines"), ` (illegal or unsafe moves) cost margin −${REDLINE_COST} at once.`)),
+    el("details", { class: "g-more" }, el("summary", {}, "More on the rules"),
+      el("p", {}, D.rules.money), el("p", {}, D.rules.heat, " ", D.rules.renewal), el("p", {}, D.rules.redline)),
     el("div", { class: "g-roles" }, ...D.players.map((p) =>
       el("button", { class: "g-role", onclick: () => start(p.id) },
         el("p", { class: "eyebrow" }, `e.g. ${p.example}`),
@@ -86,7 +89,9 @@ function pick() {
         el("p", { class: "g-goal" }, el("strong", {}, "Your goal: "), p.goal),
         el("span", { class: "more" }, `Play as ${p.name.split(" (")[0].toLowerCase()} →`)))),
     el("p", { class: "muted small" }, "Situations are illustrative, written from practitioners' experience and reviewed for accuracy; the numbers in them are examples, not data. Companies named above are examples of each type, not characters in the game. ",
-      el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "The playbook behind the game →"))));
+      el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "The playbook behind the game →")),
+    el("p", { class: "muted small" }, "450 situations across 36 plays, each scored by one fixed rule and checked by a script. ",
+      el("a", { href: REPO, target: "_blank", rel: "noopener" }, "See how it is built →"))));
 }
 
 function start(role) {
@@ -108,7 +113,7 @@ function play(st) {
     st.money += o.margin;
     if (o.trust < 0) st.burned++;
     if (o.redline) {
-      st.money -= REDLINE_COST; st.redlines++; st.heat = 0;
+      st.money -= REDLINE_COST; st.redlines++;
       event = el("div", { class: "g-event" }, el("strong", {}, `Red line, margin −${REDLINE_COST}. `), D.redline_event);
     } else {
       st.heat = Math.max(0, st.heat + dh);
@@ -118,16 +123,17 @@ function play(st) {
       }
     }
     st.log.push({ s, i, b, event: !!event });
-    card.querySelectorAll(".g-opt").forEach((btn, k) => { btn.disabled = true; const idx = order[k]; btn.classList.toggle("chosen", idx === i); btn.classList.toggle("best", idx === b); });
+    card.querySelectorAll(".g-opt").forEach((btn, k) => { btn.disabled = true; const idx = order[k]; btn.classList.toggle("chosen", idx === i); btn.classList.toggle("best", idx === b); if (idx === b || idx === i) btn.prepend(el("span", { class: "g-tag" }, idx === b ? (idx === i ? "Your move · best" : "Best move") : "Your move")); });
     const last = st.i + 1 >= st.hand.length;
     card.append(el("div", { class: `g-result${isBest ? " good" : ""}` },
-      el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Margin ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}. `), o.why),
+      el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Margin ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}${dh > 0 ? " (goodwill burned)" : dh < 0 ? " (goodwill built)" : ""}. `), o.why),
       isBest ? null : el("p", {}, el("strong", {}, `Best move: ${s.options[b].text} `), s.options[b].why),
       el("p", { class: "muted small" }, el("strong", {}, `The play: ${pl.name}. `), pl.summary),
       s.trend && D.trends[s.trend] ? el("p", { class: "muted small" }, el("strong", {}, "The 2032 trend: "), D.trends[s.trend], ".") : null,
       event,
       el("button", { class: "g-next", onclick: () => { st.i++; last ? end(st) : play(st); window.scrollTo(0, 0); } }, last ? "See how you did →" : "Next situation →")));
     app.querySelector(".g-status").replaceWith(status(st));
+    card.querySelector(".g-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   app.replaceChildren(el("article", {},
@@ -140,10 +146,13 @@ function end(st) {
   const renewal = st.heat * RENEWAL_COST;
   st.money -= renewal;
   const [head, sub] = verdict(st);
+  const par = st.hand.reduce((a, s) => a + s.options[best(s)].margin, 0), found = st.log.filter((x) => x.i === x.b).length;
+  const shareText = `Supply Chain ${st.year}, ${P[st.role].name}: margin ${sign(st.money)} of a possible ${sign(par)}, ${found}/${st.hand.length} best moves. ${location.origin}${location.pathname}`;
   app.replaceChildren(el("article", {},
     el("p", { class: "eyebrow" }, `${P[st.role].name} · ${st.year} · final score`),
     el("h1", {}, head), el("p", { class: "deck" }, sub),
     status({ ...st, i: st.hand.length - 1 }),
+    el("p", { class: "g-par" }, `Your margin: ${sign(st.money)}. Best possible on this hand: ${sign(par)}. Best moves found: ${found} of ${st.hand.length}.`),
     renewal ? el("p", { class: "muted small" }, `Heat left on the gauge came due at renewal: margin −${renewal}.`) : null,
     el("ol", { class: "g-log" }, ...st.log.map(({ s, i, b }) => {
       const pl = playOf(st.role, s.play);
@@ -152,8 +161,16 @@ function end(st) {
     })),
     el("div", { class: "g-again" },
       el("button", { class: "g-next", onclick: () => start(st.role) }, "Play again with new situations"),
-      el("button", { class: "g-next alt", onclick: pick }, "Switch player or year")),
+      el("button", { class: "g-next alt", onclick: pick }, "Switch player or year"),
+      el("button", { class: "g-next alt", onclick: (e) => share(e.currentTarget, shareText) }, "Share your score")),
     el("p", { class: "muted small" }, el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "Read the playbook behind the game →"))));
+}
+
+async function share(btn, text) {
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else { await navigator.clipboard.writeText(text); btn.textContent = "Copied to clipboard"; }
+  } catch { /* the reader closed the share sheet */ }
 }
 
 pick();

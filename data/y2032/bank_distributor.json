@@ -1353,7 +1353,8 @@
     "text": "Recall the three lots and quietly stop shipping the fourth from your warehouse.",
     "margin": 1,
     "trust": -2,
-    "why": "You admit the risk to yourself while customers still use the lot on their shelves. A quiet hold found later looks like hiding."
+    "why": "You admit the risk to yourself while customers still use the lot on their shelves. A quiet hold found later looks like hiding.",
+    "redline": true
    }
   ]
  },
