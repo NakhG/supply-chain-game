@@ -165,23 +165,63 @@ function model(focus = null, back = null) {
 }
 
 function start(role) {
-  play({ role, year, hand: deal(D, role, year), seen: new Set(), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
+  play({ role, year, hand: deal(D, role, year), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
   window.scrollTo(0, 0);
 }
 
+// Glossary terms get a small superscript "i" right after the word; tapping it opens the definition.
+let pop = null, popFor = null;
+const closePop = () => { pop?.remove(); pop = popFor = null; };
+document.addEventListener("click", (e) => { if (pop && !pop.contains(e.target) && !e.target.closest(".g-i")) closePop(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
+window.addEventListener("resize", closePop);
+function openPop(btn, g) {
+  if (popFor === btn) return closePop();
+  closePop();
+  pop = el("div", { class: "g-pop", role: "tooltip" }, el("strong", {}, g.term), ": ", g.def, ".");
+  document.body.append(pop); popFor = btn;
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+  pop.style.top = `${r.bottom + window.scrollY + 6}px`;
+  pop.style.left = `${Math.max(8, Math.min(r.left + window.scrollX - 12, window.scrollX + document.documentElement.clientWidth - w - 8))}px`;
+}
+// Split text at the first mention of each glossary term not already marked on this card.
+function annotate(text, used, inButton) {
+  const hits = [];
+  for (const g of D.glossary) {
+    if (used.has(g.term)) continue;
+    const m = g.rx.exec(text);
+    if (!m) continue;
+    let end = m.index + m[0].length;
+    while (end < text.length && /[\w'’-]/.test(text[end])) end++;
+    hits.push({ start: m.index, end, g });
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const out = []; let at = 0;
+  for (const h of hits) {
+    if (h.start < at) continue;
+    used.add(h.g.term);
+    out.push(text.slice(at, h.end));
+    const open = (e) => { e.preventDefault(); e.stopPropagation(); openPop(e.currentTarget, h.g); };
+    out.push(inButton
+      ? el("span", { class: "g-i", role: "button", tabindex: "0", "aria-label": `What is ${h.g.term}?`, onclick: open, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") open(e); } }, "i")
+      : el("button", { class: "g-i", type: "button", "aria-label": `What is ${h.g.term}?`, onclick: open }, "i"));
+    at = h.end;
+  }
+  out.push(text.slice(at));
+  return out;
+}
+
 function play(st) {
+  closePop();
   const s = st.hand[st.i], order = shuffle(s.options.map((_, i) => i)), b = best(s);
-  // Each term is defined the first time it comes up in this game, then not again.
-  const words = [s.situation, ...s.options.map((o) => o.text)].join(" ");
-  const terms = D.glossary.filter((g) => !st.seen.has(g.term) && g.rx.test(words)).slice(0, 3); // at most three per card; the rest wait for their next mention
-  terms.forEach((g) => st.seen.add(g.term));
+  const used = new Set();
   const card = el("section", { class: "panel g-sit" },
     el("p", { class: "eyebrow" }, `${P[st.role].name} · ${playOf(st.role, s.play).name}`),
-    el("h2", {}, s.title), el("p", {}, s.situation),
-    terms.length ? el("dl", { class: "g-terms" }, ...terms.flatMap((g) => [el("dt", {}, g.term), el("dd", {}, g.def + ".")])) : null,
-    el("div", { class: "g-opts" }, ...order.map((i) => el("button", { class: "g-opt", onclick: () => choose(i) }, s.options[i].text))));
+    el("h2", {}, s.title), el("p", {}, ...annotate(s.situation, used, false)),
+    el("div", { class: "g-opts" }, ...order.map((i) => el("button", { class: "g-opt", onclick: () => choose(i) }, ...annotate(s.options[i].text, used, true)))));
 
   const choose = (i) => {
+    closePop();
     const o = s.options[i], pl = playOf(st.role, s.play), isBest = i === b;
     const dh = o.redline ? 0 : HEAT[String(o.trust)];
     let event = null;
