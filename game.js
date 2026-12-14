@@ -35,7 +35,7 @@ async function load() {
   const get = (f, empty = []) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
   const players = await get("players.json", {});
   const banks = (await Promise.all(players.players.flatMap((p) => [get(`bank_${p.id}_a.json`), get(`bank_${p.id}_b.json`), get(`y2032/bank_${p.id}.json`)]))).flat();
-  return { ...players, banks, trends: await get("y2032/trends.json", {}) };
+  return { ...players, banks, trends: await get("y2032/trends.json", {}), model: await get("model.json", { tables: [], cards: {} }) };
 }
 
 // Five situations, each from a different play, in random order.
@@ -67,6 +67,7 @@ const D = await load();
 const P = Object.fromEntries(D.players.map((p) => [p.id, p]));
 const playOf = (role, id) => P[role].plays.find((x) => x.id === id);
 let year = location.hash === "#2032" ? 2032 : 2027;
+const openModel = location.hash === "#model";
 
 function pick() {
   app.replaceChildren(el("article", {},
@@ -90,8 +91,63 @@ function pick() {
         el("span", { class: "more" }, `Play as ${p.name.split(" (")[0].toLowerCase()} →`)))),
     el("p", { class: "muted small" }, "Situations are illustrative, written from practitioners' experience and reviewed for accuracy; the numbers in them are examples, not data. Companies named above are examples of each type, not characters in the game. ",
       el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "The playbook behind the game →")),
+    el("p", { class: "g-modelink" }, el("strong", {}, "Every play has a data trail. "), `One data model of ${D.model.tables.length} tables, built from the systems hospitals, GPOs and distributors already run, would have flagged each situation early. `,
+      el("a", { href: "#model", onclick: (e) => { e.preventDefault(); model(); } }, "See the data model →")),
     el("p", { class: "muted small" }, "450 situations across 36 plays, each scored by one fixed rule and checked by a script. ",
       el("a", { href: REPO, target: "_blank", rel: "noopener" }, "See how it is built →"))));
+}
+
+const TBL = () => Object.fromEntries(D.model.tables.map((t) => [t.id, t]));
+const toModel = (id) => (e) => { e.preventDefault(); model(id); };
+
+// After each answer: what data would have shown this situation coming, and how early.
+function dataCard(playId) {
+  const c = D.model.cards[playId];
+  if (!c) return null;
+  const T = TBL();
+  return el("details", { class: "g-data" },
+    el("summary", {}, "The data that would have caught this"),
+    el("p", {}, el("strong", {}, "Watch: "), c.watch),
+    el("p", {}, el("strong", {}, "Build first: "), c.build),
+    c.catch ? el("p", {}, el("strong", {}, "The catch: "), c.catch) : null,
+    el("div", { class: "g-chips" }, ...c.tables.filter((t) => T[t]).map((t) => el("a", { class: "g-chip", href: "#model", title: T[t].grain, onclick: toModel(t) }, t))),
+    el("p", { class: "g-lead" }, el("span", {}, el("strong", {}, "Seen: "), c.seen), el("span", {}, el("strong", {}, "Without it: "), c.without), el("span", {}, el("strong", {}, "Method: "), c.method)));
+}
+
+function tablesLine(st) {
+  const used = new Set(st.log.flatMap(({ s }) => (D.model.cards[s.play] || {}).tables || []));
+  if (!used.size) return null;
+  return el("p", { class: "g-modelink" }, el("strong", {}, `Your five plays draw on ${used.size} of the model's ${D.model.tables.length} tables. `),
+    "The same tables serve all three players, which is the point of building them once. ",
+    el("a", { href: "#model", onclick: (e) => { e.preventDefault(); model(null, st); } }, "See the data model →"));
+}
+
+// One data model behind every play: the tables, and which plays use which.
+function model(focus = null, back = null) {
+  const T = D.model.tables, cards = D.model.cards;
+  const head = el("tr", {}, el("th", {}, "Play"), ...T.map((t) => el("th", { class: `rot${t.id === focus ? " on" : ""}`, title: t.name }, el("span", {}, t.id))));
+  const rows = D.players.flatMap((p) => [el("tr", { class: "grp" }, el("th", { colspan: T.length + 1 }, p.name)),
+    ...p.plays.map((pl) => { const c = cards[pl.id]; return el("tr", {}, el("th", { title: c ? c.watch : "" }, `${pl.id} ${pl.name}`),
+      ...T.map((t) => el("td", { class: t.id === focus ? "on" : "" }, c && c.tables.includes(t.id) ? "●" : ""))); })]);
+  const tableRow = (t) => el("tr", { id: `t-${t.id}`, class: t.id === focus ? "on" : "" },
+    el("td", {}, el("code", {}, t.id), el("br"), el("span", { class: "muted small" }, t.name)), el("td", {}, t.grain), el("td", {}, t.source),
+    el("td", {}, String(Object.values(cards).filter((c) => c.tables.includes(t.id)).length)));
+  app.replaceChildren(el("article", {},
+    el("p", { class: "eyebrow" }, "The analytics behind the game"),
+    el("h1", {}, "One data model would have flagged most of these situations early"),
+    el("p", { class: "deck" }, `Every situation in the game shows up first in data the players already hold: the hospital's ERP (usually Workday, Oracle or Infor), Epic's surgical and implant records, case costing, the X12 orders, invoices and chargebacks that move between companies, GPO fee reports and FDA's device and recall data. These ${T.length} tables serve all three players. Table and message names come from public documentation (Epic's EHI export specification, Oracle's PeopleSoft documentation, X12 and HIDA guidance, NLM's AccessGUDID and FDA); anything not publicly documented is described generically.`),
+    el("h2", {}, "Which plays use which tables"),
+    el("div", { class: "g-scroll" }, el("table", { class: "g-grid" }, el("thead", {}, head), el("tbody", {}, ...rows))),
+    el("h2", {}, "The tables"),
+    el("div", { class: "g-scroll" }, el("table", { class: "g-tables" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Table"), el("th", {}, "One row per"), el("th", {}, "Built from"), el("th", {}, "Plays"))),
+      el("tbody", {}, el("tr", { class: "grp" }, el("th", { colspan: 4 }, "Dimensions: what things are")), ...T.filter((t) => t.kind === "dim").map(tableRow),
+        el("tr", { class: "grp" }, el("th", { colspan: 4 }, "Facts: what happened")), ...T.filter((t) => t.kind === "fct").map(tableRow)))),
+    el("div", { class: "g-again" },
+      back ? el("button", { class: "g-next", onclick: () => end({ ...back, money: back.money + back.heat * RENEWAL_COST }) }, "← Back to your score") : null,
+      el("button", { class: back ? "g-next alt" : "g-next", onclick: () => { history.replaceState(null, "", "#"); pick(); } }, "Play the game"))));
+  history.replaceState(null, "", "#model");
+  if (focus) document.getElementById(`t-${focus}`)?.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
 }
 
 function start(role) {
@@ -129,6 +185,7 @@ function play(st) {
       el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Margin ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}${dh > 0 ? " (goodwill burned)" : dh < 0 ? " (goodwill built)" : ""}. `), o.why),
       isBest ? null : el("p", {}, el("strong", {}, `Best move: ${s.options[b].text} `), s.options[b].why),
       el("p", { class: "muted small" }, el("strong", {}, `The play: ${pl.name}. `), pl.summary),
+      dataCard(s.play),
       s.trend && D.trends[s.trend] ? el("p", { class: "muted small" }, el("strong", {}, "The 2032 trend: "), D.trends[s.trend], ".") : null,
       event,
       el("button", { class: "g-next", onclick: () => { st.i++; last ? end(st) : play(st); window.scrollTo(0, 0); } }, last ? "See how you did →" : "Next situation →")));
@@ -159,6 +216,7 @@ function end(st) {
       return el("li", {}, el("strong", {}, `${s.title}. `), i === b ? "You found the best move. " : `Best move: ${s.options[b].text} `,
         el("span", { class: "muted" }, `The play: ${pl.name}. ${pl.summary}`));
     })),
+    tablesLine(st),
     el("div", { class: "g-again" },
       el("button", { class: "g-next", onclick: () => start(st.role) }, "Play again with new situations"),
       el("button", { class: "g-next alt", onclick: pick }, "Switch player or year"),
@@ -173,4 +231,4 @@ async function share(btn, text) {
   } catch { /* the reader closed the share sheet */ }
 }
 
-pick();
+openModel ? model() : pick();

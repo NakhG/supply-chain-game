@@ -71,3 +71,24 @@ p { margin: 0 0 12px; }
 .g-tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .g-opt.best .g-tag { color: var(--good); }
 .g-par { font: 600 17px var(--display); }
+
+/* Data cards and the data model page */
+.g-data { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent, #3b5bdb); border-radius: 8px; font-size: 14px; }
+.g-data summary { cursor: pointer; font-weight: 600; }
+.g-data p { margin: 8px 0; }
+.g-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.g-chip { font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: inherit; }
+.g-chip:hover { border-color: currentColor; }
+.g-lead { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); }
+.g-modelink { margin: 16px 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--line) 35%, transparent); font-size: 15px; }
+.g-scroll { overflow-x: auto; margin: 8px 0 20px; }
+.g-grid { border-collapse: collapse; font-size: 12px; }
+.g-grid th, .g-grid td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+.g-grid tbody th { text-align: left; font-weight: 400; white-space: nowrap; padding-right: 10px; }
+.g-grid th.rot { height: 150px; vertical-align: bottom; padding: 0 2px; }
+.g-grid th.rot span { writing-mode: vertical-rl; transform: rotate(180deg); font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+.g-grid tr.grp th, .g-tables tr.grp th { text-align: left; font-weight: 700; padding-top: 12px; }
+.g-grid td { color: var(--accent, #3b5bdb); width: 18px; }
+.g-grid .on, .g-tables tr.on { background: color-mix(in srgb, var(--warm) 18%, transparent); }
+.g-tables { border-collapse: collapse; font-size: 13px; min-width: 620px; }
+.g-tables td, .g-tables th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }

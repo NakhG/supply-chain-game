@@ -1,0 +1,748 @@
+{
+ "tables": [
+  {
+   "id": "dim_item",
+   "name": "Item",
+   "kind": "dim",
+   "grain": "one hospital item",
+   "source": "ERP item master (PeopleSoft PS_MASTER_ITEM_TBL)",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "xref_item",
+   "name": "Item crosswalk",
+   "kind": "dim",
+   "grain": "hospital item × source identifier",
+   "source": "Hospital, distributor and maker item numbers, GS1 GTIN / UDI device identifier and unit-of-measure conversions; FDA GUDID adds brand, company and MRI safety",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ]
+  },
+  {
+   "id": "dim_contract_price",
+   "name": "Contract price",
+   "kind": "dim",
+   "grain": "item × supplier × unit of measure × effective dates",
+   "source": "ERP item-supplier price (PeopleSoft PS_ITM_VNDR_UOM_PR) loaded from contracts and the 832 catalog; makers' 845 price authorizations",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ]
+  },
+  {
+   "id": "dim_facility",
+   "name": "Facility or member",
+   "kind": "dim",
+   "grain": "hospital or member site",
+   "source": "GS1 GLN; GPO roster with activated tier and letter of commitment",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ]
+  },
+  {
+   "id": "dim_supplier",
+   "name": "Supplier",
+   "kind": "dim",
+   "grain": "supplier",
+   "source": "ERP vendor master; GPO contract system",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ]
+  },
+  {
+   "id": "dim_surgeon",
+   "name": "Surgeon",
+   "kind": "dim",
+   "grain": "surgeon",
+   "source": "Epic provider on the surgical log",
+   "players": [
+    "system"
+   ]
+  },
+  {
+   "id": "dim_procedure",
+   "name": "Procedure",
+   "kind": "dim",
+   "grain": "procedure",
+   "source": "Epic surgical log",
+   "players": [
+    "system"
+   ]
+  },
+  {
+   "id": "fct_po_line",
+   "name": "Order line",
+   "kind": "fct",
+   "grain": "purchase order schedule line",
+   "source": "ERP (PS_PO_LINE); 850 order; 855 acknowledgment",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_receipt",
+   "name": "Receipt",
+   "kind": "fct",
+   "grain": "received line",
+   "source": "856 ship notice; ERP receipt",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_invoice_line",
+   "name": "Invoice line",
+   "kind": "fct",
+   "grain": "invoice line",
+   "source": "ERP voucher (PS_VOUCHER_LINE, matched on PO_ID, LINE_NBR, SCHED_NBR); 810 invoice; bill-only implant invoices",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_inventory",
+   "name": "Inventory",
+   "kind": "fct",
+   "grain": "item × location × day",
+   "source": "ERP par and inventory locations; distributor warehouse system",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_shipment_service",
+   "name": "Service level",
+   "kind": "fct",
+   "grain": "order line × ship date",
+   "source": "Ordered, shipped and backordered quantities from the 855 and 856",
+   "players": [
+    "system",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_case_supply",
+   "name": "Case supplies and implants",
+   "kind": "fct",
+   "grain": "case × item × action",
+   "source": "Epic OR_LOG, OR_LNLG_IMPLANTS, OR_IMP, OR_LOG_COSTS_CHARGES (standard cost, used against wasted)",
+   "players": [
+    "system"
+   ]
+  },
+  {
+   "id": "fct_case_cost",
+   "name": "Case and episode cost",
+   "kind": "fct",
+   "grain": "case or episode",
+   "source": "Strata or another costing system, 30 to 60 days after discharge; Medicare bundle reconciliation",
+   "players": [
+    "system"
+   ]
+  },
+  {
+   "id": "fct_chargeback",
+   "name": "Chargeback",
+   "kind": "fct",
+   "grain": "distributor claim line",
+   "source": "Acquisition cost and contract price; 844 claim; 849 response",
+   "players": [
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_fee_trace",
+   "name": "Fee and sales trace",
+   "kind": "fct",
+   "grain": "supplier sale to a member",
+   "source": "Makers' sales and admin-fee reports to the GPO, usually quarterly; fed by distributors' 867 resale reports",
+   "players": [
+    "gpo",
+    "distributor"
+   ]
+  },
+  {
+   "id": "fct_member_roster_event",
+   "name": "Member roster change",
+   "kind": "fct",
+   "grain": "member × event",
+   "source": "GPO roster: joins, exits, tier activations and letters of commitment",
+   "players": [
+    "gpo"
+   ]
+  },
+  {
+   "id": "fct_recall",
+   "name": "Recall",
+   "kind": "fct",
+   "grain": "recall × lot or serial",
+   "source": "FDA enforcement report: class, product, free-text lots and serials",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ]
+  }
+ ],
+ "cards": {
+  "H6": {
+   "watch": "Implant price paid per case against the contract price, then each surgeon's implant cost against peers doing the same procedure.",
+   "build": "Match every implant in Epic's implant log (OR_LNLG_IMPLANTS, OR_IMP) to the invoice that paid for it and compare with the contract price on the case date.",
+   "catch": "Many implants are bill-only or consigned and priced on the rep's sheet after the case, and Epic records a standard cost, so only the invoice shows what was paid.",
+   "tables": [
+    "fct_case_supply",
+    "fct_invoice_line",
+    "xref_item",
+    "dim_contract_price",
+    "dim_surgeon",
+    "dim_procedure",
+    "fct_case_cost"
+   ],
+   "method": "Variance against peers",
+   "seen": "the week the invoice arrives; the surgeon view 30 to 60 days after discharge",
+   "without": "at bundle reconciliation, months later"
+  },
+  "G4": {
+   "watch": "Each member's on-contract share of a committed category, projected to year end against its commitment.",
+   "build": "Combine makers' quarterly sales and fee reports by member site with the roster's activated tiers, and add distributor or member purchase data where it is shared.",
+   "catch": "A GPO sees only on-contract sales, so the denominator, total category spend, is incomplete, and items shipped direct from the maker may never show up.",
+   "tables": [
+    "fct_fee_trace",
+    "dim_facility",
+    "fct_member_roster_event",
+    "xref_item",
+    "dim_contract_price"
+   ],
+   "method": "Trend projection",
+   "seen": "about one quarter before the true-up",
+   "without": "at the year-end true-up, when the member loses its tier"
+  },
+  "D2": {
+   "watch": "Whether each invoice line's price matches the member's contract price that day, and chargeback rejections by maker and reason.",
+   "build": "Check your price file against makers' 845 authorizations and 832 catalogs, then reconcile every invoice line and age unpaid 844 claims against the 849 responses.",
+   "catch": "Rejections come from price mismatch, contract not on file, ineligible member or class of trade, duplicates and late filing, and not every maker sends 845s.",
+   "tables": [
+    "dim_contract_price",
+    "fct_invoice_line",
+    "fct_chargeback",
+    "dim_facility",
+    "xref_item"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the day the invoice posts",
+   "without": "weeks later, when the 849 rejects the claim"
+  },
+  "H1": {
+   "watch": "Each invoice line price against the contract price in effect on the invoice date, plus unapplied credits and the tier you have earned.",
+   "build": "Match each fct_invoice_line to dim_contract_price after converting units of measure in xref_item. Run it the day the voucher posts, so an overcharge is disputed before payment, not after.",
+   "catch": "Unit of measure is the usual false alarm: a box price against an each price looks like an overcharge. A late-loaded GPO price file makes lines look wrong.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "xref_item",
+    "dim_supplier",
+    "fct_po_line"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the day the voucher posts in PS_VOUCHER_LINE",
+   "without": "at an audit, or when the supplier notices the error"
+  },
+  "H2": {
+   "watch": "Days to expiry, renewal notice windows and escalator clauses for every contract, with each item's price falling back to list when its contract lapses.",
+   "build": "Build a contract calendar from dim_contract_price effective dates, ranked by annual spend from fct_invoice_line. Start with auto-renewal notice dates, since a missed window costs more than a late expiry.",
+   "catch": "Notice deadlines and escalator terms live in contract documents, not in PS_ITM_VNDR_UOM_PR, so someone has to key them in once.",
+   "tables": [
+    "dim_contract_price",
+    "fct_invoice_line",
+    "dim_supplier",
+    "fct_po_line"
+   ],
+   "method": "Trend projection",
+   "seen": "months before the end date or notice window",
+   "without": "when the first list-price invoice arrives"
+  },
+  "H3": {
+   "watch": "Rebate and credit eligibility as spend accrues against each agreement's thresholds, plus open recall and explant events that carry a credit.",
+   "build": "Accrue purchases by agreement from fct_invoice_line and compare with each rebate's terms. Join explants in OR_LNLG_IMPLANTS to fct_recall by lot so credits are claimed while the window is open.",
+   "catch": "Rebate terms sit in contract documents and spreadsheets, and a credit may land after Medicare has already paid the claim, so the claim needs a correction.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "fct_case_supply",
+    "fct_recall",
+    "dim_supplier"
+   ],
+   "method": "Trend projection",
+   "seen": "as spend nears a threshold or a recall posts",
+   "without": "after the claim window closes"
+  },
+  "H4": {
+   "watch": "Your share-back, fees and prices against peer systems and local quotes, plus spend on and off the GPO contracts.",
+   "build": "Compute your spend on GPO contracts from fct_invoice_line and compare each item's price with a local quote. Test the committed tier against your actual share of category spend before renewal.",
+   "catch": "Peer benchmarks usually come from the GPO itself, so check how the peer set was chosen. Fee data reaches you only in the GPO's own report.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "fct_fee_trace",
+    "dim_facility",
+    "dim_supplier"
+   ],
+   "method": "Variance against peers",
+   "seen": "each quarter, when the GPO's fee report arrives",
+   "without": "at the GPO renewal"
+  },
+  "H5": {
+   "watch": "Distributor price, fees, fill rate and substituted items against the contract terms, line by line.",
+   "build": "Compare each distributor invoice line in fct_invoice_line with its cost-plus formula, then compare shipped lines in fct_shipment_service with ordered lines in fct_po_line to get fill rate.",
+   "catch": "Cost-plus needs the distributor's acquisition cost, which you may not see. Default items on a reorder list can be off-contract without any pricing error.",
+   "tables": [
+    "fct_invoice_line",
+    "fct_po_line",
+    "fct_shipment_service",
+    "dim_contract_price",
+    "xref_item"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the day the invoice or 856 ship notice arrives",
+   "without": "at the annual contract review"
+  },
+  "H7": {
+   "watch": "New items appearing in orders, invoices or implant records with no matching value analysis approval.",
+   "build": "Flag any item number in fct_po_line or fct_invoice_line that has no approved entry in dim_item. Route it to the value analysis committee before the first case, not after the invoice.",
+   "catch": "A surgery center or a rep can bring in a device through a local item number, so match on GTIN through xref_item, not only on your own item code.",
+   "tables": [
+    "dim_item",
+    "xref_item",
+    "fct_po_line",
+    "fct_invoice_line",
+    "fct_case_supply"
+   ],
+   "method": "Anomaly flag",
+   "seen": "when the first order or implant record appears",
+   "without": "when the invoice arrives after the cases"
+  },
+  "H8": {
+   "watch": "Implants logged in Epic against the invoice, the contract cap and the lot and serial captured, plus consigned stock on hand and rep credentials.",
+   "build": "Match OR_LNLG_IMPLANTS and OR_IMP rows to fct_invoice_line by device identifier and check each bill-only price against the cap. Reconcile consigned stock in fct_inventory against what was used.",
+   "catch": "Bill-only invoices can arrive weeks after the case, and a missing serial number in OR_IMP leaves a recall unable to find its patients.",
+   "tables": [
+    "fct_case_supply",
+    "fct_invoice_line",
+    "dim_contract_price",
+    "fct_inventory",
+    "xref_item",
+    "dim_supplier"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the week the bill-only invoice arrives",
+   "without": "at an audit, or when a recall notice shows up"
+  },
+  "H9": {
+   "watch": "Items opened but unused per procedure, and how many near-duplicate commodity items you buy for the same use.",
+   "build": "Use OR_LOG_COSTS_CHARGES wasted flags against the preference card's items to rank items by waste cost, by surgeon and procedure. Then count distinct items per category in dim_item.",
+   "catch": "Epic costs are standard costs, so waste in dollars is approximate. Preference-card line items have no public table, so start from the implant and supply records instead.",
+   "tables": [
+    "fct_case_supply",
+    "dim_item",
+    "dim_procedure",
+    "dim_surgeon",
+    "fct_inventory"
+   ],
+   "method": "Ranking",
+   "seen": "within days, as cases are logged",
+   "without": "at an annual cleanup, if at all"
+  },
+  "H10": {
+   "watch": "Single-source items, days of supply on hand, supplier fill rate and the procedures each item blocks.",
+   "build": "Count suppliers per item from xref_item and dim_supplier, then rank single-source items by the cases that use them in fct_case_supply. Add days on hand from fct_inventory for the top of the list.",
+   "catch": "Two item numbers can be the same maker's product, so check the maker's identifier before counting a second source. Safety stock also expires.",
+   "tables": [
+    "dim_item",
+    "xref_item",
+    "dim_supplier",
+    "fct_inventory",
+    "fct_case_supply",
+    "fct_shipment_service"
+   ],
+   "method": "Ranking",
+   "seen": "when fill rate slips or an 856 ship notice runs late",
+   "without": "when the case is cancelled"
+  },
+  "H11": {
+   "watch": "Total cost of ownership for equipment tied to consumables, plus service contract end dates and repair spend.",
+   "build": "Add up the consumable purchases that follow each piece of equipment in fct_invoice_line and compare with the equipment's stated price. List service contract end dates so each is re-bid before it renews.",
+   "catch": "Capital and service spend often sits outside the supply item master, so the link between equipment and its consumables must be built by hand.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_item",
+    "dim_supplier",
+    "dim_contract_price",
+    "fct_case_supply"
+   ],
+   "method": "Trend projection",
+   "seen": "months before a service renewal",
+   "without": "when the renewal invoice arrives"
+  },
+  "H12": {
+   "watch": "Your paid device price per procedure against the device cost Medicare's rate for that procedure assumes.",
+   "build": "Join implant prices from fct_invoice_line to procedures in dim_procedure through the case, and set the cost beside the Medicare payment for that procedure. Rank the procedures where device cost leaves the least margin.",
+   "catch": "Medicare updates its rates once a year and pass-through payments end on a schedule, so a gap can open on a fixed date. Case costing lags discharge.",
+   "tables": [
+    "fct_case_supply",
+    "fct_invoice_line",
+    "fct_case_cost",
+    "dim_procedure",
+    "dim_facility"
+   ],
+   "method": "Variance against peers",
+   "seen": "when the annual payment rules are published",
+   "without": "when margin per case falls"
+  },
+  "G1": {
+   "watch": "Each category's award structure against what members actually bought, by supplier, plus how much of each supplier's volume comes from a single plant or site.",
+   "build": "Build the supplier-by-category share of member purchases from makers' fee reports, and tag each supplier with its plant from GUDID company data. It shows how concentrated an award really is.",
+   "catch": "Fee reports arrive quarterly and show only on-contract sales, so a sole award can look healthy while members buy elsewhere.",
+   "tables": [
+    "fct_fee_trace",
+    "dim_supplier",
+    "dim_contract_price",
+    "xref_item",
+    "fct_recall"
+   ],
+   "method": "Ranking",
+   "seen": "each quarter, when fee reports land",
+   "without": "at the bid, from the suppliers' own claims"
+  },
+  "G2": {
+   "watch": "Each committed member's on-contract share of spend in the program category, against the committed share, and whether it can ship and receive the volume.",
+   "build": "Build the commitment tracker from the roster's letters of commitment and fee reports by member site. Add backorder and fill-rate data from the distributor so a miss caused by supply is separated from a miss caused by choice.",
+   "catch": "A member's total category spend is only partly visible, so a commitment can look missed or met on partial data.",
+   "tables": [
+    "fct_fee_trace",
+    "fct_member_roster_event",
+    "dim_facility",
+    "fct_shipment_service",
+    "dim_contract_price"
+   ],
+   "method": "Trend projection",
+   "seen": "one quarter before the true-up",
+   "without": "at the annual true-up, when tiers are already lost"
+  },
+  "G3": {
+   "watch": "Fees reported by each supplier against fees owed, matched to the member sales that earned them, and each share-back paid to the right entity.",
+   "build": "Reconcile each maker's reported sales and admin fees to the distributor's resales and to what the GPO booked and paid out, line by line. Gaps show up before a regulator or member asks. The 42 CFR 1001.952(j) disclosure rests on this.",
+   "catch": "Distributors report resales on the 867 and makers report quarterly, so the two views rarely agree on timing or on which entity bought.",
+   "tables": [
+    "fct_fee_trace",
+    "fct_invoice_line",
+    "dim_supplier",
+    "dim_facility",
+    "fct_member_roster_event"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "within the quarter the report arrives",
+   "without": "at the annual fee audit or a member complaint"
+  },
+  "G5": {
+   "watch": "How a new supplier's product performs at member sites once it is on trial: usage, invoice price, returns and any recall or safety notice.",
+   "build": "Build a pilot scorecard that joins trial purchases to the contract price and to FDA enforcement report entries by GUDID device identifier. Members then see results from several sites, not one.",
+   "catch": "Pilot sites buy a few items, so results from one or two sites can mislead. Outcome data sits in the member's clinical records, not the GPO's.",
+   "tables": [
+    "xref_item",
+    "fct_fee_trace",
+    "fct_invoice_line",
+    "fct_recall",
+    "dim_supplier",
+    "dim_facility"
+   ],
+   "method": "Before-and-after test",
+   "seen": "weeks into the pilot, as invoices post",
+   "without": "at the end of the pilot, from member opinion"
+  },
+  "G6": {
+   "watch": "Award results by supplier, with the GPO's own-label and equity-linked suppliers flagged, comparing price and member-site performance against rival bids.",
+   "build": "Build a conflict register: every supplier where the GPO or its board has a stake or own label, joined to the awards and prices it won. A reviewer can then check that those awards were won on merit.",
+   "catch": "Ownership and stake details live in legal and board records, not in purchasing data, so someone must maintain that flag by hand.",
+   "tables": [
+    "dim_supplier",
+    "dim_contract_price",
+    "fct_fee_trace",
+    "xref_item"
+   ],
+   "method": "Variance against peers",
+   "seen": "when each award is made",
+   "without": "after a complaint or press story"
+  },
+  "G7": {
+   "watch": "Single-source items and plants behind many items, with member stock, backorders and open recalls, so a shortage is seen early.",
+   "build": "Build a single-source map joining GUDID company and GTIN to member items, and add backorder status from the distributor's 855 and 856 messages. Rank items by how many members depend on one source.",
+   "catch": "Plant and sterilization site are often not in the item data. Distributor and maker feeds usually show a backorder only after stock is already short.",
+   "tables": [
+    "xref_item",
+    "dim_supplier",
+    "fct_po_line",
+    "fct_receipt",
+    "fct_inventory",
+    "fct_recall",
+    "fct_shipment_service"
+   ],
+   "method": "Anomaly flag",
+   "seen": "when late acknowledgments and short ships start",
+   "without": "when members call about empty shelves"
+  },
+  "G8": {
+   "watch": "Which members use the benchmark and data services, what savings they act on, and whether fees for them overlap with fees members already pay.",
+   "build": "Build the benchmark from members' contract prices and invoice lines, normalized by unit of measure through the xref crosswalk, with a permission flag per member. Track which service lines members actually use.",
+   "catch": "Member data used for benchmarks needs clear permission, and surgeon-level or supplier-identifiable views raise privacy and antitrust questions.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "xref_item",
+    "dim_facility",
+    "dim_item"
+   ],
+   "method": "Variance against peers",
+   "seen": "as members load invoices each month",
+   "without": "at renewal, when a CFO asks what was received"
+  },
+  "G9": {
+   "watch": "Each member's realized savings against its contract prices, its compliance, service issues and any signs it is shopping around.",
+   "build": "Build a savings statement per member from invoice lines against list or prior price, using the member's own purchases. Flag members with falling spend, rising off-contract buying or slow price loads before renewal.",
+   "catch": "Savings claims depend on the baseline price chosen, and a member may not share enough invoice data to prove them.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "fct_fee_trace",
+    "dim_facility",
+    "fct_member_roster_event"
+   ],
+   "method": "Trend projection",
+   "seen": "a quarter or more before the renewal",
+   "without": "when the member sends an RFP"
+  },
+  "G10": {
+   "watch": "Every fee and share-back paid, by supplier and member, with the disclosure each one needs, and open regulator or committee requests.",
+   "build": "Build a fee ledger from fee reports and agreements, flagging any member agreement missing fee terms and any fee not tied to a covered sale under 42 CFR 1001.952(j). It answers a regulator in days.",
+   "catch": "Old member agreements and fees on non-member purchases sit outside the contract system, so the ledger needs a hand-checked legal field.",
+   "tables": [
+    "fct_fee_trace",
+    "dim_supplier",
+    "dim_facility",
+    "fct_member_roster_event"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "within the quarter fees are booked",
+   "without": "when a regulator or committee asks"
+  },
+  "G11": {
+   "watch": "Implant spend by member and construct, with invoice prices above contract on bill-only items and each tier's cap against actual local prices.",
+   "build": "Build the implant price check by matching member invoices for implants, including bill-only lines, to the contract or local-tier price on the case date through xref_item. Members then see which caps are being broken.",
+   "catch": "Bill-only invoices post after the case and the rep sets the price, so the GPO needs members to share invoice data to see it at all.",
+   "tables": [
+    "fct_invoice_line",
+    "dim_contract_price",
+    "xref_item",
+    "fct_case_supply",
+    "dim_surgeon",
+    "dim_facility"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the week a member's invoice posts",
+   "without": "at a quarterly review, after the case is long paid"
+  },
+  "G12": {
+   "watch": "Purchases by surgery centers, practices and home care sites against the tier and order minimums that fit them, and who is buying through a hospital tier.",
+   "build": "Build a site roster with GLN and size, and match each site's orders to the tier and minimums it is on. Show which sites sit on the wrong tier or fall below a minimum.",
+   "catch": "Smaller sites often buy through distributors and a few suppliers, so their spend is only partly visible. Site type and ownership data are thin.",
+   "tables": [
+    "dim_facility",
+    "fct_member_roster_event",
+    "fct_fee_trace",
+    "fct_po_line",
+    "dim_contract_price"
+   ],
+   "method": "Ranking",
+   "seen": "as each site's first orders post",
+   "without": "when a site complains about price or minimums"
+  },
+  "D1": {
+   "watch": "Cost per use of each own-brand item against the brand it replaces, by account, and the effect on the customer's contract tier.",
+   "build": "Build the item crosswalk first, linking your own-brand item to the brand it replaces through GTIN and unit-of-measure conversion. Without it, cost per use compares boxes to cases and the saving is wrong.",
+   "catch": "A conversion can pull the customer below a GPO tier or commitment, so check the roster before you pitch.",
+   "tables": [
+    "xref_item",
+    "dim_item",
+    "dim_contract_price",
+    "fct_invoice_line",
+    "dim_facility"
+   ],
+   "method": "Ranking",
+   "seen": "when the account's item mix is first loaded",
+   "without": "when the customer's tier is lost at year end"
+  },
+  "D3": {
+   "watch": "Fees billed against the terms the customer signed, by account and by order, including waived fees and returns of unopened stock.",
+   "build": "Match each fee on the invoice to a signed term in the contract file. Missing, wrong and waived fees all show up as unmatched lines, and the waivers can be priced each week.",
+   "catch": "Small-order and rush fees only stand if the customer's terms name them; a fee with no signed term draws a dispute.",
+   "tables": [
+    "fct_invoice_line",
+    "fct_po_line",
+    "dim_contract_price",
+    "dim_facility",
+    "fct_shipment_service"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the day the invoice posts",
+   "without": "when the customer disputes the fee or a quarterly review finds the leak"
+  },
+  "D4": {
+   "watch": "Fill rate counted on lines ordered, with each substitution and stockout traced to a par level, backorder or warehouse miss.",
+   "build": "Compare what the hospital ordered on the 850 with what you acknowledged on the 855 and shipped on the 856. Count a line as filled only when the item ordered arrived, so substitutes show as misses.",
+   "catch": "Fill rate counted on shipped lines or on substitutes flatters the number and the customer's own audit will not match yours.",
+   "tables": [
+    "fct_po_line",
+    "fct_receipt",
+    "fct_shipment_service",
+    "dim_item",
+    "xref_item"
+   ],
+   "method": "Variance against peers",
+   "seen": "the day the order is acknowledged",
+   "without": "when the customer's service review arrives"
+  },
+  "D5": {
+   "watch": "Landed cost per item against the price billed, with allocation history by account, so surcharges and shortage shares can be shown to the customer.",
+   "build": "Trace each affected item from the maker's price change to your landed cost to the invoice line. Keep each account's order history to hand, so allocation follows past demand and a spike can be told from genuine need.",
+   "catch": "A surcharge hidden inside the price, or a tariff formula that differs from the actual duty, will be found by the customer's audit.",
+   "tables": [
+    "fct_po_line",
+    "fct_receipt",
+    "fct_invoice_line",
+    "dim_contract_price",
+    "dim_item"
+   ],
+   "method": "Trend projection",
+   "seen": "when the maker's price file lands",
+   "without": "when margin falls or the customer disputes a price"
+  },
+  "D6": {
+   "watch": "Maker program payments against the performance you delivered, with the share of each rebate tied to accounts bought on contract.",
+   "build": "Join each program's terms to the 867 resale reports and the invoice lines that earned it. Then you can see the payment, the performance behind it, and any customer pushed off a GPO contract to earn it.",
+   "catch": "Chargebacks for a member that is not eligible are rejected on the 849, so a rebate that depends on such sales can reverse.",
+   "tables": [
+    "fct_chargeback",
+    "fct_fee_trace",
+    "fct_invoice_line",
+    "dim_contract_price",
+    "dim_facility"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "when the maker's program report posts",
+   "without": "at the quarterly program statement"
+  },
+  "D7": {
+   "watch": "Cost per line of each warehouse, restocking and courier service against what the customer pays, by site and unit of measure.",
+   "build": "Build a cost to serve for each logistics service from shipment and receipt records before you bid. Price from that cost and the volume the customer commits to, and the bid will hold after award.",
+   "catch": "Low unit of measure picks cost more per line, and a promise made without that cost leaves the margin to the warehouse.",
+   "tables": [
+    "fct_shipment_service",
+    "fct_receipt",
+    "fct_po_line",
+    "fct_inventory",
+    "dim_facility"
+   ],
+   "method": "Optimization",
+   "seen": "before the bid is priced",
+   "without": "when the first year's margin is reviewed"
+  },
+  "D8": {
+   "watch": "Renewal value to each account by year: savings delivered, fill rate, billing errors and GPO fees paid, set against a rival's offer.",
+   "build": "Collect the account's last year of invoices, claims and disputes into one view of price accuracy and service. Show the customer what the markup bought and where a rival's lower markup would add cost.",
+   "catch": "A rival's low markup often carries higher fees or lost GPO tier, so compare total cost, not markup alone.",
+   "tables": [
+    "fct_invoice_line",
+    "fct_chargeback",
+    "fct_shipment_service",
+    "dim_contract_price",
+    "dim_facility"
+   ],
+   "method": "Ranking",
+   "seen": "months before the renewal bid",
+   "without": "when the customer asks for bids"
+  },
+  "D9": {
+   "watch": "Order size, delivery window and payment days for each surgery center or home account, against what it costs to serve.",
+   "build": "Set cost to serve by order and by delivery window for the small sites first, and track payment days beside it. Price minimums and early delivery from that, before a new group is quoted.",
+   "catch": "A new center's price file is often loaded late or on the wrong tier, so check each new site's contract before the first order.",
+   "tables": [
+    "fct_po_line",
+    "fct_shipment_service",
+    "fct_invoice_line",
+    "dim_facility",
+    "dim_contract_price"
+   ],
+   "method": "Optimization",
+   "seen": "when the first orders arrive",
+   "without": "when the account's margin or payment is reviewed"
+  },
+  "D10": {
+   "watch": "Days of stock, expiry dates and counts of consigned items by customer, against the par level and the physical count.",
+   "build": "Compare each consignment count with shipped, used and returned quantities from your own warehouse system. Each mismatch then has a source, and near-expiry stock is flagged before it ages out.",
+   "catch": "Opened but unused items and RFID bins raise questions on who pays, so the terms need to say it.",
+   "tables": [
+    "fct_inventory",
+    "fct_receipt",
+    "fct_shipment_service",
+    "dim_item",
+    "dim_facility"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "at each count",
+   "without": "when the customer's year-end count disagrees"
+  },
+  "D11": {
+   "watch": "Lots shipped by customer and location, matched against recall notices, with credit expected from the maker for returned stock.",
+   "build": "Match each lot in the FDA enforcement report to your shipments so you can name every customer who got it, within hours. Include lots shipped as backorder substitutes.",
+   "catch": "Lot numbers missing from shipment records slow a recall, and the recall text lists lots in free form, so matching takes cleaning.",
+   "tables": [
+    "fct_recall",
+    "fct_shipment_service",
+    "fct_receipt",
+    "fct_inventory",
+    "xref_item"
+   ],
+   "method": "Reconciliation rule",
+   "seen": "the day the recall posts",
+   "without": "when the maker or a hospital calls you"
+  },
+  "D12": {
+   "watch": "Cost to serve by account and by order: lines per order, order size, returns, delivery miles and manual orders by fax.",
+   "build": "Join each order to its handling and delivery cost to see which accounts and order types lose money. Then bring the data to the customer with a specific change to order size or channel.",
+   "catch": "Allocated overhead can make a good account look poor, so keep direct costs separate.",
+   "tables": [
+    "fct_po_line",
+    "fct_shipment_service",
+    "fct_invoice_line",
+    "fct_receipt",
+    "dim_facility"
+   ],
+   "method": "Ranking",
+   "seen": "within a month of the orders",
+   "without": "when annual account profitability is run"
+  }
+ }
+}
