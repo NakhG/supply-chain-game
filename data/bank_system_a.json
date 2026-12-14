@@ -3,32 +3,32 @@
   "id": "system-H1-01",
   "role": "system",
   "play": "H1",
-  "title": "Glove invoices above contract price",
-  "situation": "An invoice audit finds your distributor (the company that stores and delivers your supplies) billed nitrile exam gloves at $9.80 a box for seven months, while your contract price is $8.40. That is about 22,000 boxes and roughly $30,800 overbilled.",
+  "title": "Gloves billed above contract",
+  "situation": "An invoice audit finds your distributor billed nitrile exam gloves at $9.80 a box for seven months. Your contract price is $8.40. Across about 22,000 boxes, that is roughly $30,800 overbilled.",
   "options": [
    {
-    "text": "Send the distributor the line-by-line variance, ask for a credit memo and have the price file corrected.",
+    "text": "Send the distributor the variance, ask for a credit memo and get the price file corrected.",
     "margin": 2,
     "trust": 1,
-    "why": "Distributors expect price audits and usually credit documented gaps within a billing cycle. Fixing the price file stops the overbilling from running on."
+    "why": "Distributors expect price audits and usually credit a documented gap within a billing cycle. With the file fixed, the overbilling stops."
    },
    {
     "text": "Deduct the $30,800 from next week's payment without explaining the shortfall.",
     "margin": 2,
     "trust": -1,
-    "why": "You get the money, but unexplained deductions jam the distributor's accounts receivable and invite holds on your orders. The price file also stays wrong."
+    "why": "You get the money. The distributor's receivables team can't match the short payment, holds start showing up on your orders, and the price file stays wrong."
    },
    {
-    "text": "Let this one go, since the distributor has been reliable all year and a dispute over a single item could sour next spring's renewal.",
+    "text": "Let it go and keep paying the invoices as billed.",
     "margin": -1,
     "trust": 1,
-    "why": "The relationship survives, but a wrong price file keeps costing you every month. A documented credit request is routine and costs no goodwill."
+    "why": "The relationship stays calm, and the wrong price file keeps charging you $9.80 a box every month."
    },
    {
-    "text": "Hand the finding to a contingency audit firm (one paid a share of what it recovers), which keeps 35% but saves your team the follow-up.",
+    "text": "Hand the finding to a contingency audit firm and let it file the claim for 35% of what it recovers.",
     "margin": 1,
     "trust": 0,
-    "why": "Contingency firms earn their share on big lookbacks across many vendors. On one documented line you can claim yourself, paying a third of it away is a poor trade."
+    "why": "The firm does the follow-up and keeps over a third of a claim you could have filed yourself with one letter."
    }
   ]
  },
@@ -36,32 +36,32 @@
   "id": "system-H1-02",
   "role": "system",
   "play": "H1",
-  "title": "Suture tier missing two surgery centers",
-  "situation": "Your suture maker moved you from its Tier 3 price to Tier 2 (tiers are discount levels set by how much you buy), saying your volume fell below the threshold. Its count leaves out two surgery centers you bought last year, which still order under their old account numbers. The difference is 4% on $2.1 million, about $84,000 a year.",
+  "title": "Two surgery centers left out",
+  "situation": "Your suture maker drops you from its Tier 3 price to Tier 2 and says your volume fell below the threshold. Its count leaves out two surgery centers you bought last year, which still order under their old account numbers. The gap is 4% on $2.1 million, about $84,000 a year.",
   "options": [
    {
-    "text": "Tell the maker you will move all sutures to a rival unless Tier 3 is restored today.",
+    "text": "Tell the maker you'll move all sutures to a rival unless Tier 3 comes back today.",
     "margin": 1,
     "trust": -1,
-    "why": "A threat may work this once, but the maker's team now sees you as a risk, and the real gap, unlinked accounts, is still unfixed."
+    "why": "The threat may work this once. The maker's team now sees you as a risk, and the two accounts are still unlinked."
    },
    {
-    "text": "Send the acquisition papers, ask the maker to link the centers' accounts to yours and recalculate the tier.",
+    "text": "Send the acquisition papers and ask the maker to link the centers' accounts.",
     "margin": 2,
     "trust": 1,
-    "why": "Makers set tiers from the accounts they can see. Once the centers are tied to your system the volume counts, and the tier usually comes back with a credit."
+    "why": "Makers set tiers from the accounts they can see. Once the centers sit under your system, their volume counts and the tier usually comes back with a credit."
    },
    {
-    "text": "Accept Tier 2 for now and ask your GPO (group purchasing organization, which negotiates contracts for many hospitals) to raise it at the annual review.",
+    "text": "Accept Tier 2 for now and ask your GPO to raise it at the annual review.",
     "margin": 0,
     "trust": 1,
-    "why": "The GPO can help, but a year of waiting costs about $84,000 that one account update could have saved."
+    "why": "The GPO can help, but a year of waiting costs about $84,000 that one account update would have saved."
    },
    {
-    "text": "Say nothing, pay the Tier 2 price and quietly start planning to move your suture volume to a rival maker next year.",
+    "text": "Pay the Tier 2 price without a word and start planning to move your sutures to a rival.",
     "margin": -1,
     "trust": 0,
-    "why": "You keep paying the higher price while planning a switch the maker never had a chance to prevent. The tier problem was a data problem."
+    "why": "You keep paying more while planning a switch the maker never got a chance to prevent. The whole problem was two account numbers."
    }
   ]
  },
@@ -70,31 +70,31 @@
   "role": "system",
   "play": "H1",
   "title": "The same invoice paid twice",
-  "situation": "Accounts payable paid a $48,000 invoice for ultrasound probes twice, once against the purchase order and once from an emailed copy. A quick scan turns up 37 other likely duplicates worth about $112,000 across many vendors over three years.",
+  "situation": "Accounts payable paid a $48,000 invoice for ultrasound probes twice, once against the purchase order and once from an emailed copy. A quick scan turns up 37 other likely duplicates, about $112,000 across many vendors over three years.",
   "options": [
    {
-    "text": "Ask the probe vendor for its $48,000 back this week, since it is the one large and clearly documented case, and leave the small ones.",
+    "text": "Ask the probe vendor for its $48,000 back this week and leave the small ones.",
     "margin": 1,
     "trust": 1,
-    "why": "You recover the biggest one, but leave $112,000 behind and keep the gap in your payment controls open."
+    "why": "You recover the biggest one. The other $112,000 stays out, and emailed copies can still get paid."
    },
    {
-    "text": "Quietly net each duplicate against that vendor's open invoices without notice.",
+    "text": "Net each duplicate against that vendor's open invoices without notice.",
     "margin": 2,
     "trust": -1,
-    "why": "The cash comes back, but vendors see unexplained short payments and spend weeks reconciling them. Some will put your account on credit hold."
+    "why": "The cash comes back. Vendors see unexplained short payments, spend weeks reconciling them, and some put your account on credit hold."
    },
    {
-    "text": "Run a duplicate-payment review across every vendor, ask for refunds with proof and block invoices with no purchase order.",
+    "text": "Review duplicates across every vendor, claim refunds and block invoices with no purchase order.",
     "margin": 2,
     "trust": 1,
-    "why": "Most vendors return documented duplicates promptly. The control change closes the emailed-copy path that caused them."
+    "why": "Most vendors return documented duplicates promptly. The new block closes the emailed-copy path that caused them."
    },
    {
-    "text": "Hire a recovery firm for a three-year lookback at 30% of what it finds, and leave the payment controls as they are for now.",
+    "text": "Hire a recovery firm for a three-year lookback at 30% of what it finds and leave payment controls as they are.",
     "margin": 1,
     "trust": 0,
-    "why": "You get most of the money back with little staff time, but pay a third of it away and the next duplicates are already on their way."
+    "why": "Most of the money comes back with little staff time. The firm keeps 30%, and the next duplicates are already being paid."
    }
   ]
  },
@@ -102,8 +102,8 @@
   "id": "system-H1-04",
   "role": "system",
   "play": "H1",
-  "title": "Credits sitting unused on a statement",
-  "situation": "A vendor statement shows $63,000 in credits for returned implants sitting unused on your account for 18 months. The vendor's terms say credits expire after 24 months.",
+  "title": "Credits sitting on a statement",
+  "situation": "A vendor statement shows $63,000 in credits for returned implants, unused on your account for 18 months. The vendor's terms say credits expire after 24 months.",
   "options": [
    {
     "text": "Write the credits off as too old to chase.",
@@ -112,23 +112,23 @@
     "why": "The vendor's own statement documents them. You hand back $63,000 you were owed, six months before you had to."
    },
    {
-    "text": "Ask the rep (the vendor's salesperson) to swap the credits for free disposables for the cardiology lab, kept off the books.",
+    "text": "Ask the rep to swap the credits for free disposables for the cardiology lab, kept off the books.",
     "margin": 1,
     "trust": -2,
-    "why": "Goods taken off the books break your own accounting rules and can look like a gift tied to future purchases. Auditors and compliance would both object.",
+    "why": "Goods taken off the books break your own accounting rules and can look like a gift tied to future purchases. Auditors and compliance both object.",
     "redline": true
    },
    {
-    "text": "Ask for a refund check through the vendor's 90-day process, which keeps the credits separate from your normal invoice payments.",
+    "text": "Ask for a refund check through the vendor's 90-day process.",
     "margin": 1,
     "trust": 1,
-    "why": "It works, but it is slower than applying the credits to invoices you already owe and it does nothing about the next batch."
+    "why": "The money arrives, more slowly than if you had applied the credits to invoices you already owe. Nothing changes for the next batch."
    },
    {
-    "text": "Have accounts payable apply the credits to open invoices this month, and check top vendors' statements every quarter.",
+    "text": "Apply the credits to open invoices and check top vendors' statements quarterly.",
     "margin": 2,
     "trust": 1,
-    "why": "Applying credits is routine for both sides. A quarterly statement check catches the next batch before it expires."
+    "why": "Both sides apply credits like this routinely. The quarterly check catches the next batch before it expires."
    }
   ]
  },
@@ -136,32 +136,32 @@
   "id": "system-H1-05",
   "role": "system",
   "play": "H1",
-  "title": "Catheter price and the unit of measure",
-  "situation": "An audit flags 9,000 urinary catheter kits billed at $14.20 against a contract price of $12.90, about $11,700. The distributor points to a contract amendment: $12.90 is the price by the case, and buying single units, which your floors do, costs $14.20. Nobody on your team had read the amendment.",
+  "title": "Case price, single units",
+  "situation": "An audit flags 9,000 urinary catheter kits billed at $14.20 against a contract price of $12.90, about $11,700. The distributor points to a contract amendment: $12.90 is the case price, and single units, which your floors buy, cost $14.20. Nobody on your team had read the amendment.",
   "options": [
    {
-    "text": "Demand the full $11,700 credit anyway, because $12.90 is the headline contract price and the amendment was never flagged to you.",
+    "text": "Demand the full $11,700 credit anyway at the headline contract price.",
     "margin": 1,
     "trust": -1,
-    "why": "The amendment was on your side's desk too. Pushing a claim you would lose costs credibility for the next dispute where you are right."
+    "why": "The amendment was on your desk too. You lose the claim, and the distributor takes your next dispute less seriously, even one you're right about."
    },
    {
     "text": "Accept the bills as correct and close the audit finding.",
     "margin": 0,
     "trust": 1,
-    "why": "Accurate, but you miss the real lesson: you pay a premium for single units every day."
+    "why": "The finding closes. Your floors keep paying the single-unit premium every day."
    },
    {
-    "text": "Accept that the single-unit price applies, and move the busiest floors to case ordering through your warehouse.",
+    "text": "Accept the single-unit price and move floors to case ordering through your warehouse.",
     "margin": 1,
     "trust": 2,
-    "why": "The bill was right, so the saving sits in how you order. Case buying through your own warehouse captures the lower price from now on."
+    "why": "The bill stands, and the saving moves to how you order. Case buying through your own warehouse gets the lower price from now on."
    },
    {
-    "text": "Accept the bills and ask your group purchasing organization to negotiate a lower single-unit price for every member at the next renewal.",
+    "text": "Accept the bills and ask your GPO for a lower single-unit price for every member at renewal.",
     "margin": 1,
     "trust": 1,
-    "why": "Reasonable, though it waits a year and may not come. Changing how your floors order gets the case price now."
+    "why": "That waits a year and may not come. Changing how your floors order gets the case price now."
    }
   ]
  },
@@ -169,17 +169,17 @@
   "id": "system-H1-06",
   "role": "system",
   "play": "H1",
-  "title": "Hip implant tier you never claimed",
-  "situation": "Your contract with a hip implant maker drops prices 5% once its share of your hip cases passes 80%. You have been at 82% for two quarters, worth about $170,000 a year on $3.4 million of spend. The contract requires you to submit a share report each quarter, and you never have.",
+  "title": "A hip tier never claimed",
+  "situation": "Your hip implant contract drops prices 5% once the maker's share of your hip cases passes 80%. You have been at 82% for two quarters, worth about $170,000 a year on $3.4 million of spend. The contract requires a share report each quarter, and you have never sent one.",
   "options": [
    {
-    "text": "Submit the share reports from your own case data and ask for the tier from the quarter you crossed 80%.",
+    "text": "Submit share reports and ask for the tier from the quarter you crossed 80%.",
     "margin": 2,
     "trust": 1,
-    "why": "The maker cannot pay a tier on data it never received. A clean report often earns at least some backdated credit and sets up every quarter after."
+    "why": "The maker can't pay a tier on data it never got. A clean report often earns some backdated credit and sets up every quarter after."
    },
    {
-    "text": "Report a higher share by leaving out a rival's bill-only implants (ones a rep brings to the operating room and bills afterward).",
+    "text": "Report a higher share by leaving out a rival's bill-only implants.",
     "margin": 2,
     "trust": -2,
     "why": "Leaving cases out of a share report is a false statement to a supplier. If the maker audits, you lose the tier and its trust."
@@ -188,13 +188,13 @@
     "text": "Wait and raise the tier at the annual business review.",
     "margin": -1,
     "trust": 0,
-    "why": "Every quarter of waiting is about $42,000 you will probably never recover."
+    "why": "Each quarter of waiting costs about $42,000. Most of it never comes back."
    },
    {
-    "text": "Start sending reports from this quarter on and let the past two quarters go, so your first request to the maker stays friendly.",
+    "text": "Send reports from this quarter on and let the past two quarters go.",
     "margin": 1,
     "trust": 1,
-    "why": "It keeps things smooth, but the contract gave you the tier when you crossed it. Asking for the back credit with clean data is a normal request."
+    "why": "Things stay friendly, and two quarters of a tier the contract already gave you go unclaimed. Asking for back credit with clean data would have been a normal request."
    }
   ]
  },
@@ -202,32 +202,32 @@
   "id": "system-H1-07",
   "role": "system",
   "play": "H1",
-  "title": "Distributor finds an error in your favor",
-  "situation": "Your distributor says its price file had your suction tubing at $1.10 instead of the contract's $1.45 for eight months, and it wants to rebill you about $22,000. You have spent the past year pressing it to credit errors that went the other way.",
+  "title": "An error in your favor",
+  "situation": "Your distributor says its price file had your suction tubing at $1.10 instead of the contract's $1.45 for eight months. It wants to rebill you about $22,000. You have spent the past year pressing it to credit errors that went the other way.",
   "options": [
    {
-    "text": "Refuse the rebill on the grounds that the price file was its job, and that you pay it a markup partly to get prices right.",
+    "text": "Refuse the rebill and tell the distributor the price file was its job.",
     "margin": 1,
     "trust": -1,
-    "why": "You may keep the money this time, but you have argued that the price file only counts when it favors you. Your next credit request gets the same answer."
+    "why": "You may keep the money this time. When you next ask for a credit, the distributor reminds you that the price file only seemed to count when it favored you."
    },
    {
-    "text": "Check each claimed line against the contract and order history, and pay what the contract supports.",
+    "text": "Check each line against the contract and pay what it supports.",
     "margin": 1,
     "trust": 2,
-    "why": "Audits run both ways. Checking often trims the claim, since some lines turn out to be another item or tier, and paying what is truly owed keeps your own credit requests credible."
+    "why": "Some lines usually turn out to be another item or tier, so the claim shrinks. The next time you ask for a credit, the distributor pays it without a fight."
    },
    {
-    "text": "Pay the $22,000 as billed to keep the relationship smooth.",
+    "text": "Pay the $22,000 as billed.",
     "margin": -2,
     "trust": 1,
-    "why": "Paying unchecked charges invites more of them. Rebills are as prone to error as the original bills."
+    "why": "The distributor stays happy, and unchecked rebills keep coming. They carry as many errors as the original bills."
    },
    {
-    "text": "Offer to settle at half the amount right away, so neither side spends staff time reconciling eight months of orders.",
+    "text": "Offer to settle at half the amount right away.",
     "margin": 1,
     "trust": 0,
-    "why": "It ends the matter fast, but you may pay for lines that were priced right, or refuse part of a fair claim the distributor could prove."
+    "why": "It ends fast. You may pay for lines that were priced right, or refuse part of a claim the distributor could prove."
    }
   ]
  },
@@ -235,32 +235,32 @@
   "id": "system-H1-08",
   "role": "system",
   "play": "H1",
-  "title": "New GPO price loaded ten weeks late",
-  "situation": "Your GPO (group purchasing organization, which negotiates contracts for many hospitals) lowered the price of IV start kits effective March 1, but your distributor did not load it until May 15. You paid the old price on ten weeks of orders, about $6,200.",
+  "title": "Ten weeks at the old price",
+  "situation": "Your GPO cut the price of IV start kits effective March 1, but your distributor didn't load the new price until May 15. For ten weeks you paid the old one, about $6,200 in all.",
   "options": [
    {
-    "text": "Ask the GPO to chase the distributor for you, since the price change came from its contract and its staff know the effective dates.",
+    "text": "Ask the GPO to chase the distributor.",
     "margin": 1,
     "trust": 1,
-    "why": "The GPO can help, but it adds a step, and your distributor is the one holding the price file."
+    "why": "It can, but that adds a step. The distributor holds the price file and does the rebill either way."
    },
    {
-    "text": "Send the distributor the GPO's effective date, ask it to rebill from March 1 and check price-file loads monthly.",
+    "text": "Send the distributor the March 1 date, ask for a rebill and check loads monthly.",
     "margin": 2,
     "trust": 1,
-    "why": "Distributors routinely rebill and recover the difference from the maker. A monthly check catches the next late load, which across hundreds of items is worth far more than $6,200."
+    "why": "Distributors rebill this routinely and recover it from the maker. The monthly check catches the next late load before it runs ten weeks."
    },
    {
-    "text": "Skip it, since $6,200 is not worth an analyst's time.",
+    "text": "Let it go.",
     "margin": -1,
     "trust": 0,
-    "why": "Late loads repeat across hundreds of items. Skipping small ones teaches nobody to load on time."
+    "why": "Only $6,200 is at stake this time. Late loads recur across hundreds of items, and nobody upstream has a reason to load faster."
    },
    {
-    "text": "Claim a ten-week credit on every item in the IV category, on the theory that any of them might have been loaded late too.",
+    "text": "Claim ten weeks of credit on every item in the IV category, not only the start kits.",
     "margin": 1,
     "trust": -1,
-    "why": "Claiming items whose price never changed makes the distributor check every line you send, which slows your valid credits too."
+    "why": "Most of those prices never changed. The distributor starts checking every credit you send, including the valid ones."
    }
   ]
  },
@@ -268,32 +268,32 @@
   "id": "system-H1-09",
   "role": "system",
   "play": "H1",
-  "title": "Top tier based on a partner's volume",
-  "situation": "Your wound dressing contract gives you the top price tier (discount level) based on combined volume with an affiliate system. The affiliate stopped buying with you in June. The maker has not noticed, and the tier is worth about $55,000 a year to you.",
+  "title": "A tier built on a partner",
+  "situation": "Your wound dressing contract gives you the top price tier based on combined volume with an affiliate system. The affiliate stopped buying with you in June. The maker hasn't noticed, and the tier is worth about $55,000 a year.",
   "options": [
    {
-    "text": "Tell the maker, and offer to move all 12 hospitals' dressings to it to earn the tier yourself.",
+    "text": "Tell the maker and offer to move all 12 hospitals' dressings to it.",
     "margin": 1,
     "trust": 2,
-    "why": "Being straight protects the account, and offering real volume gives the maker a reason to keep you near the tier."
+    "why": "The maker hears it from you first. With that much volume on offer, it has a reason to keep you at or near the tier."
    },
    {
-    "text": "Say nothing and keep the top tier until the maker's own reconciliation catches the change, which could take a year or more.",
+    "text": "Say nothing and keep the top tier until the maker's reconciliation catches it, which could take a year or more.",
     "margin": 2,
     "trust": -2,
-    "why": "When the maker reconciles, it will likely bill back the gap and treat your other claims with suspicion."
+    "why": "When the maker reconciles, it likely bills back the gap and starts doubting your other claims."
    },
    {
-    "text": "Tell the maker and accept the lower tier, since the volume that earned it is no longer there.",
+    "text": "Tell the maker and accept the lower tier.",
     "margin": -1,
     "trust": 2,
-    "why": "Honest, but you skip the chance to earn the price back with volume you could move anyway."
+    "why": "The maker appreciates it. You pay about $55,000 more a year and never try to win the price back with volume you could move anyway."
    },
    {
-    "text": "Tell the maker, then move every dressing in the system to a rival whose standard price is close to the top tier.",
+    "text": "Tell the maker, then move every dressing in the system to a rival with a near-top-tier price.",
     "margin": 0,
     "trust": 0,
-    "why": "A switch costs nurse retraining and may not beat the tier you could have earned by consolidating."
+    "why": "Nurses retrain on new dressings, and the rival's price may not beat the tier you could have earned by consolidating."
    }
   ]
  },
@@ -301,32 +301,32 @@
   "id": "system-H2-01",
   "role": "system",
   "play": "H2",
-  "title": "Electrode contract quietly expired",
+  "title": "Electrode contract lapsed",
   "situation": "Your contract for heart monitor electrodes expired four months ago, and nobody owned the renewal. Invoices have jumped from $0.21 to $0.34 each on about 1.2 million electrodes a year.",
   "options": [
    {
-    "text": "Switch overnight to a rival electrode at a lower price, without asking the nurses who place them.",
+    "text": "Switch overnight to a cheaper rival electrode without asking the nurses who place them or testing how well it reads.",
     "margin": 1,
     "trust": -1,
-    "why": "A new electrode can change how well monitors read. Nurses who were never asked will push back, and some readings may suffer."
+    "why": "A new electrode can change how well monitors read. Nurses who were never asked push back, and some readings may suffer."
    },
    {
     "text": "Pay list price until your GPO's next contract cycle.",
     "margin": -2,
     "trust": 0,
-    "why": "That is about $156,000 a year in avoidable cost."
+    "why": "You pay about $156,000 a year you didn't have to."
    },
    {
-    "text": "Ask the maker to renew at the old price back to the expiry date, credit the gap and set renewal alerts.",
+    "text": "Ask the maker to renew at the old price to the expiry date, credit the gap and set renewal alerts.",
     "margin": 2,
     "trust": 1,
-    "why": "Makers often agree to backdate a renewal to keep the account. Alerts 180 days out stop the next contract from falling to list price."
+    "why": "Makers often backdate a renewal to keep the account. Alerts 180 days out stop the next contract from falling to list price."
    },
    {
-    "text": "Ask your GPO (group purchasing organization) to add this electrode to its national contract so every member gets a fair price going forward.",
+    "text": "Ask your GPO to add this electrode to its national contract for every member.",
     "margin": 1,
     "trust": 1,
-    "why": "Worth doing for the long run, but it does not recover four months of list prices."
+    "why": "Members get a fair price going forward. The four months you paid at list price stay paid."
    }
   ]
  },
@@ -334,32 +334,32 @@
   "id": "system-H2-02",
   "role": "system",
   "play": "H2",
-  "title": "Stapler deal with no price cap",
+  "title": "Stapler deal with open increases",
   "situation": "You are signing a five-year deal for surgical stapler reloads, about $1.8 million a year. The maker offers 8% off now with yearly increases tied to market conditions, or 5% off with increases capped at 3% a year.",
   "options": [
    {
-    "text": "Take the 8% now and plan to push back on each yearly increase as it arrives, using benchmarks from your GPO (group purchasing organization).",
+    "text": "Take the 8% and push back on each yearly increase with benchmarks from your GPO's contracts.",
     "margin": 1,
     "trust": -1,
-    "why": "The first-year saving looks best, but open-ended increases leave you fighting every year, and the price drifts up anyway."
+    "why": "Year one looks best. After that you fight every increase, and the price drifts up anyway."
    },
    {
-    "text": "Take the 5% with the 3% cap, since it is the safer of the two offers on the table.",
+    "text": "Take the 5% with the 3% cap as offered.",
     "margin": 1,
     "trust": 1,
-    "why": "Safe, but you accepted the first offer without asking for more."
+    "why": "Years two through five are protected. You took the first offer without asking for more."
    },
    {
-    "text": "Sign one-year deals instead to keep your options open.",
+    "text": "Sign one-year deals instead and re-bid each year.",
     "margin": -1,
     "trust": 0,
-    "why": "Short deals give up most of the discount and repeat the work every year."
+    "why": "Short deals give up most of the discount, and the contract work repeats every year."
    },
    {
-    "text": "Counter at 7% off with the 3% cap, and ask for a price no higher than similar buyers get.",
+    "text": "Counter at 7% off with the 3% cap and a price no higher than similar buyers get.",
     "margin": 2,
     "trust": 1,
-    "why": "The cap protects years two through five, and the similar-buyer clause keeps the price honest. Makers often meet in the middle to lock in five years of volume."
+    "why": "The cap protects years two through five, and the similar-buyer clause keeps the price in line. Makers often meet in the middle to lock in five years of volume."
    }
   ]
  },
@@ -367,32 +367,32 @@
   "id": "system-H2-03",
   "role": "system",
   "play": "H2",
-  "title": "Cheaper IV fluids without shortage terms",
-  "situation": "Your IV fluid maker will cut $90,000 a year from your price if you drop the allocation clause, which guarantees you your usual share during a shortage. IV fluids have run short nationally before.",
+  "title": "Cheaper fluids, no shortage terms",
+  "situation": "Your IV fluid maker will cut $90,000 a year from your price if you drop the allocation clause. That clause guarantees your usual share during a shortage, and IV fluids have run short nationally before.",
   "options": [
    {
-    "text": "Drop the clause and take the $90,000, since the maker has supplied you reliably for years.",
+    "text": "Drop the clause and take the $90,000.",
     "margin": 2,
     "trust": -2,
-    "why": "The saving looks good until a shortage, when patients need fluids and you have no claim on supply."
+    "why": "The saving holds until the next shortage. Then patients need fluids and you have no claim on supply."
    },
    {
-    "text": "Keep the clause and add one making the maker pay the extra cost of substitutes if it fails to supply.",
+    "text": "Keep the clause and add one making the maker pay for substitutes if it fails to supply.",
     "margin": 1,
     "trust": 2,
-    "why": "Shortage terms are only worth something before a shortage. The new clause turns a supply promise into money if the maker misses."
+    "why": "You keep your claim on supply. If the maker misses, it pays the extra cost of whatever you buy instead."
    },
    {
-    "text": "Split your volume between two makers, with no allocation clause in either contract, so one can cover if the other runs short.",
+    "text": "Split your volume between two makers, with no allocation clause in either contract.",
     "margin": 0,
     "trust": 1,
-    "why": "Two sources help, but without allocation terms both can cut you first in a shortage."
+    "why": "Two sources help. Without allocation terms, both can cut you first in a shortage."
    },
    {
-    "text": "Drop the clause, take the $90,000 and spend part of it holding 60 days of IV fluids in your own warehouse.",
+    "text": "Drop the clause, take the $90,000 and hold 60 days of IV fluids in your own warehouse, using the extra space.",
     "margin": 1,
     "trust": 0,
-    "why": "Your own stock helps for a short shortage, but fluids are bulky, the space costs money, and a long shortage outlasts it with no claim on the maker."
+    "why": "Your stock covers a brief shortage. Fluids are bulky, the space costs money, and a long shortage outlasts the stock with no claim on the maker."
    }
   ]
  },
@@ -400,33 +400,33 @@
   "id": "system-H2-04",
   "role": "system",
   "play": "H2",
-  "title": "Peer pays less for the same anchor",
-  "situation": "At a conference, a peer CFO says her system pays $410 for a bone anchor you buy at $520. You use about 2,000 a year, so the gap is about $220,000. Your contract promises a price no higher than similar buyers get, and lets an independent auditor check that once a year.",
+  "title": "A peer pays $410",
+  "situation": "At a conference, a peer CFO says her system pays $410 for a bone anchor you buy at $520. You use about 2,000 a year, so the gap is about $220,000. Your contract promises a price no higher than similar buyers get and lets an independent auditor check that once a year.",
   "options": [
    {
-    "text": "Invoke the clause in writing and ask for this year's independent audit of prices to similar buyers.",
+    "text": "Invoke the clause in writing and ask for this year's independent audit.",
     "margin": 2,
     "trust": 1,
-    "why": "The clause was written for exactly this. An auditor settles it without anyone exposing another buyer's private pricing."
+    "why": "The clause covers exactly this. An auditor settles it without anyone exposing another buyer's pricing."
    },
    {
-    "text": "Ask the peer for a copy of her invoice and send it to the maker as proof of the gap.",
+    "text": "Ask the peer for a copy of her invoice and send it to the maker.",
     "margin": 1,
     "trust": -2,
-    "why": "Her pricing is confidential to her contract. Using it breaks her trust, may breach her agreement, and swapping prices between rivals worries antitrust lawyers.",
+    "why": "Her pricing is confidential to her contract, and passing it on may breach her agreement. Rival systems swapping prices also draws antitrust attention.",
     "redline": true
    },
    {
-    "text": "Ignore it as conference hearsay.",
+    "text": "Treat it as conference hearsay and do nothing.",
     "margin": -1,
     "trust": 0,
-    "why": "You paid for that clause in the negotiation. Not using it leaves money on the table."
+    "why": "You paid for that clause in the negotiation, and the $220,000 gap stays."
    },
    {
-    "text": "Ask your GPO (group purchasing organization)'s benchmarking service for the anonymous price range on that anchor and take the range to the maker.",
+    "text": "Ask your GPO's benchmarking service for the anonymous price range and take it to the maker.",
     "margin": 1,
     "trust": 1,
-    "why": "Useful backup, but the audit right in your own contract is the stronger tool."
+    "why": "The range backs you up. The audit right in your own contract settles the question more firmly."
    }
   ]
  },
@@ -434,32 +434,32 @@
   "id": "system-H2-05",
   "role": "system",
   "play": "H2",
-  "title": "Auto-renewal window closing in ten days",
-  "situation": "Your contract for patient warming blankets renews itself for three years unless you give notice 120 days before expiry, and that window closes in ten days. A benchmark suggests you pay about 15% above market, roughly $40,000 a year.",
+  "title": "Ten days to give notice",
+  "situation": "Your contract for patient warming blankets renews itself for three years unless you give notice 120 days before expiry. That window closes in ten days. A benchmark suggests you pay about 15% above market, roughly $40,000 a year.",
   "options": [
    {
-    "text": "Let it renew, since ten days is too little time to run a bid.",
+    "text": "Let the contract renew for another three years.",
     "margin": -1,
     "trust": 0,
-    "why": "That locks in three years at a price you already know is high."
+    "why": "You lock in three years at a price you already know is high."
    },
    {
-    "text": "Send notice and tell the incumbent you have already chosen a rival, even though you have not run any bid yet.",
+    "text": "Send notice and tell the incumbent you've chosen a rival, without running any bid.",
     "margin": 1,
     "trust": -1,
-    "why": "A bluff may lower the price, but if the incumbent finds out, your word counts for less at every renewal after."
+    "why": "The bluff may lower the price. If the incumbent finds out, your word counts for less at every renewal after."
    },
    {
-    "text": "Send non-renewal notice today, then invite the incumbent and two rivals to bid on the blankets.",
+    "text": "Send non-renewal notice today, then invite the incumbent and two rivals to bid.",
     "margin": 2,
     "trust": 1,
     "why": "Notice costs nothing and keeps the incumbent competing. Many incumbents match the market rather than lose the account."
    },
    {
-    "text": "Call the incumbent, show it the benchmark and ask for 15% off in exchange for letting the renewal run without notice.",
+    "text": "Call the incumbent, show the benchmark and ask for 15% off in exchange for letting it renew.",
     "margin": 1,
     "trust": 1,
-    "why": "It may work, but once the window closes your leverage is gone and the incumbent knows it. Any promise made on the phone needs to be in the contract before day ten."
+    "why": "It may work, but once the window closes the incumbent knows you can't leave. Any phone promise has to be in the contract before day ten."
    }
   ]
  },
@@ -467,29 +467,29 @@
   "id": "system-H2-06",
   "role": "system",
   "play": "H2",
-  "title": "Mid-contract price hike on drapes",
+  "title": "A 9% hike mid-contract",
   "situation": "Your surgical drape maker announces a 9% increase mid-contract, citing resin costs, and hints supply may tighten if you refuse. Your contract allows increases only at the anniversary, with 90 days' notice and a 4% cap.",
   "options": [
    {
-    "text": "Accept the 9% to protect supply.",
+    "text": "Accept the 9% increase as announced.",
     "margin": -2,
     "trust": 1,
-    "why": "You waive a cap you negotiated, and the maker learns your contract terms bend under pressure."
+    "why": "You waive a cap you negotiated, and the maker learns your terms bend under pressure."
    },
    {
-    "text": "Refuse any increase and raise a complaint about the maker with your GPO (group purchasing organization) and its other members.",
+    "text": "Refuse any increase and complain about the maker to your GPO and its other members.",
     "margin": 1,
     "trust": -1,
-    "why": "You hold the price for now, but a public fight with a supplier you depend on can cost you when supply is short."
+    "why": "You hold the price for now. A public fight with a supplier you depend on can cost you when supply runs short."
    },
    {
-    "text": "Ask for resin cost data and agree to a temporary surcharge with an end date if the numbers back up the maker's claim.",
+    "text": "Ask for resin cost data and agree to a temporary surcharge with an end date if the numbers hold up.",
     "margin": 0,
     "trust": 1,
-    "why": "Fair-minded, but it gives up the cap you already have before the maker earns it."
+    "why": "The maker gets a fair hearing. You give up the cap you already have before the maker has earned that."
    },
    {
-    "text": "Hold to the 4% cap at the anniversary, and offer a two-year extension in exchange for supply priority.",
+    "text": "Hold to the 4% cap at the anniversary and offer a two-year extension for supply priority.",
     "margin": 1,
     "trust": 2,
     "why": "You keep the contract's protection and give the maker something it values. Supply priority answers the hint without a fight."
@@ -500,32 +500,32 @@
   "id": "system-H2-07",
   "role": "system",
   "play": "H2",
-  "title": "No exit clause on ablation catheters",
-  "situation": "You are negotiating five years on a single-source catheter used in cardiac ablation (a procedure that burns tiny areas of heart tissue to fix rhythm problems). The maker offers 6% off if you drop the right to leave early, or 4% off with an exit if a better device clears your value analysis committee (the clinicians and finance staff who review products).",
+  "title": "No exit on ablation catheters",
+  "situation": "You are negotiating five years on a catheter for cardiac ablation that only one maker sells. The maker offers 6% off if you give up the right to leave early, or 4% off with an exit if a better device clears your value analysis committee.",
   "options": [
    {
     "text": "Take the 6% and give up the exit.",
     "margin": 2,
     "trust": -1,
-    "why": "If a clearly better catheter arrives in year two, your doctors are stuck and will blame supply chain."
+    "why": "If a clearly better catheter arrives in year two, your doctors are stuck with this one and blame supply chain."
    },
    {
-    "text": "Take the 4% with an exit if a clearly better catheter clears your value analysis committee.",
+    "text": "Take the 4% with an exit if a better catheter clears the committee.",
     "margin": 1,
     "trust": 2,
-    "why": "Ablation devices change fast. The exit keeps your electrophysiologists free to adopt better tools, and 4% still saves real money."
+    "why": "Ablation devices change fast. Your electrophysiologists stay free to adopt better tools, and the 4% still comes off the price."
    },
    {
-    "text": "Sign a one-year deal at list price so you can re-bid every year as new catheters come to market.",
+    "text": "Sign a one-year deal at list price and re-bid every year.",
     "margin": -2,
     "trust": 1,
-    "why": "Flexible, but you pay full price and redo the work each year."
+    "why": "You stay flexible, pay full price and redo the work each year."
    },
    {
-    "text": "Insist on an exit for any reason at all and the full 6%, and be ready to walk away if the maker says no.",
+    "text": "Insist on an exit for any reason plus the full 6%, and be ready to walk.",
     "margin": 0,
     "trust": 0,
-    "why": "Asking for everything at once can leave you with no deal and list prices."
+    "why": "The maker may say no, and then you have no deal and list prices."
    }
   ]
  },
@@ -533,32 +533,32 @@
   "id": "system-H2-08",
   "role": "system",
   "play": "H2",
-  "title": "140 contracts expiring at once",
-  "situation": "After a GPO (group purchasing organization, which negotiates contracts for many hospitals) contract cycle, 140 of your local contracts expire next quarter, and you have four contract staff. If they lapse, many fall back to list price.",
+  "title": "140 contracts expire at once",
+  "situation": "After a GPO contract cycle, 140 of your local contracts expire next quarter. You have four contract staff. Many of these contracts fall back to list price if they lapse.",
   "options": [
    {
-    "text": "Extend all 140 for a year at current prices so nothing lapses and the team gets breathing room.",
+    "text": "Extend all 140 for a year at current prices.",
     "margin": 1,
     "trust": 1,
-    "why": "It avoids lapses, but leaves the big contracts unexamined for another year."
+    "why": "Nothing lapses, and the big contracts go another year unexamined."
    },
    {
-    "text": "Hire temps to renegotiate every contract by threatening to drop vendors.",
+    "text": "Hire temps to renegotiate every contract with threats to drop vendors.",
     "margin": 1,
     "trust": -1,
-    "why": "Blanket threats from temps damage relationships you will need, and most small contracts were not worth the fight."
+    "why": "Blanket threats from temps damage relationships you'll need again. Most small contracts weren't worth the fight."
    },
    {
     "text": "Rank by spend, renegotiate the 30 contracts that cover 85% of it and extend the rest six months.",
     "margin": 2,
     "trust": 1,
-    "why": "Most savings sit in a few contracts. Short extensions buy time on the rest at no cost."
+    "why": "Most of the savings sit in those 30. The short extensions buy time on the rest at no cost."
    },
    {
-    "text": "Let the GPO prices your distributor already has loaded carry these items once the local contracts lapse.",
+    "text": "Let the GPO prices your distributor already has loaded carry these items once the contracts lapse.",
     "margin": 0,
     "trust": 0,
-    "why": "Some items fall to GPO prices, but local deals that beat the GPO quietly vanish, and items with no GPO price go to list."
+    "why": "Some items fall to GPO prices. Local deals that beat the GPO disappear, and items with no GPO price go to list."
    }
   ]
  },
@@ -566,8 +566,8 @@
   "id": "system-H2-09",
   "role": "system",
   "play": "H2",
-  "title": "Acquired hospitals on a rival contract",
-  "situation": "You just bought two hospitals. Your orthopedic trauma plate contract lets you add new hospitals at your price, but they have their own contract with a rival maker that runs two more years with a 25% early-exit penalty.",
+  "title": "Two hospitals, a rival contract",
+  "situation": "You just bought two hospitals. Your orthopedic trauma plate contract lets you add them at your price, but they have their own contract with a rival maker. It runs two more years, with a 25% penalty for leaving early.",
   "options": [
    {
     "text": "Ask the rival to match your system price for the remaining two years, in exchange for a fair shot at the next bid.",
@@ -576,10 +576,10 @@
     "why": "The rival keeps the account and a chance at more, so it has a reason to say yes. You cut cost without paying the penalty."
    },
    {
-    "text": "Let the rival contract run its course, put the end date on the calendar and bid both makers nine months before it ends.",
+    "text": "Let the rival contract run, put the end date on the calendar and bid both makers nine months before it ends.",
     "margin": 0,
     "trust": 2,
-    "why": "Clean and fair, but you pay the higher price for two years without asking for a match."
+    "why": "Everyone knows where they stand. You pay the higher price for two years without asking for a match."
    },
    {
     "text": "Have surgeons at the new hospitals start using your maker's plates while the rival contract's minimums still apply.",
@@ -591,7 +591,7 @@
     "text": "Break the rival contract now and pay the penalty.",
     "margin": -1,
     "trust": -1,
-    "why": "The penalty eats much of the saving, and surgeons at the new hospitals get forced into a switch on day one."
+    "why": "The penalty eats much of the saving, and surgeons at the new hospitals are forced into a switch on day one."
    }
   ]
  },
@@ -600,22 +600,22 @@
   "role": "system",
   "play": "H3",
   "title": "Rebate claim due in eight days",
-  "situation": "A 3% volume rebate (money the maker pays back for buying enough) on wound vacuum dressings, about $45,000, must be claimed within 60 days of quarter end with a usage report, and the contract allows an amended claim within 90 days. It is day 52, and three of your hospitals have messy item data that will take weeks to clean.",
+  "situation": "A 3% volume rebate on wound vacuum dressings, about $45,000, must be claimed within 60 days of quarter end with a usage report. The contract allows an amended claim within 90 days. It is day 52, and three of your hospitals have messy item data that will take weeks to clean.",
   "options": [
    {
-    "text": "File on time with data from nine hospitals, and send the amended claim for the other three.",
+    "text": "File on time with data from nine hospitals and send an amended claim for the other three.",
     "margin": 2,
     "trust": 1,
-    "why": "Filing on time protects most of the rebate. The amendment recovers the rest once the data is clean."
+    "why": "Filing on time protects most of the rebate. The amendment brings in the rest once the data is clean."
    },
    {
-    "text": "Miss the deadline, clean all twelve hospitals' data properly, and ask the maker for an exception when the full claim is ready.",
+    "text": "Miss the deadline, clean all twelve hospitals' data and ask the maker for an exception.",
     "margin": 0,
     "trust": 0,
-    "why": "Some makers grant one, many do not. You have made $45,000 depend on goodwill."
+    "why": "Some makers grant one, many don't. Now $45,000 depends on goodwill."
    },
    {
-    "text": "Estimate the three hospitals' usage on the high side from last year's numbers and file the whole claim on time.",
+    "text": "Estimate the three hospitals' usage high from last year's numbers and file the whole claim on time.",
     "margin": 2,
     "trust": -2,
     "why": "If the maker audits and finds inflated numbers, you lose the rebate and its trust in every claim after."
@@ -624,7 +624,7 @@
     "text": "Ask the maker for a two-week extension before filing anything.",
     "margin": 1,
     "trust": 1,
-    "why": "Many makers will say yes, but you are asking a favor you did not need. The contract already gives you a way to file now and fix later."
+    "why": "Many makers say yes. You have spent a favor the contract didn't require, since it already lets you file now and fix later."
    }
   ]
  },
@@ -632,33 +632,33 @@
   "id": "system-H3-02",
   "role": "system",
   "play": "H3",
-  "title": "Pacemaker recall and the Medicare claim",
-  "situation": "A pacemaker maker recalls a model, and 14 of your patients get replacements. The maker gives full credit, about $9,000 per device. Medicare requires hospitals to report on the claim any device credit of half the device's cost or more, and pays less to reflect it.",
+  "title": "Recalled pacemakers and Medicare",
+  "situation": "A recall hits one maker's pacemaker model, and 14 of your patients get replacements. The maker gives full credit, about $9,000 per device. Medicare requires hospitals to report on the claim any device credit of half the device's cost or more, and it pays less to reflect it.",
   "options": [
    {
-    "text": "Bill Medicare as normal for the replacements and keep the credits as a recovery for the recall's disruption.",
+    "text": "Bill Medicare as normal for the replacements and keep the credits as recall recovery.",
     "margin": 2,
     "trust": -2,
-    "why": "Billing full payment for a device you got for free is the kind of false claim that leads to repayments and penalties.",
+    "why": "Billing full payment for a device you got free is a false claim. It leads to repayments and penalties.",
     "redline": true
    },
    {
-    "text": "Skip claiming the credits to avoid the extra billing work.",
+    "text": "Skip claiming the credits and the extra billing work.",
     "margin": -2,
     "trust": -1,
-    "why": "You give up $126,000 the maker owes you to avoid a billing step any hospital can learn, and the recall cost lands on your budget."
+    "why": "You give up $126,000 the maker owes you, and the recall cost lands on your budget."
    },
    {
-    "text": "Claim the credits, report each one on its patient's Medicare claim and link billing to supply chain.",
+    "text": "Claim the credits and report each one on its patient's Medicare claim.",
     "margin": 1,
     "trust": 2,
-    "why": "Medicare lowers its payment to reflect the credit, but you keep the credit and stay on the right side of the rules."
+    "why": "Medicare pays less on those claims. You keep the credits and stay inside the rules."
    },
    {
-    "text": "Claim the credits and have billing report them in one batch at year end, once all 14 have arrived.",
+    "text": "Claim the credits and have billing report them in one batch at year end, once all 14 arrive.",
     "margin": 1,
     "trust": -1,
-    "why": "The credit belongs on each patient's claim. If it arrives after billing, the claim is adjusted, and a year-end batch leaves months of overpayments on the books."
+    "why": "Each credit belongs on its patient's claim. A year-end batch leaves months of overpayments on your books."
    }
   ]
  },
@@ -666,32 +666,32 @@
   "id": "system-H3-03",
   "role": "system",
   "play": "H3",
-  "title": "Explants thrown away, warranties lost",
-  "situation": "A hip implant maker's warranty gives credit for a failed part if the removed implant is returned. Your operating rooms routinely discard removed implants. An audit finds 11 eligible revision surgeries last year at about $4,000 of credit each.",
+  "title": "Removed implants in the trash",
+  "situation": "A hip implant maker's warranty credits a failed part if you return the removed implant. Your operating rooms routinely throw removed implants away. An audit finds 11 qualifying surgeries last year that replaced a failed hip, at about $4,000 of credit each.",
   "options": [
    {
-    "text": "Let the maker's sales rep take the removed implants straight from the operating room and file the warranty claims on his own.",
+    "text": "Let the maker's rep take removed implants straight from the operating room and file the claims himself.",
     "margin": 1,
     "trust": -1,
-    "why": "You lose the chain of custody and any pathology review, and you cannot check what the rep claimed or received."
+    "why": "You lose the chain of custody and any pathology review, and you can't check what the rep claimed or received."
    },
    {
-    "text": "Set up an explant return process with the operating rooms and pathology, and claim the warranty credits.",
+    "text": "Set up a return process for removed implants and claim the credits.",
     "margin": 2,
     "trust": 2,
-    "why": "The process recovers credits every year. Credits of half the device's cost or more then go on the Medicare claim, which keeps billing right."
+    "why": "Credits come in every year. Any worth half the device's cost or more go on the Medicare claim, which keeps billing right."
    },
    {
-    "text": "Skip it, since $44,000 a year is small.",
+    "text": "Leave the operating rooms' current disposal practice in place.",
     "margin": -1,
     "trust": 0,
-    "why": "The process costs little once set up and pays every year."
+    "why": "About $44,000 a year keeps going in the trash. A return process would cost little once set up."
    },
    {
-    "text": "Claim last year's credits from surgeons' operative notes, since the implants themselves were thrown away.",
+    "text": "Claim last year's credits from surgeons' operative notes.",
     "margin": 0,
     "trust": -1,
-    "why": "Most warranties require the returned part, so the claims will be denied and look careless."
+    "why": "Most warranties require the returned part. The claims are denied and make your team look careless."
    }
   ]
  },
@@ -699,32 +699,32 @@
   "id": "system-H3-04",
   "role": "system",
   "play": "H3",
-  "title": "Glove rebate nurses may not like",
-  "situation": "A glove maker offers a $60,000 conversion rebate (a payment for moving your volume to it) if you move 90% of glove spend to it within six months. In a trial last year, nurses reported skin problems with its glove, though the maker says a new formula fixes that.",
+  "title": "Gloves the nurses disliked",
+  "situation": "In a trial last year, nurses reported skin problems with one maker's gloves. Now that maker offers a $60,000 conversion rebate if you move 90% of glove spend to it within six months. It says a new formula fixes the skin problems.",
   "options": [
    {
     "text": "Take the rebate and convert every unit by mandate.",
     "margin": 2,
     "trust": -2,
-    "why": "If the skin problems come back, nurses lose faith in supply chain and the conversion unravels before the rebate pays."
+    "why": "If the skin problems return, nurses lose faith in supply chain and the conversion unravels before the rebate pays."
    },
    {
-    "text": "Decline the offer, since nurses had a bad experience with this maker's gloves only last year.",
+    "text": "Decline the offer and keep your current gloves.",
     "margin": 0,
     "trust": 1,
-    "why": "Safe, but you never learn whether the new formula works."
+    "why": "Nurses are spared another round. You never learn whether the new formula works."
    },
    {
-    "text": "Take the rebate and let any unit that complains keep its current glove, counting on the rest to reach 90%.",
+    "text": "Take the rebate and let any unit that complains keep its current glove.",
     "margin": 1,
     "trust": 0,
-    "why": "Exceptions spread, and you risk missing the 90% target and the rebate."
+    "why": "Exceptions spread, and you risk missing 90% and the rebate with it."
    },
    {
-    "text": "Trial the new glove on three units, and take the rebate only if nurses accept it.",
+    "text": "Trial the glove on three units and take the rebate if nurses accept it.",
     "margin": 1,
     "trust": 2,
-    "why": "Testing first protects nurses and makes the conversion stick. Makers usually stretch a deadline for a customer that is truly converting."
+    "why": "Nurses get a say before anything changes, and a glove they accept stays in use. Makers usually stretch a deadline for a customer that is converting in earnest."
    }
   ]
  },
@@ -732,32 +732,32 @@
   "id": "system-H3-05",
   "role": "system",
   "play": "H3",
-  "title": "Rebate as cash or product credit",
-  "situation": "A supply maker offers your year-end rebate (money paid back on the year's purchases) as $65,000 in cash or $80,000 in credit usable only on its own catalog. You already buy about $200,000 a year of its products.",
+  "title": "Rebate as cash or credit",
+  "situation": "A supply maker offers your year-end rebate as $65,000 in cash or $80,000 in credit usable only on its catalog. You already buy about $200,000 a year of its products.",
   "options": [
    {
-    "text": "Take the cash and book it as a price reduction, since cash is simpler and finance can use it anywhere.",
+    "text": "Take the cash and book it as a price reduction.",
     "margin": 1,
     "trust": 1,
-    "why": "Clean and simple, but you leave $15,000 on the table."
+    "why": "The books stay clean, and you leave $15,000 on the table."
    },
    {
-    "text": "Spend the product credit on new devices surgeons want to try, outside value analysis (your clinical review of new products).",
+    "text": "Spend the credit on new devices surgeons want to try, outside value analysis.",
     "margin": 2,
     "trust": -1,
-    "why": "Free devices still enter patient care. Skipping value analysis sets a pattern that is hard to undo."
+    "why": "Free devices still reach patients. Once one skips value analysis, the next surgeon expects the same."
    },
    {
-    "text": "Take the product credit, spend it on items you already buy and book it as a discount on those items.",
+    "text": "Take the credit for items you already buy and book it as a discount.",
     "margin": 2,
     "trust": 1,
-    "why": "On items you would buy anyway, the credit is worth more than the cash. Recording it as a discount keeps your books and cost reports right."
+    "why": "On items you'd buy anyway, the credit is worth more than the cash. Booking it as a discount keeps your books and cost reports right."
    },
    {
-    "text": "Take the product credit and leave it off your purchase records, so departments see the items as free.",
+    "text": "Take the credit and leave it off your purchase records.",
     "margin": 2,
     "trust": -2,
-    "why": "Unrecorded discounts break the rules that protect supplier discounts and can misstate costs you report to Medicare.",
+    "why": "Departments see the items as free. Unrecorded discounts break the rules that protect supplier discounts and can misstate the costs you report to Medicare.",
     "redline": true
    }
   ]
@@ -766,33 +766,33 @@
   "id": "system-H3-06",
   "role": "system",
   "play": "H3",
-  "title": "Credit arrives after Medicare paid",
-  "situation": "A defibrillator maker issues a $9,000 warranty credit for a failed device your cardiologists replaced three months ago. The new device cost $16,000, and Medicare paid the claim in full before the credit arrived. Medicare requires hospitals to report any device credit of half the new device's cost or more, which lowers its payment.",
+  "title": "Credit after Medicare paid",
+  "situation": "Three months ago your cardiologists replaced a failed defibrillator, and Medicare paid the claim in full. Now the maker issues a $9,000 warranty credit. The new device cost $16,000, and Medicare requires hospitals to report any device credit of half the new device's cost or more, which lowers its payment.",
   "options": [
    {
-    "text": "Leave the paid claim as it is, since it was correct on the day you sent it.",
+    "text": "Leave the paid claim as it is and keep the credit.",
     "margin": 2,
     "trust": -2,
     "why": "The rule applies whenever the credit arrives. Keeping full payment for a device you got mostly free is an overpayment you must return, with penalties if an audit finds it first.",
     "redline": true
    },
    {
-    "text": "Take the $9,000 as credit toward future purchases instead, so it is no longer tied to this patient's device.",
+    "text": "Take the $9,000 as credit toward future purchases, untied from this patient's device.",
     "margin": 2,
     "trust": -1,
-    "why": "Relabeling a device credit does not change what it is. Auditors look for exactly this pattern, and the discount still has to show on your cost report."
+    "why": "Relabeling a device credit doesn't change what it is. Auditors look for this pattern, and the discount still has to show on your cost report."
    },
    {
-    "text": "Adjust the claim to report the credit, and hold future replacement claims until the maker decides.",
+    "text": "Adjust the claim to report the credit and hold claims until the maker decides.",
     "margin": 1,
     "trust": 2,
-    "why": "Medicare lets hospitals hold a claim until the credit is known or adjust it afterward. A hold rule saves billing from reopening claims each time."
+    "why": "Medicare lets hospitals hold a claim until the credit is known or adjust it afterward. With a hold rule, billing stops reopening claims each time."
    },
    {
-    "text": "Decline the credit so the paid claim stays correct and billing has nothing to reopen.",
+    "text": "Decline the credit and leave the paid claim alone.",
     "margin": -2,
     "trust": 0,
-    "why": "You give away $9,000 to avoid a routine claim adjustment."
+    "why": "You give away $9,000 to skip a routine claim adjustment."
    }
   ]
  },
@@ -800,32 +800,32 @@
   "id": "system-H3-07",
   "role": "system",
   "play": "H3",
-  "title": "Rebate agreements in spreadsheets",
-  "situation": "You track 140 rebate agreements (deals where makers pay money back for volume) in spreadsheets, and an audit estimates $350,000 a year goes unclaimed. A software firm offers to track and claim them for 20% of what it recovers, for five years. An analyst would cost about $95,000 a year.",
+  "title": "Rebates tracked in spreadsheets",
+  "situation": "You track 140 rebate agreements in spreadsheets, and an audit estimates $350,000 a year goes unclaimed. A software firm offers to track and claim them for 20% of what it recovers, for five years. An analyst would cost about $95,000 a year.",
   "options": [
    {
-    "text": "Sign the five-year deal at 20%, since the firm starts next month and your team has no time to build a process.",
+    "text": "Sign the five-year deal at 20%, starting next month.",
     "margin": 1,
     "trust": 0,
-    "why": "It works, but you pay about $70,000 a year for five years for something an analyst does for less."
+    "why": "The rebates come in. You pay about $70,000 a year for five years for work an analyst does for less."
    },
    {
-    "text": "Claim rebates on all spend with each supplier, including off-contract buys, and let suppliers sort out what qualifies.",
+    "text": "Claim rebates on all spend with each supplier, including off-contract buys, and let suppliers sort it out.",
     "margin": 1,
     "trust": -1,
-    "why": "Overclaiming makes suppliers check every claim you send, slowing the valid ones."
+    "why": "Suppliers start checking every claim you send, and the valid ones slow down."
    },
    {
     "text": "Ask suppliers to pay rebates automatically and trust their numbers.",
     "margin": -1,
     "trust": 1,
-    "why": "Suppliers have no reason to find rebates you never ask for."
+    "why": "Suppliers have no reason to find rebates you never ask for, and much of the $350,000 stays with them."
    },
    {
     "text": "Hire an analyst, load claim dates into your contract system and pay a firm only for a two-year lookback.",
     "margin": 2,
     "trust": 1,
-    "why": "You own the process going forward and pay a percentage only on old money you would not otherwise find."
+    "why": "You own the process going forward. The firm's percentage applies only to old money you wouldn't have found."
    }
   ]
  },
@@ -834,32 +834,32 @@
   "role": "system",
   "play": "H3",
   "title": "Spine rebate at 85% share",
-  "situation": "A spine implant maker offers a $250,000 year-end rebate (a payment back from the maker) if its share of your spine cases reaches 85%. You are at 78%, and the surgeons who use a rival device would have to switch in the fourth quarter.",
+  "situation": "One spine implant maker has 78% of your spine cases and offers a $250,000 year-end rebate if its share reaches 85%. Getting there means surgeons who use a rival device would have to switch in the fourth quarter.",
   "options": [
    {
-    "text": "Have operating room scheduling quietly give more open time to the surgeons who already use this maker's implants.",
+    "text": "Have operating room scheduling give more open time to surgeons who already use this maker's implants.",
     "margin": 2,
     "trust": -2,
-    "why": "Moving cases for a rebate puts money ahead of care and will surface the moment a surgeon notices."
+    "why": "You are moving cases for a rebate, which puts money ahead of care. Surgeons notice their schedules, and it comes out."
    },
    {
-    "text": "Ask the maker for a smaller payout at 80% share, and take the offer to the surgeon-led value analysis committee.",
+    "text": "Ask the maker for a smaller payout at 80% share and take the offer to the surgeon-led committee.",
     "margin": 1,
     "trust": 2,
-    "why": "Surgeons decide on devices, and a tier you can reach honestly is worth more than a target that needs pressure."
+    "why": "Surgeons decide on the devices. You get a tier you can reach honestly, for less money than the full offer."
    },
    {
-    "text": "Offer the surgeons who switch a share of the rebate through their department budget.",
+    "text": "Offer surgeons who switch a share of the rebate through their department budget.",
     "margin": 2,
     "trust": -2,
-    "why": "Paying doctors to choose a device can breach the federal anti-kickback law. No rebate is worth that.",
+    "why": "Paying doctors to choose a device can breach the federal anti-kickback law. The penalties dwarf the rebate.",
     "redline": true
    },
    {
     "text": "Tell surgeons about the rebate and take it only if 85% comes on its own.",
     "margin": 0,
     "trust": 1,
-    "why": "Honest, but 78% will not reach 85% by itself, so the offer goes unused."
+    "why": "Surgeons appreciate the openness. Share stays near 78%, and the offer goes unused."
    }
   ]
  },
@@ -868,31 +868,31 @@
   "role": "system",
   "play": "H4",
   "title": "Share-back far below a peer's",
-  "situation": "Suppliers pay your GPO (group purchasing organization) fees on what you buy, and it returns 35% of them to you as a share-back, about $1 million of $3 million. A peer system of similar size says it gets 60%, and your GPO agreement renews in a year.",
+  "situation": "Suppliers pay your GPO fees on what you buy, and it returns 35% of them to you as a share-back, about $1 million of $3 million. A peer system of similar size says it gets 60%. Your GPO agreement renews in a year.",
   "options": [
    {
-    "text": "Switch to the peer's GPO at once for the higher share-back, before your current agreement renews.",
+    "text": "Switch to the peer's GPO now, before your agreement renews.",
     "margin": 1,
     "trust": -1,
-    "why": "Share-back is only one part. Contract prices may be worse, and an abrupt switch disrupts every contract you have."
+    "why": "Contract prices there may be worse, and an abrupt switch disrupts every contract you have."
    },
    {
-    "text": "Accept 35% as normal, since GPOs set share-backs by their own formulas and the peer may be counting differently.",
+    "text": "Accept 35% as normal for your GPO.",
     "margin": 0,
     "trust": 1,
-    "why": "Maybe it is normal, but you will not know without a benchmark."
+    "why": "It may be normal, and the peer may count differently. Without a benchmark you never find out."
    },
    {
-    "text": "Ask the GPO for its report of fees on your purchases, benchmark, and negotiate before renewal.",
+    "text": "Ask the GPO for its fee report on your purchases and benchmark it.",
     "margin": 2,
     "trust": 1,
-    "why": "GPOs must disclose to members the fees suppliers pay on their purchases. A benchmark gives you a fair number to ask for, and a year is enough time to do it well."
+    "why": "GPOs must disclose to members the fees suppliers pay on their purchases. With a benchmark you have a fair number to ask for and a year to get it."
    },
    {
-    "text": "Sign a letter of intent with the peer's GPO to pressure yours, with no real plan to move.",
+    "text": "Sign a letter of intent with the peer's GPO, with no plan to move.",
     "margin": 1,
     "trust": -1,
-    "why": "It may shake loose a few points, but GPOs talk to each other's members, and a bluff that is called weakens you at renewal."
+    "why": "It may shake loose a few points. GPOs talk to each other's members, and a called bluff weakens you at renewal."
    }
   ]
  },
@@ -900,32 +900,32 @@
   "id": "system-H4-02",
   "role": "system",
   "play": "H4",
-  "title": "Committed tier with a holdout device",
-  "situation": "Your GPO (group purchasing organization, which negotiates contracts for many hospitals) offers 4% more off surgical supplies if you commit 90% of the category to its awarded vendors. Your surgeons use a non-awarded energy device (a tool that cuts and seals tissue) that is 20% of the category spend. The GPO lets members commit product lines separately.",
+  "title": "A committed tier, one holdout",
+  "situation": "Your GPO offers 4% more off surgical supplies if you commit 90% of the category to its awarded vendors. Your surgeons use a non-awarded energy device, a tool that cuts and seals tissue, which is 20% of the category spend. The GPO lets members commit product lines separately.",
   "options": [
    {
-    "text": "Commit only on sutures and staplers, where you already buy 93% on contract, and leave energy devices out.",
+    "text": "Commit only on sutures and staplers, where you already buy 93% on contract.",
     "margin": 1,
     "trust": 2,
-    "why": "You take the discount where you already buy 93% on contract, and keep surgeons' choice where you cannot deliver."
+    "why": "You take the discount where you already comply. Surgeons keep the device you couldn't have moved anyway."
    },
    {
     "text": "Commit the whole category and require every surgeon to move to the awarded energy device by next quarter.",
     "margin": 2,
     "trust": -2,
-    "why": "Surgeons who lose a tool they trust tend to fight every value analysis (clinical product review) decision after."
+    "why": "You get the full discount. Surgeons who lose a tool they trust fight every value analysis decision after."
    },
    {
-    "text": "Commit the whole category and plan to miss 90%, betting that the GPO rarely checks compliance.",
+    "text": "Commit the whole category, knowing you'll miss 90%.",
     "margin": 1,
     "trust": -1,
-    "why": "When the GPO checks, it can claw back the discount and mark you as unreliable."
+    "why": "When the GPO checks compliance, it can claw back the discount and mark you as unreliable."
    },
    {
-    "text": "Decline the program altogether.",
+    "text": "Decline the committed program for every product line.",
     "margin": 0,
     "trust": 1,
-    "why": "You avoid risk, but leave savings on product lines you could easily commit."
+    "why": "Nothing changes, and the savings on lines you could easily commit stay on the table."
    }
   ]
  },
@@ -934,31 +934,31 @@
   "role": "system",
   "play": "H4",
   "title": "Local stent deal beats the GPO",
-  "situation": "As the region's largest heart program, you can sign a local deal for cardiac stents 12% below your GPO (group purchasing organization, which negotiates contracts for many hospitals) price, saving about $320,000 a year. Moving that volume off the GPO contract cuts your share-back (the part of supplier fees the GPO returns to you) by about $20,000.",
+  "situation": "As the region's largest heart program, you can sign a local deal for cardiac stents 12% below your GPO price, saving about $320,000 a year. Moving that volume off the GPO contract cuts your share-back by about $20,000.",
   "options": [
    {
-    "text": "Stay on the GPO contract to keep things simple.",
+    "text": "Stay on the GPO contract and keep things simple.",
     "margin": -1,
     "trust": 1,
-    "why": "You give up $300,000 to avoid one contract."
+    "why": "You give up $300,000 a year to skip one contract."
    },
    {
     "text": "Use the local quote to push the GPO for a better national price, without telling the stent maker.",
     "margin": 1,
     "trust": -1,
-    "why": "If the maker learns its quote was used as a bargaining chip, your next local bid gets a worse answer."
+    "why": "The GPO may move. If the maker learns its quote was a bargaining chip, your next local bid gets a worse answer."
    },
    {
-    "text": "Give the stent maker your GPO contract prices so it knows exactly what number it has to beat.",
+    "text": "Give the stent maker your GPO contract prices as the number to beat.",
     "margin": 2,
     "trust": -2,
-    "why": "GPO pricing is confidential under your membership agreement. Leaking it breaks that agreement and tells every supplier your word on confidentiality is cheap."
+    "why": "GPO pricing is confidential under your membership agreement. Leaking it breaks that agreement, and suppliers stop trusting you with theirs."
    },
    {
-    "text": "Sign the local deal, and tell the GPO why you moved the stent volume.",
+    "text": "Sign the local deal and tell the GPO why you moved the stent volume.",
     "margin": 2,
     "trust": 1,
-    "why": "A $300,000 net gain is worth taking, and GPOs expect big members to contract locally where they can win."
+    "why": "You net about $300,000 a year. GPOs expect big members to contract locally where they can win."
    }
   ]
  },
@@ -966,32 +966,32 @@
   "id": "system-H4-04",
   "role": "system",
   "play": "H4",
-  "title": "Rival GPO with a tempting sample",
-  "situation": "You have used the same GPO (group purchasing organization, which negotiates contracts for many hospitals) for 11 years. A rival GPO shows prices 2% lower on a sample of 200 items it picked, plus a higher share-back (the part of supplier fees a GPO returns to members). Switching would take about 18 months and $400,000 in staff time.",
+  "title": "A rival GPO's sample",
+  "situation": "You have used the same GPO for 11 years. A rival GPO shows prices 2% lower on a sample of 200 items it picked, plus a higher share-back. Switching would take about 18 months and $400,000 in staff time.",
   "options": [
    {
     "text": "Sign with the rival on the strength of the 200-item sample and the share-back.",
     "margin": 1,
     "trust": -1,
-    "why": "If the rest of your items are priced worse, you paid $400,000 to lose money, and staff remember the disruption."
+    "why": "If the rest of your items cost more there, you have paid $400,000 to lose money. Staff remember the disruption."
    },
    {
     "text": "Run a full GPO bid on your own top 1,000 items, counting the switching costs.",
     "margin": 2,
     "trust": 1,
-    "why": "A sample chosen by the seller tends to flatter it. A comparison on your own items shows the real gain."
+    "why": "A sample the seller picks tends to flatter it. Your own items show what the gain is, if any."
    },
    {
-    "text": "Stay out of loyalty after 11 years.",
+    "text": "Stay with your GPO out of loyalty.",
     "margin": -1,
     "trust": 1,
-    "why": "Loyalty matters, but re-bidding every few years is how you know you are getting fair terms."
+    "why": "Your GPO is grateful. After 11 years you still don't know whether its terms are fair."
    },
    {
-    "text": "Show your current GPO the rival's offer and ask it to match the share-back, without running a full bid.",
+    "text": "Show your GPO the rival's offer and ask it to match the share-back, without a full bid.",
     "margin": 1,
     "trust": 0,
-    "why": "You might win a little, but without a full comparison you do not know what to ask for."
+    "why": "You might win a little. Without a full comparison you don't know what to ask for."
    }
   ]
  },
@@ -999,32 +999,32 @@
   "id": "system-H4-05",
   "role": "system",
   "play": "H4",
-  "title": "GPO's own-brand surgical gowns",
-  "situation": "Your GPO (group purchasing organization, which negotiates contracts for many hospitals) is pushing its own-brand surgical gowns at 10% less than your current brand, about $85,000 a year. The gowns carry the same fluid protection rating, but the GPO earns profit on its own label.",
+  "title": "The GPO's own-label gowns",
+  "situation": "Your GPO is pushing its private-label surgical gowns at 10% less than your current brand, about $85,000 a year. The gowns carry the same fluid protection rating, and the GPO profits on its own label.",
   "options": [
    {
-    "text": "Refuse all GPO own-label products on principle.",
+    "text": "Refuse all GPO private-label products on principle.",
     "margin": -1,
     "trust": 0,
-    "why": "Many own-label products are good value. A blanket refusal costs money without checking."
+    "why": "Many private-label products are good value. A blanket refusal costs money without checking."
    },
    {
-    "text": "Convert all 12 hospitals at once to capture the full saving this year, with no wear trial.",
+    "text": "Convert all 12 hospitals at once with no wear trial.",
     "margin": 2,
     "trust": -1,
-    "why": "Gowns that fit badly or tear lead to complaints and double gowning that erase the saving."
+    "why": "You book the full saving this year. Gowns that fit badly or tear bring complaints and double gowning, which eat into it."
    },
    {
-    "text": "Run a wear trial with surgical staff, and ask the GPO to disclose what it earns on its own label.",
+    "text": "Run a wear trial with staff and ask the GPO to disclose what it earns on its label.",
     "margin": 2,
     "trust": 1,
-    "why": "If staff accept the gown the saving is real, and disclosure handles the GPO's conflict openly."
+    "why": "If staff accept the gown, the saving holds. Disclosure puts the GPO's conflict in the open."
    },
    {
-    "text": "Convert to the GPO gowns and move some rooms to a lower protection rating to save more.",
+    "text": "Convert to the GPO gowns and move some operating rooms to a lower fluid protection rating.",
     "margin": 2,
     "trust": -2,
-    "why": "Lower protection exposes staff to fluids during surgery. That is a safety cut."
+    "why": "Staff in those rooms face more fluid exposure during surgery. The extra saving comes straight out of their protection."
    }
   ]
  },
@@ -1032,32 +1032,32 @@
   "id": "system-H4-06",
   "role": "system",
   "play": "H4",
-  "title": "Surgery centers paying off-contract",
-  "situation": "Your four surgery centers buy supplies outside GPO (group purchasing organization, which negotiates contracts for many hospitals) pricing because their accounts were never added to your GPO membership list. They pay about 18% more on $2 million a year.",
+  "title": "Surgery centers off contract",
+  "situation": "Your four surgery centers buy supplies outside GPO pricing because their accounts were never added to your GPO membership list. They pay about 18% more on $2 million a year.",
   "options": [
    {
-    "text": "Add the centers to your GPO membership roster and have the distributor load their prices.",
+    "text": "Add the centers to your GPO roster and have the distributor load their prices.",
     "margin": 2,
     "trust": 1,
-    "why": "A roster update is routine and the savings start within weeks."
+    "why": "A roster update is routine, and the savings start within weeks."
    },
    {
-    "text": "Have the centers order under a nearby hospital's account and move the goods over by truck.",
+    "text": "Have the centers order under a nearby hospital's account and truck the goods over.",
     "margin": 1,
     "trust": -1,
     "why": "Some contracts price hospitals and surgery centers differently. Ordering under the wrong account can break those terms."
    },
    {
-    "text": "Leave it, since the center managers like their reps (makers' salespeople).",
+    "text": "Leave it and let the managers keep working with their reps.",
     "margin": -1,
     "trust": 0,
-    "why": "Keeping reps they like costs $360,000 a year."
+    "why": "The managers are happy, and the centers keep paying about $360,000 a year extra."
    },
    {
-    "text": "Have the centers join a separate GPO built for surgery centers, which their managers already know.",
+    "text": "Have the centers join a separate GPO for surgery centers, one their managers already know.",
     "margin": 1,
     "trust": 1,
-    "why": "It cuts prices, but the centers miss your system's local deals and volume tiers, and you now manage two GPOs."
+    "why": "Prices drop. The centers miss your system's local deals and volume tiers, and you now manage two GPOs."
    }
   ]
  },
@@ -1066,33 +1066,33 @@
   "role": "system",
   "play": "H4",
   "title": "A fee missing from the disclosure",
-  "situation": "A supplier mentions it pays your GPO (group purchasing organization, which negotiates contracts for many hospitals) a marketing fee on top of the usual administrative fee (the percentage suppliers pay the GPO on members' purchases). You cannot find it in the fee disclosure the GPO sent you, and share-backs (the part of those fees returned to you) are based on disclosed fees.",
+  "situation": "A supplier mentions it pays your GPO a marketing fee on top of the usual administrative fee. You can't find it in the fee disclosure the GPO sent you, and your share-backs are based on disclosed fees.",
   "options": [
    {
-    "text": "Ignore it to protect the relationship, since the supplier may have misspoken.",
+    "text": "Let it go and assume the supplier misspoke.",
     "margin": 0,
     "trust": 0,
-    "why": "You may be missing fees that should count toward your share-back."
+    "why": "Any fees left off the disclosure stay out of your share-back."
    },
    {
-    "text": "Tell the GPO you know about the fee and will stay quiet if it adds a matching amount to your share-back.",
+    "text": "Tell the GPO you know about the fee and will stay silent if it adds a matching amount to your share-back.",
     "margin": 2,
     "trust": -2,
-    "why": "You get money, but you have traded silence for a payment and left a disclosure gap in place for every other member.",
+    "why": "You get paid for your silence, and the disclosure gap stays in place for every other member.",
     "redline": true
    },
    {
     "text": "Ask the supplier to pay the marketing fee to you directly instead of to the GPO.",
     "margin": 1,
     "trust": -2,
-    "why": "Fees paid to a buyer to win business can look like a kickback. Keep fees inside the disclosed GPO structure.",
+    "why": "Fees paid to a buyer to win its business can look like a kickback. The disclosed GPO structure is what keeps them legal.",
     "redline": true
    },
    {
     "text": "Ask the GPO in writing for every payment it receives from suppliers on your purchases.",
     "margin": 1,
     "trust": 2,
-    "why": "Federal rules protect GPO fees only with written agreements and disclosure to members. A written request is the normal route and often raises your share-back."
+    "why": "Federal rules protect GPO fees only with written agreements and disclosure to members. The GPO has to answer, and the full list often raises your share-back."
    }
   ]
  },
@@ -1100,32 +1100,32 @@
   "id": "system-H4-08",
   "role": "system",
   "play": "H4",
-  "title": "Nurses prefer the non-awarded catheter",
-  "situation": "Your GPO (group purchasing organization, which negotiates contracts for many hospitals) gave a sole award (one maker for all members) for IV catheters. Your nurses prefer a rival's safety catheter, citing fewer needlesticks and fewer missed first attempts. The rival offers a local deal at the awarded price plus 3%.",
+  "title": "Nurses prefer the other catheter",
+  "situation": "Your GPO awarded IV catheters to a single maker for all members. Your nurses prefer a rival's safety catheter, citing fewer needlesticks and fewer missed first attempts. The rival offers a local deal at the awarded price plus 3%.",
   "options": [
    {
-    "text": "Move every unit to the awarded catheter for full compliance with the GPO award.",
+    "text": "Move every unit to the awarded catheter for full compliance.",
     "margin": 1,
     "trust": -1,
-    "why": "If needlesticks rise, the saving is gone in staff injuries and morale."
+    "why": "Compliance is perfect. If needlesticks rise, staff injuries and morale eat the saving."
    },
    {
-    "text": "Buy the rival locally for a year, track needlesticks and first-attempt success, and take the data to the GPO.",
+    "text": "Buy the rival for a year, track needlesticks and first attempts and take the data to the GPO.",
     "margin": 1,
     "trust": 2,
-    "why": "Data from your own floors can win a dual award at a better price, and staff safety stays first."
+    "why": "Data from your own floors can win a dual award at a better price. Staff safety stays first in the meantime."
    },
    {
-    "text": "Take the rival's local deal at plus 3% for the long run and keep the nurses happy, without measuring results.",
+    "text": "Take the rival's deal at plus 3% for good, without measuring any results on your own floors.",
     "margin": -1,
     "trust": 2,
-    "why": "It protects nurses but leaves you paying a premium with no evidence to win better terms."
+    "why": "Nurses are happy. You pay the premium with no evidence to win better terms."
    },
    {
     "text": "Keep buying the rival catheter off contract.",
     "margin": -2,
     "trust": 1,
-    "why": "You pay full price for no reason when a deal is on offer."
+    "why": "You pay full price when a deal is on offer."
    }
   ]
  },
@@ -1133,8 +1133,8 @@
   "id": "system-H5-01",
   "role": "system",
   "play": "H5",
-  "title": "Cost-plus that includes freight",
-  "situation": "Your distributor agreement is cost plus 3% (you pay the maker's price plus a 3% markup). An audit sample shows the distributor's cost includes freight and a fuel surcharge on 600 items, though the contract defines cost as the maker's net contract price. Your effective markup is 4.6% on $40 million.",
+  "title": "Freight counted as cost",
+  "situation": "An audit sample shows your distributor counting freight and a fuel surcharge as cost on 600 items. Your agreement is cost plus 3%, the maker's price plus a 3% markup, and it defines cost as the maker's net contract price. With the extras, your markup works out to 4.6% on $40 million.",
   "options": [
    {
     "text": "Withhold $640,000 from payments until the distributor fixes the cost definition and refunds the gap.",
@@ -1143,22 +1143,22 @@
     "why": "A large one-sided hold can stop deliveries of supplies your hospitals need daily."
    },
    {
-    "text": "Present the sample with invoices under the audit clause, and ask for a full recalculation and credit.",
+    "text": "Present the sample under the audit clause and ask for a recalculation and credit.",
     "margin": 2,
     "trust": 1,
-    "why": "Clear evidence under a contract clause is hard to dispute, and the recalculation covers every item in the agreement."
+    "why": "Evidence under a contract clause is hard to dispute. The recalculation covers every item in the agreement."
    },
    {
-    "text": "End the distributor agreement at once and start moving to a rival, since the overcharge broke the contract.",
+    "text": "End the distributor agreement at once and start moving to a rival.",
     "margin": 0,
     "trust": -2,
-    "why": "Switching distributors takes months and puts supply at risk over a fixable billing issue."
+    "why": "Switching distributors takes months and puts supply at risk over a billing issue you could fix."
    },
    {
-    "text": "Accept the extra markup because service has been strong.",
+    "text": "Accept the extra markup and keep the current service.",
     "margin": -2,
     "trust": 1,
-    "why": "Good service does not justify a markup above the contract."
+    "why": "Service stays strong, and you keep paying a markup above the contract."
    }
   ]
  },
@@ -1166,32 +1166,32 @@
   "id": "system-H5-02",
   "role": "system",
   "play": "H5",
-  "title": "Low-unit fee above the contract rate",
-  "situation": "Your distributor charges a 6% fee on $8 million of low-unit-of-measure orders (items delivered in single units instead of full cases). The contract says 4%.",
+  "title": "Single-unit fee above contract",
+  "situation": "On $8 million of low-unit-of-measure orders, your distributor charges a 6% fee. The contract says 4%.",
   "options": [
    {
-    "text": "Move every unit to case ordering so the fee disappears entirely.",
+    "text": "Move every unit to case ordering and drop single-unit service.",
     "margin": 1,
     "trust": -1,
-    "why": "Small units get stock they cannot store, and nurses waste time and product."
+    "why": "Small units get stock they can't store, and nurses waste time and product."
    },
    {
-    "text": "Accept the 6%, since the single-unit service saves nursing time on every floor.",
+    "text": "Accept the 6% and keep single-unit service on every floor.",
     "margin": -1,
     "trust": 1,
-    "why": "You pay $160,000 a year over the contract."
+    "why": "Nurses keep the time single units save. You pay $160,000 a year over the contract."
    },
    {
     "text": "Recover the extra 2%, then check which units truly need single units.",
     "margin": 2,
     "trust": 1,
-    "why": "You get the overcharge back and may cut the fee base by moving some units to cases."
+    "why": "You get the overcharge back and may shrink the fee base by moving some units to cases."
    },
    {
-    "text": "Let the past overcharge go in exchange for the distributor dropping the fee to 3% on your ten busiest units.",
+    "text": "Let the past overcharge go in exchange for a 3% fee on your ten busiest units.",
     "margin": 1,
     "trust": 0,
-    "why": "A fair trade if the numbers work, but you give up $160,000 a year of documented overcharge for a smaller cut you could also have asked for."
+    "why": "The busiest units cost less from here. You give up $160,000 a year of documented overcharge for a smaller cut you could have asked for anyway."
    }
   ]
  },
@@ -1199,32 +1199,32 @@
   "id": "system-H5-03",
   "role": "system",
   "play": "H5",
-  "title": "Fill rate well below the promise",
-  "situation": "Your contract promises a 97% fill rate (the share of ordered lines delivered complete and on time), but for six months your distributor has filled 91%. Nurses borrow supplies between units, and you have spent $180,000 buying from other vendors at higher prices.",
+  "title": "Fill rate at 91%",
+  "situation": "Your contract promises a 97% fill rate, but for six months your distributor has filled 91%. Nurses borrow supplies between units, and you have spent $180,000 buying from other vendors at higher prices.",
   "options": [
    {
-    "text": "Move 40% of your volume to a second distributor now, even though it breaches your 90% commitment.",
+    "text": "Move 40% of your volume to a second distributor now, breaching your 90% commitment.",
     "margin": 1,
     "trust": -2,
-    "why": "Breaching the commitment can cost your pricing tier and gives the distributor grounds to reprice."
+    "why": "The breach can cost your pricing tier and gives the distributor grounds to reprice."
    },
    {
-    "text": "Ignore it, since shortages are everywhere and every distributor is struggling.",
+    "text": "Ignore it and wait for shortages to ease.",
     "margin": -2,
     "trust": 0,
-    "why": "Nurses carry the cost and you pay premiums with no recovery."
+    "why": "Nurses keep borrowing, and you keep paying premiums with no recovery."
    },
    {
-    "text": "Accept a three-month holiday on delivery fees that the distributor offers instead of the contract credit.",
+    "text": "Accept the distributor's offer of a three-month holiday on delivery fees instead of the contract credit.",
     "margin": 1,
     "trust": 1,
-    "why": "Something, but it skips the recovery plan that fixes the fill rate."
+    "why": "You get something back. No recovery plan is in place, so the fill rate stays where it is."
    },
    {
     "text": "Claim the service-level credit and require a recovery plan with weekly reports.",
     "margin": 2,
     "trust": 1,
-    "why": "The contract gives you money and a lever. Weekly reports keep the fix on track."
+    "why": "The contract pays you for the misses and gives you a way to push. Weekly reports keep the fix on track."
    }
   ]
  },
@@ -1233,28 +1233,28 @@
   "role": "system",
   "play": "H5",
   "title": "Cheaper canisters that crack",
-  "situation": "Your distributor's own-brand suction canisters cost 25% less per unit. Nurses report the lids crack, and they now use about 1.3 canisters per patient instead of 1.0.",
+  "situation": "Nurses report cracked lids on your distributor's private-label suction canisters, which cost 25% less per unit. They now use about 1.3 canisters per patient instead of 1.0.",
   "options": [
    {
-    "text": "Compare cost per use, return to the brand on units with cracking, and ask for a lid fix.",
+    "text": "Compare cost per use and go back to the brand on units with cracking.",
     "margin": 1,
     "trust": 2,
-    "why": "At 1.3 canisters per patient the saving is almost gone, and spills are a risk. Cost per use and nurse feedback should drive the choice."
+    "why": "At 1.3 canisters per patient the saving is almost gone, and spills are a risk. Nurses see their reports acted on."
    },
    {
-    "text": "Keep converting, since the own brand still looks slightly cheaper per patient on paper.",
+    "text": "Keep converting at the lower unit price.",
     "margin": 1,
     "trust": -2,
-    "why": "The paper saving is a few cents a patient, while cracked lids spill fluid that can spread infection and nurses stop trusting the next conversion."
+    "why": "The paper saving is a few cents a patient. Cracked lids spill fluid that can spread infection, and nurses stop trusting the next conversion."
    },
    {
-    "text": "Ban all own-brand products from the distributor across the system.",
+    "text": "Ban all of the distributor's private-label products across the system.",
     "margin": -1,
     "trust": 0,
-    "why": "Many own-brand items work well. One bad lid is no reason to drop all of them."
+    "why": "Many private-label items work well, and dropping them all costs you their savings."
    },
    {
-    "text": "Keep the canisters and stock spare lids on every unit while the distributor works on a fix.",
+    "text": "Keep the canisters and stock spare lids on every unit until a fix arrives.",
     "margin": 1,
     "trust": 0,
     "why": "Spare lids add cost and work for nurses while you wait."
@@ -1265,33 +1265,33 @@
   "id": "system-H5-05",
   "role": "system",
   "play": "H5",
-  "title": "Orders default to a non-contract syringe",
-  "situation": "You notice your orders default to a syringe brand that is not on your GPO (group purchasing organization, which negotiates contracts for many hospitals) contract and costs 8% more. Your distributor agreement says orders default to your contract items, and the distributor earns incentives from that syringe maker.",
+  "title": "Orders default to the wrong syringe",
+  "situation": "Your orders default to a syringe brand that isn't on your GPO contract and costs 8% more. Your distributor agreement says orders default to your contract items. The distributor also earns incentives from that syringe maker.",
   "options": [
    {
-    "text": "Accept it because the syringes work fine.",
+    "text": "Keep ordering the default syringe as it comes through.",
     "margin": -1,
     "trust": 0,
-    "why": "You pay 8% more on a high-volume item for no reason."
+    "why": "You pay 8% more on a high-volume item for nothing."
    },
    {
-    "text": "Ask the distributor to pass part of its incentives from the syringe maker to you, off the invoice.",
+    "text": "Ask the distributor to pass part of its syringe incentives to you, off the invoice.",
     "margin": 2,
     "trust": -2,
     "why": "Side payments off the invoice can break the rules that protect supplier discounts.",
     "redline": true
    },
    {
-    "text": "Have the distributor reset the defaults to contract items and credit the price difference.",
+    "text": "Have the distributor reset defaults to contract items and credit the difference.",
     "margin": 2,
     "trust": 1,
-    "why": "Defaulting to contract items is in your agreement, so the credit is owed. A monthly substitution report keeps it that way."
+    "why": "Your agreement already requires contract defaults, so the credit is owed. A monthly substitution report catches the next switch."
    },
    {
-    "text": "Fix the defaults yourself in your own ordering system and leave the past purchases alone.",
+    "text": "Fix the defaults in your own ordering system and leave past purchases alone.",
     "margin": 1,
     "trust": 1,
-    "why": "It stops the leak, but the distributor broke the agreement and keeps the overcharge, and nothing stops it happening on the next item."
+    "why": "New orders go to contract items. The distributor keeps the overcharge, and nothing stops the same thing on the next item."
    }
   ]
  },
@@ -1299,32 +1299,32 @@
   "id": "system-H5-06",
   "role": "system",
   "play": "H5",
-  "title": "Lower markup if you drop audits",
-  "situation": "Your distributor offers to cut its cost-plus markup (the percentage it adds to the maker's price) by 0.5%, about $200,000 a year, if you extend five years and give up your audit rights.",
+  "title": "A lower markup for no audits",
+  "situation": "For a five-year extension and your audit rights, your distributor offers to cut its markup over the maker's price by 0.5%. That is worth about $200,000 a year.",
   "options": [
    {
     "text": "Accept the offer as written and give up audit rights.",
     "margin": 1,
     "trust": -1,
-    "why": "Without audits, the lower markup is a number you cannot check, and your board will ask why."
+    "why": "The lower markup becomes a number you can't check, and your board asks why you agreed."
    },
    {
-    "text": "Reject the offer and put the distributor agreement out to bid among the national distributors.",
+    "text": "Reject the offer and put the distributor agreement out to bid.",
     "margin": 0,
     "trust": 0,
-    "why": "A bid may help, but switching distributors is costly and the offer is good with one change."
+    "why": "A bid may help. Switching distributors is costly, and the offer was good with one change."
    },
    {
-    "text": "Accept a three-year extension instead, keeping your full audit rights, and see whether the markup cut survives.",
+    "text": "Counter with a three-year extension and full audit rights.",
     "margin": 1,
     "trust": 1,
-    "why": "Reasonable, though the distributor may drop the markup cut for a shorter term."
+    "why": "The distributor may keep the markup cut for a shorter term, or may drop it."
    },
    {
-    "text": "Take the extension and markup cut, but keep a yearly audit right.",
+    "text": "Take the extension and markup cut with a yearly audit.",
     "margin": 2,
     "trust": 1,
-    "why": "A limited audit, once a year with notice, is easier for the distributor and still lets you check that the markup is real."
+    "why": "An audit once a year with notice is easier on the distributor and still lets you check the markup."
    }
   ]
  },
@@ -1332,32 +1332,32 @@
   "id": "system-H5-07",
   "role": "system",
   "play": "H5",
-  "title": "Distributor wants more for small orders",
-  "situation": "Your distributor shows that your hospitals place about 40 orders a day, many for a handful of items, and asks to raise its markup from 3% to 3.4%, about $160,000 a year on $40 million. Your contract caps the markup at 3% for its remaining two years.",
+  "title": "Too many small orders",
+  "situation": "Your hospitals place about 40 orders a day, many for a handful of items. Your distributor shows you the data and asks to raise its markup from 3% to 3.4%, about $160,000 a year on $40 million. Your contract caps the markup at 3% for its remaining two years.",
   "options": [
    {
-    "text": "Refuse any change and point to the cap, since your order pattern is the distributor's problem for two more years.",
+    "text": "Refuse any change and point to the 3% cap.",
     "margin": 1,
     "trust": -1,
-    "why": "You keep the 3% for now, but the distributor will trim service where it can and come to renewal with a bigger ask."
+    "why": "You keep 3% for now. The distributor trims service where it can and comes to renewal with a bigger ask."
    },
    {
-    "text": "Accept the 3.4% to keep the relationship smooth ahead of renewal.",
+    "text": "Accept the 3.4% ahead of renewal.",
     "margin": -1,
     "trust": 1,
-    "why": "You pay for a cost you could have removed yourself."
+    "why": "The relationship stays smooth. You pay for a cost you could have removed yourself."
    },
    {
-    "text": "Move to one scheduled order per hospital a day, and ask for a lower markup in return.",
+    "text": "Move to one scheduled order per hospital a day for a lower markup.",
     "margin": 2,
     "trust": 1,
-    "why": "Fewer, larger orders cut the distributor's cost to serve you, and sharing that saving gives it a reason to lower your markup at renewal."
+    "why": "Fewer, larger orders cut the distributor's cost to serve you. Sharing that saving gives it a reason to lower your markup at renewal."
    },
    {
-    "text": "Ask the distributor for its cost-to-serve data by hospital, and decide at renewal.",
+    "text": "Ask for the distributor's cost-to-serve data by hospital, and decide at renewal.",
     "margin": 0,
     "trust": 1,
-    "why": "Sensible homework, but the order pattern is yours to fix now, and every month of small orders is cost you could trade for a lower markup."
+    "why": "You learn where the cost sits. Meanwhile the small orders continue, and each month is cost you could have traded for a lower markup."
    }
   ]
  },
@@ -1366,31 +1366,31 @@
   "role": "system",
   "play": "H5",
   "title": "Warehouse fee above benchmark",
-  "situation": "Your distributor runs your central supply warehouse and charges $1.10 per line picked (each item line on an order). Benchmarks suggest $0.80. The contract guarantees 99% picking accuracy, which you have never measured.",
+  "situation": "Your distributor runs your central supply warehouse and charges $1.10 for each order line it picks. Benchmarks suggest $0.80. The contract guarantees 99% picking accuracy, which you have never measured.",
   "options": [
    {
-    "text": "Pay $0.80 a line from the next invoice on, citing the benchmark, until the distributor agrees to a lower fee.",
+    "text": "Pay $0.80 a line from the next invoice on, until the distributor agrees to a lower fee.",
     "margin": 1,
     "trust": -2,
-    "why": "Cutting payment on your own breaks the contract and invites a dispute."
+    "why": "Cutting payment on your own breaks the contract and starts a dispute."
    },
    {
     "text": "Measure picking accuracy for 60 days, then renegotiate the fee with the data and the benchmark.",
     "margin": 2,
     "trust": 1,
-    "why": "Accuracy data and a benchmark give you a strong, fair case and show whether the service is worth any premium."
+    "why": "You bring a strong, fair case. The data also shows whether the service is worth any premium."
    },
    {
-    "text": "Put the warehouse out to bid with other logistics companies right away, using the benchmark as the target.",
+    "text": "Put the warehouse out to bid with other logistics companies now, with the benchmark as the target.",
     "margin": 1,
     "trust": 0,
-    "why": "Possible, but you have no data yet and warehouse transitions are risky."
+    "why": "Bidders may come in lower. You have no data yet, and warehouse transitions are risky."
    },
    {
-    "text": "Take the warehouse back in-house.",
+    "text": "Take the warehouse back and run it with your own staff.",
     "margin": -1,
     "trust": 0,
-    "why": "Running it yourself takes staff, systems and money you may not have."
+    "why": "You need staff, systems and money you may not have."
    }
   ]
  },
@@ -1402,29 +1402,29 @@
   "situation": "A lab analyzer was placed at no charge, but its reagents cost $4.20 per test. A rival sells its analyzer for $180,000 with reagents at $2.90. At 80,000 tests a year, the rival saves about $340,000 over five years.",
   "options": [
    {
-    "text": "Keep the free placement to avoid a capital purchase this year.",
+    "text": "Keep the free placement and skip a capital purchase this year.",
     "margin": -1,
     "trust": 1,
-    "why": "You avoid a capital line but pay more every year in reagents. The free analyzer was never free."
+    "why": "No capital line this year. You pay more in reagents every year after."
    },
    {
     "text": "Ask the incumbent to drop reagents to $3.00 using the rival's quote, and sign a new five-year deal if it agrees.",
     "margin": 1,
     "trust": 1,
-    "why": "Worth asking, but without a formal bid the incumbent may only meet you partway, and you never learn the rival's best price."
+    "why": "The incumbent may meet you partway. Without a formal bid you never learn the rival's best price."
    },
    {
-    "text": "Switch to the rival this quarter and skip the lab's validation runs to meet the budget date.",
+    "text": "Switch to the rival this quarter and skip the lab's validation runs.",
     "margin": 2,
     "trust": -2,
-    "why": "Skipping validation risks wrong results for patients.",
+    "why": "You hit the budget date. An unvalidated analyzer can give patients wrong results.",
     "redline": true
    },
    {
-    "text": "Bid both on five-year total cost, and switch only after your lab validates the rival.",
+    "text": "Bid both on five-year total cost and switch only after your lab validates the rival.",
     "margin": 2,
     "trust": 1,
-    "why": "Free equipment is paid for in reagents, so the total cost is the real price. Validation keeps results safe for patients."
+    "why": "The bids weigh equipment and reagents together, which is where the cost sits. Validation keeps patient results safe."
    }
   ]
  },
@@ -1432,29 +1432,29 @@
   "id": "system-H11-02",
   "role": "system",
   "play": "H11",
-  "title": "Scanner service renewal in 90 days",
-  "situation": "The maker's full service on your six CT scanners costs $1.4 million a year and renews in 90 days. An independent service company offers $950,000, but guarantees 95% uptime instead of 98% and uses parts from third parties.",
+  "title": "Scanner service up in 90 days",
+  "situation": "The maker's full service on your six CT scanners costs $1.4 million a year and renews in 90 days. An independent service company offers $950,000, but guarantees 95% uptime instead of 98% and uses third-party parts.",
   "options": [
    {
-    "text": "Pilot the independent company on two older scanners with uptime tracking, and re-bid the maker's contract.",
+    "text": "Pilot the independent company on two older scanners and re-bid the maker's contract.",
     "margin": 1,
     "trust": 2,
-    "why": "You test the cheaper option where risk is lowest and push the maker on price at the same time."
+    "why": "You test the cheaper option where risk is lowest and press the maker on price at the same time."
    },
    {
-    "text": "Switch all six scanners to the independent company at renewal to capture the full $450,000.",
+    "text": "Switch all six scanners to the independent company at renewal and take the full $450,000.",
     "margin": 2,
     "trust": -1,
-    "why": "Lower uptime on busy scanners means delays in the emergency department."
+    "why": "You save $450,000. Lower uptime on busy scanners means delays in the emergency department."
    },
    {
-    "text": "Renew the maker's contract unchanged.",
+    "text": "Renew the maker's full service contract for all six scanners unchanged.",
     "margin": -1,
     "trust": 1,
-    "why": "Safe, but you never test the market."
+    "why": "Service stays the same. You never find out what the market would charge."
    },
    {
-    "text": "Drop service contracts entirely and pay for repairs as needed out of the operating budget.",
+    "text": "Drop service contracts entirely and pay for repairs as needed.",
     "margin": 1,
     "trust": -1,
     "why": "A major failure, such as a tube replacement, can cost more than a year of service."
@@ -1465,33 +1465,33 @@
   "id": "system-H11-03",
   "role": "system",
   "play": "H11",
-  "title": "Free pumps tied to costly IV sets",
-  "situation": "Your infusion pump maker provides 2,000 pumps at no charge if you buy its IV sets at $11 each, against about $7 for comparable sets on the market. You buy a million sets a year, and the pumps only accept sets cleared for them.",
+  "title": "Free pumps, costly IV sets",
+  "situation": "Your infusion pump maker provides 2,000 pumps at no charge if you buy its IV sets at $11 each. Comparable sets cost about $7 on the market. You buy a million sets a year, and the pumps only accept sets cleared for them.",
   "options": [
    {
-    "text": "Keep the bundle, since replacing 2,000 pumps means retraining every nurse and rebuilding drug libraries.",
+    "text": "Keep the bundle and the pumps your nurses already know.",
     "margin": -1,
     "trust": 1,
-    "why": "You pay about $4 million a year extra for convenience."
+    "why": "Nobody retrains and no drug library gets rebuilt. You pay about $4 million a year extra."
    },
    {
-    "text": "Use a cheaper set from another maker that fits the pumps but is not cleared for them.",
+    "text": "Use a cheaper set from another maker that fits the pumps but isn't cleared for them.",
     "margin": 2,
     "trust": -2,
-    "why": "Sets not cleared for a pump can deliver wrong doses.",
+    "why": "Sets not cleared for a pump can deliver the wrong dose.",
     "redline": true
    },
    {
-    "text": "Get a price to buy the pumps outright, price sets separately, and plan a two-year switch.",
+    "text": "Get a price to buy the pumps outright and plan a two-year switch.",
     "margin": 2,
     "trust": 1,
-    "why": "Unbundling shows the real price, and a careful plan with nurse training and drug library checks keeps patients safe during the change."
+    "why": "Unbundling shows what each part costs. Nurse training and drug library checks keep patients safe during the change."
    },
    {
-    "text": "Ask the maker to cut sets to $9 in exchange for a longer commitment to its pumps and sets.",
+    "text": "Ask the maker to cut sets to $9 for a longer commitment to its pumps and sets.",
     "margin": 1,
     "trust": 1,
-    "why": "It helps, but locks you in at above-market prices."
+    "why": "The price drops, and you're locked in above market for longer."
    }
   ]
  },
@@ -1500,32 +1500,32 @@
   "role": "system",
   "play": "H11",
   "title": "Cheaper endoscope repairs",
-  "situation": "Your endoscope repairs from the maker cost $280,000 a year. An independent repair shop is 40% cheaper but uses non-maker parts, and some of your scopes are duodenoscopes (complex scopes that have spread infections when not cleaned or repaired exactly to specification).",
+  "situation": "Your endoscope repairs from the maker cost $280,000 a year. An independent shop is 40% cheaper but uses non-maker parts. Some of your scopes are duodenoscopes, complex scopes passed into the gut that have spread infections when not cleaned or repaired exactly to spec.",
   "options": [
    {
-    "text": "Send all scope repairs to the independent shop to capture the full 40%.",
+    "text": "Send all scope repairs to the independent shop for the full 40%.",
     "margin": 2,
     "trust": -2,
-    "why": "Off-spec duodenoscope repairs can harm patients.",
+    "why": "You save 40%. Off-spec duodenoscope repairs can harm patients.",
     "redline": true
    },
    {
-    "text": "Send rigid scopes to the independent shop and keep flexible scopes with the maker.",
+    "text": "Send rigid scopes to the independent shop and keep the rest with the maker.",
     "margin": 1,
     "trust": 2,
-    "why": "You save on simple repairs and avoid risk on the scopes tied to infection."
+    "why": "You save on simple repairs and keep the maker on the scopes tied to infections."
    },
    {
-    "text": "Keep all repairs with the maker, since infection risk is not worth any saving.",
+    "text": "Keep all repairs with the maker.",
     "margin": -1,
     "trust": 1,
-    "why": "Safe, but you pay more for simple repairs."
+    "why": "Every scope gets maker parts. You pay the higher price on simple repairs too."
    },
    {
-    "text": "Keep all repairs with the maker and train staff to handle scopes more carefully to cut damage.",
+    "text": "Keep all repairs with the maker and train staff to handle scopes more carefully.",
     "margin": 1,
     "trust": 1,
-    "why": "Training helps, but you still overpay for simple repairs."
+    "why": "Fewer scopes come back damaged. You still overpay for simple repairs."
    }
   ]
  },
@@ -1533,32 +1533,32 @@
   "id": "system-H11-05",
   "role": "system",
   "play": "H11",
-  "title": "Robot with a case minimum",
-  "situation": "A robot maker offers its surgical robot at no upfront cost, with a $1,900 per-case instrument fee and a minimum of 300 cases a year. You do 220.",
+  "title": "A robot with a case minimum",
+  "situation": "A robot maker offers its surgical robot at no upfront cost, with a $1,900 instrument fee per case and a minimum of 300 cases a year. You do 220.",
   "options": [
    {
-    "text": "Sign, and schedule cases on the robot that do not need it so you reach the 300 minimum.",
+    "text": "Sign, and schedule cases that don't need the robot onto it until you reach 300.",
     "margin": 1,
     "trust": -2,
-    "why": "Using the robot only to hit a quota can raise costs and does nothing for patients."
+    "why": "Patients get robot surgery they didn't need, often at higher cost."
    },
    {
-    "text": "Sign and trust that volume will grow.",
+    "text": "Sign the deal as offered and count on your volume growing.",
     "margin": -1,
     "trust": 1,
-    "why": "If it does not, you pay for 80 cases you never did."
+    "why": "If it doesn't, you pay for 80 cases you never did."
    },
    {
-    "text": "Buy the robot outright for $2.2 million instead, in exchange for a lower instrument price per case.",
+    "text": "Buy the robot outright for $2.2 million in exchange for a lower instrument price.",
     "margin": 1,
     "trust": 1,
-    "why": "Reasonable if volume holds, but a big capital bet."
+    "why": "It pays off if volume holds. If not, you carry a large capital purchase."
    },
    {
-    "text": "Negotiate the minimum down to 200 with shortfalls rolled over, using volume modeled with your surgeons.",
+    "text": "Model volume with surgeons and negotiate the minimum down to 200 with rollover.",
     "margin": 1,
     "trust": 2,
-    "why": "A realistic minimum avoids penalties. Modeling volume with surgeons first keeps the number honest."
+    "why": "The minimum matches what you'll do, so penalties stay away. Surgeons stand behind a number they helped set."
    }
   ]
  },
@@ -1566,32 +1566,32 @@
   "id": "system-H11-06",
   "role": "system",
   "play": "H11",
-  "title": "Paying service during the warranty",
+  "title": "Paying for service under warranty",
   "situation": "You pay the maker for service on 300 patient monitors that are still under their two-year warranty. That overlap has cost about $90,000.",
   "options": [
    {
-    "text": "Ask the maker for a credit for the overlap, and start service only when each warranty ends.",
+    "text": "Ask the maker to credit the overlap and start service when each warranty ends.",
     "margin": 2,
     "trust": 1,
-    "why": "Makers usually fix overlaps when asked, and aligning dates stops it repeating."
+    "why": "Makers usually fix overlaps when asked. With the dates lined up, it doesn't happen again."
    },
    {
     "text": "Cancel all monitor service and have your in-house engineers handle every repair.",
     "margin": 1,
     "trust": -1,
-    "why": "Your team may not be trained for every repair, and monitors keep patients safe."
+    "why": "Your team may not be trained for every repair, and patients depend on those monitors."
    },
    {
-    "text": "Leave it as it is.",
+    "text": "Leave the service and warranty dates as they are.",
     "margin": -1,
     "trust": 0,
     "why": "You keep paying twice for the same coverage."
    },
    {
-    "text": "Keep paying and ask the maker to add a free year of service at the end instead of a credit now.",
+    "text": "Keep paying and ask for a free year of service at the end instead of a credit.",
     "margin": 1,
     "trust": 1,
-    "why": "You get value back, but a year of service in the future is worth less than cash now, and the date mismatch is still there for the next purchase."
+    "why": "You get value back later instead of cash now. The date mismatch is still there for the next purchase."
    }
   ]
  },
@@ -1599,32 +1599,32 @@
   "id": "system-H11-07",
   "role": "system",
   "play": "H11",
-  "title": "Ultrasound support ending soon",
+  "title": "Ultrasound support ending",
   "situation": "The maker will stop supporting your 50 ultrasound machines in 18 months. It offers a trade-in credit if you replace all of them now, for $1.5 million after the credit.",
   "options": [
    {
-    "text": "Replace all 50 now with the maker to take the full trade-in credit.",
+    "text": "Replace all 50 now with the maker and take the full trade-in credit.",
     "margin": 0,
     "trust": 1,
-    "why": "You spend on machines that may have years of life left."
+    "why": "Departments get new machines. You spend on some that may have years of life left."
    },
    {
     "text": "Run all machines past end of support without telling the departments that use them.",
     "margin": 1,
     "trust": -2,
-    "why": "Unsupported machines can fail mid-exam, and departments deserve to know."
+    "why": "Unsupported machines can fail mid-exam, and departments find out when one does."
    },
    {
-    "text": "Replace the 20 busiest machines through a bid, and use independent service for the rest.",
+    "text": "Replace the 20 busiest through a bid and use independent service for the rest.",
     "margin": 1,
     "trust": 2,
-    "why": "You spend where it matters most and keep the rest supported. Ask every bidder for a trade-in credit so the incumbent's offer is not the only one."
+    "why": "You spend where use is heaviest and keep the rest supported. Bidders can offer trade-in credits too, so the incumbent's offer has competition."
    },
    {
-    "text": "Bid all 50 machines among three makers now and set the maker's trade-in credit aside, so price alone decides.",
+    "text": "Bid all 50 machines among three makers now, setting the trade-in credit aside.",
     "margin": 1,
     "trust": 1,
-    "why": "Competition helps, but replacing machines with life left costs more than you need."
+    "why": "Competition lowers the price. You still replace machines that had life left."
    }
   ]
  },
@@ -1632,11 +1632,11 @@
   "id": "system-H11-08",
   "role": "system",
   "play": "H11",
-  "title": "Taking washer service in-house",
+  "title": "Washer service in-house",
   "situation": "The maker charges $210,000 a year to service your sterile processing washers. Your in-house engineers could take it over after $40,000 of maker training plus a new $85,000 technician.",
   "options": [
    {
-    "text": "Have your engineers start servicing the washers next month using manuals found online, without the maker's training.",
+    "text": "Have your engineers service the washers next month from online manuals, without the maker's training.",
     "margin": 1,
     "trust": -2,
     "why": "Untrained repairs on washers that clean surgical tools can put patients at risk.",
@@ -1646,19 +1646,19 @@
     "text": "Buy the maker's training and parts access, bring service in-house and keep a call-out contract.",
     "margin": 1,
     "trust": 2,
-    "why": "You save money and get faster response, with backup for serious failures."
+    "why": "You save money and get faster response, with the maker as backup for serious failures."
    },
    {
-    "text": "Renew the maker's contract as it stands.",
+    "text": "Renew the maker's service contract on the washers as it stands.",
     "margin": -1,
     "trust": 1,
-    "why": "Safe, but you pay more than you need to."
+    "why": "Nothing changes, and you pay more than you need to."
    },
    {
-    "text": "Use the in-house estimate to push the maker into lowering its service price at renewal.",
+    "text": "Use the in-house estimate to press the maker for a lower price at renewal.",
     "margin": 1,
     "trust": 1,
-    "why": "It may lower the price, but you skip a better option."
+    "why": "The price may come down. You never take the cheaper option you priced."
    }
   ]
  }

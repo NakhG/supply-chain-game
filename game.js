@@ -35,7 +35,7 @@ async function load() {
   const get = (f, empty = []) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
   const players = await get("players.json", {});
   const banks = (await Promise.all(players.players.flatMap((p) => [get(`bank_${p.id}_a.json`), get(`bank_${p.id}_b.json`), get(`y2032/bank_${p.id}.json`)]))).flat();
-  return { ...players, banks, trends: await get("y2032/trends.json", {}), model: await get("model.json", { tables: [], cards: {} }) };
+  return { ...players, banks, trends: await get("y2032/trends.json", {}), model: await get("model.json", { tables: [], cards: {} }), glossary: (await get("glossary.json")).map((g) => ({ ...g, rx: new RegExp(g.re, "i") })) };
 }
 
 // Five situations, each from a different play, in random order.
@@ -73,7 +73,7 @@ function pick() {
   app.replaceChildren(el("article", {},
     el("p", { class: "eyebrow" }, "Three players, one supply dollar"),
     el("h1", {}, "Keep more of the hospital supply dollar without breaking the relationship"),
-    el("p", { class: "deck" }, "A hospital, its purchasing group and its distributor all want a bigger share of the same supply spending. Pick a side, face five situations, and choose a move in each."),
+    el("p", { class: "deck" }, "You run supply for a hospital, its purchasing group or its distributor. All three want more of the same supply dollar. Most of what you face comes down to a simple question, such as whether you paid what you agreed for what you used. Contracts, fees, rebates and Medicare's rules make the answer hard to see. Pick a side, and you'll get five situations to choose a move in."),
     el("div", { class: "g-years" }, ...[2027, 2032].map((y) => el("button", { class: `g-year${y === year ? " on" : ""}`, onclick: () => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); pick(); } }, y === 2027 ? "Play in 2027" : "Play in 2032"))),
     year === 2032 ? el("p", { class: "g-goal g-2032" }, el("strong", {}, "2032 edition. "), "The same game five years on, if today's trends come to pass: surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
     el("ul", { class: "rules" },
@@ -153,15 +153,20 @@ function model(focus = null, back = null) {
 }
 
 function start(role) {
-  play({ role, year, hand: deal(D, role, year), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
+  play({ role, year, hand: deal(D, role, year), seen: new Set(), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
   window.scrollTo(0, 0);
 }
 
 function play(st) {
   const s = st.hand[st.i], order = shuffle(s.options.map((_, i) => i)), b = best(s);
+  // Each term is defined the first time it comes up in this game, then not again.
+  const words = [s.situation, ...s.options.map((o) => o.text)].join(" ");
+  const terms = D.glossary.filter((g) => !st.seen.has(g.term) && g.rx.test(words)).slice(0, 3); // at most three per card; the rest wait for their next mention
+  terms.forEach((g) => st.seen.add(g.term));
   const card = el("section", { class: "panel g-sit" },
     el("p", { class: "eyebrow" }, `${P[st.role].name} · ${playOf(st.role, s.play).name}`),
     el("h2", {}, s.title), el("p", {}, s.situation),
+    terms.length ? el("dl", { class: "g-terms" }, ...terms.flatMap((g) => [el("dt", {}, g.term), el("dd", {}, g.def + ".")])) : null,
     el("div", { class: "g-opts" }, ...order.map((i) => el("button", { class: "g-opt", onclick: () => choose(i) }, s.options[i].text))));
 
   const choose = (i) => {
