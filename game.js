@@ -102,16 +102,18 @@ const toModel = (id) => (e) => { e.preventDefault(); model(id); };
 
 // After each answer: what data would have shown this situation coming, and how early.
 function dataCard(playId) {
-  const c = D.model.cards[playId];
-  if (!c) return null;
-  const T = TBL();
+  const c = D.model.cards[playId], r = c && c.report;
+  if (!r) return null;
   return el("details", { class: "g-data" },
-    el("summary", {}, "The data that would have caught this"),
-    el("p", {}, el("strong", {}, "Watch: "), c.watch),
-    el("p", {}, el("strong", {}, "Build first: "), c.build),
-    c.catch ? el("p", {}, el("strong", {}, "The catch: "), c.catch) : null,
-    el("div", { class: "g-chips" }, ...c.tables.filter((t) => T[t]).map((t) => el("a", { class: "g-chip", href: "#model", title: T[t].grain, onclick: toModel(t) }, t))),
-    el("p", { class: "g-lead" }, el("span", {}, el("strong", {}, "Seen: "), c.seen), el("span", {}, el("strong", {}, "Without it: "), c.without), el("span", {}, el("strong", {}, "Method: "), c.method)));
+    el("summary", {}, "The report that would have caught this"),
+    el("p", {}, r.lead),
+    el("figure", { class: "g-report" },
+      el("figcaption", {}, r.title, el("span", {}, "illustrative")),
+      el("div", { class: "g-scroll" }, el("table", {},
+        el("thead", {}, el("tr", {}, ...r.cols.map((h) => el("th", {}, h)))),
+        el("tbody", {}, ...r.rows.map((row, i) => el("tr", { class: i === 0 ? "hit" : "" }, ...row.map((v) => el("td", {}, v)))))))),
+    el("p", { class: "muted small" }, el("strong", {}, "Built from: "), r.from, " ",
+      el("a", { href: "#model", onclick: (e) => { e.preventDefault(); model(); } }, "The data model →")));
 }
 
 function tablesLine(st) {

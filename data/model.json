@@ -224,7 +224,42 @@
    ],
    "method": "Variance against peers",
    "seen": "the week the invoice arrives; the surgeon view 30 to 60 days after discharge",
-   "without": "at bundle reconciliation, months later"
+   "without": "at bundle reconciliation, months later",
+   "report": {
+    "lead": "A monthly implant report shows which surgeons run above the committee's cap and which bill-only invoices broke it, well before bundle reconciliation.",
+    "title": "Knee implants against the $4,280 cap, last 90 days",
+    "cols": [
+     "Surgeon",
+     "Cases",
+     "Avg paid",
+     "Vs cap",
+     "Wasted"
+    ],
+    "rows": [
+     [
+      "Surgeon A",
+      "42",
+      "$5,980",
+      "+$1,700",
+      "1"
+     ],
+     [
+      "Surgeon B",
+      "55",
+      "$4,290",
+      "+$10",
+      "0"
+     ],
+     [
+      "Surgeon C",
+      "31",
+      "$4,250",
+      "−$30",
+      "2"
+     ]
+    ],
+    "from": "Epic's implant log for each case, matched to the bill-only invoice by catalog number, lot and surgery date, then priced against the cap."
+   }
   },
   "G4": {
    "watch": "Each member's on-contract share of a committed category, projected to year end against its commitment.",
@@ -239,7 +274,42 @@
    ],
    "method": "Trend projection",
    "seen": "one to two months before the true-up, since fee reports lag the quarter by 30 to 60 days",
-   "without": "at the year-end true-up, when the member loses its tier"
+   "without": "at the year-end true-up, when the member loses its tier",
+   "report": {
+    "lead": "A monthly leakage report projects each member's on-contract share to year end, flagging a lost tier one to two months before the true-up.",
+    "title": "Glove tier risk, projected year end",
+    "cols": [
+     "Member",
+     "Tier needs",
+     "On-contract",
+     "Projected",
+     "Tier at risk"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "80%",
+      "61%",
+      "63%",
+      "Yes, Gold"
+     ],
+     [
+      "Member 2210",
+      "80%",
+      "84%",
+      "85%",
+      "No"
+     ],
+     [
+      "Member 0877",
+      "80%",
+      "79%",
+      "81%",
+      "Borderline"
+     ]
+    ],
+    "from": "Makers' fee reports by member site, joined to the GPO roster's activated tiers, plus purchase data where members or distributors share it."
+   }
   },
   "D2": {
    "watch": "Whether each invoice line's price matches the member's contract price on the order date, with the member eligible on the ship date, and chargeback rejections by maker and reason.",
@@ -254,7 +324,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the day the invoice posts",
-   "without": "weeks later, when the 849 rejects the claim"
+   "without": "weeks later, when the 849 rejects the claim",
+   "report": {
+    "lead": "Checking each invoice line against the maker's price authorization catches a chargeback that will be rejected on the day you bill it, not weeks later.",
+    "title": "Chargebacks at risk, today's invoices",
+    "cols": [
+     "Item",
+     "Member",
+     "Billed",
+     "Authorized",
+     "Problem"
+    ],
+    "rows": [
+     [
+      "Blood collection tubes",
+      "Member 1043",
+      "$31.20",
+      "$29.75",
+      "Price out of date"
+     ],
+     [
+      "Gauze dressing 4x4",
+      "Member 2210",
+      "$18.40",
+      "$18.40",
+      "Member not eligible"
+     ],
+     [
+      "Sharps container",
+      "Member 0877",
+      "$9.10",
+      "$9.10",
+      "None"
+     ]
+    ],
+    "from": "Your invoice lines checked against makers' 845 price authorizations and the GPO roster, before the 844 claim goes out."
+   }
   },
   "H1": {
    "watch": "Each invoice line price against the contract price in effect on the order date (the price the order was placed at), plus unapplied credits and the tier you have earned.",
@@ -269,7 +374,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the day the voucher posts in PS_VOUCHER_LINE",
-   "without": "at an audit, or when the supplier notices the error"
+   "without": "at an audit, or when the supplier notices the error",
+   "report": {
+    "lead": "A daily invoice-against-contract check flags an overcharge on the first invoice, before you pay it.",
+    "title": "Invoice lines billed above contract, this week",
+    "cols": [
+     "Item",
+     "Contract",
+     "Billed",
+     "Lines",
+     "Overpaid"
+    ],
+    "rows": [
+     [
+      "IV start kit, case of 50",
+      "$42.10",
+      "$46.80",
+      "38",
+      "$179"
+     ],
+     [
+      "Foley tray 16Fr, each",
+      "$11.40",
+      "$12.95",
+      "61",
+      "$95"
+     ],
+     [
+      "Nitrile exam gloves M, box",
+      "$6.15",
+      "$6.40",
+      "240",
+      "$60"
+     ]
+    ],
+    "from": "ERP invoice lines matched to the contract price in effect on the order date, after converting boxes, cases and eaches."
+   }
   },
   "H2": {
    "watch": "Days to expiry, renewal notice windows and escalator clauses for every contract, with each item's price falling back to list when its contract lapses.",
@@ -283,7 +423,42 @@
    ],
    "method": "Trend projection",
    "seen": "months before the end date or notice window",
-   "without": "when the first list-price invoice arrives"
+   "without": "when the first list-price invoice arrives",
+   "report": {
+    "lead": "A monthly contract calendar ranks renewal notice dates by annual spend, so a closing window shows up months ahead instead of with the first list-price invoice.",
+    "title": "Contract dates ahead, next 120 days",
+    "cols": [
+     "Contract",
+     "Ends",
+     "Notice due",
+     "Annual spend",
+     "Terms"
+    ],
+    "rows": [
+     [
+      "Drapes, Maker A",
+      "Mar 31",
+      "Mar 10",
+      "$1.4M",
+      "Auto-renews, +6%"
+     ],
+     [
+      "Electrodes, Maker B",
+      "Jun 30",
+      "Apr 30",
+      "$310K",
+      "Auto-renews"
+     ],
+     [
+      "Staplers, Maker C",
+      "Aug 15",
+      "Jun 15",
+      "$860K",
+      "Fixed, no renewal"
+     ]
+    ],
+    "from": "The ERP's contract price dates, ranked by annual invoice spend, with notice terms keyed in once from the contract documents."
+   }
   },
   "H3": {
    "watch": "Rebate and credit eligibility as spend accrues against each agreement's thresholds, plus open recall and explant events that carry a credit.",
@@ -298,7 +473,42 @@
    ],
    "method": "Trend projection",
    "seen": "as spend nears a threshold or the maker's recall notice arrives",
-   "without": "after the claim window closes"
+   "without": "after the claim window closes",
+   "report": {
+    "lead": "A weekly tracker of spend against each rebate threshold shows a shortfall while there is still time to buy toward it, not after the claim window closes.",
+    "title": "Rebate progress, year to date",
+    "cols": [
+     "Agreement",
+     "Spend",
+     "Tier needs",
+     "Claim due",
+     "Rebate at risk"
+    ],
+    "rows": [
+     [
+      "Gloves, Maker A",
+      "$1.82M",
+      "$2.00M",
+      "Mar 9",
+      "$54K"
+     ],
+     [
+      "Sutures, Maker B",
+      "$940K",
+      "$900K",
+      "Apr 15",
+      "$0"
+     ],
+     [
+      "Catheters, Maker C",
+      "$610K",
+      "$700K",
+      "Jun 30",
+      "$21K"
+     ]
+    ],
+    "from": "ERP invoice lines added up by agreement and set against rebate terms keyed in from the contracts, plus Epic explants matched to recall notices by lot."
+   }
   },
   "H4": {
    "watch": "Your share-back, fees and prices against peer systems and local quotes, plus spend on and off the GPO contracts.",
@@ -313,7 +523,42 @@
    ],
    "method": "Variance against peers",
    "seen": "each quarter, when the GPO's fee report arrives",
-   "without": "at the GPO renewal"
+   "without": "at the GPO renewal",
+   "report": {
+    "lead": "A quarterly report puts your share-back and prices beside peer systems and local quotes, so a weak GPO deal shows before the renewal talks start.",
+    "title": "GPO share-back and prices, last quarter",
+    "cols": [
+     "Category",
+     "Your share-back",
+     "Peer median",
+     "On-contract",
+     "Local quote"
+    ],
+    "rows": [
+     [
+      "Cardiac stents",
+      "1.2%",
+      "3.1%",
+      "71%",
+      "-$140 each"
+     ],
+     [
+      "Surgical gowns",
+      "2.8%",
+      "3.0%",
+      "93%",
+      "+$0.10 each"
+     ],
+     [
+      "IV sets",
+      "3.0%",
+      "3.1%",
+      "96%",
+      "-$0.05 each"
+     ]
+    ],
+    "from": "ERP invoice lines tagged on or off the GPO contract, the GPO's own fee report, and local quotes keyed in by buyers."
+   }
   },
   "H5": {
    "watch": "Distributor price, fees, fill rate and substituted items against the contract terms, line by line.",
@@ -328,7 +573,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the day the invoice or 856 ship notice arrives",
-   "without": "at the annual contract review"
+   "without": "at the annual contract review",
+   "report": {
+    "lead": "A daily check of each distributor invoice line against its cost-plus formula flags a fee or freight overcharge the day it arrives, not at the annual review.",
+    "title": "Distributor lines above formula, this week",
+    "cols": [
+     "Item",
+     "Contract",
+     "Billed",
+     "Lines",
+     "Extra paid"
+    ],
+    "rows": [
+     [
+      "Syringe 10 mL, case",
+      "$38.00",
+      "$41.30",
+      "52",
+      "$172"
+     ],
+     [
+      "Saline flush, case",
+      "$22.40",
+      "$22.90",
+      "140",
+      "$70"
+     ],
+     [
+      "Suture kit, box",
+      "$61.00",
+      "$61.00",
+      "33",
+      "$0"
+     ]
+    ],
+    "from": "ERP invoice lines checked against the contract's cost-plus formula, with ordered lines compared to shipped lines on the ship notice (856) for fill rate."
+   }
   },
   "H7": {
    "watch": "New items appearing in orders, invoices or implant records with no matching value analysis approval.",
@@ -343,7 +623,42 @@
    ],
    "method": "Anomaly flag",
    "seen": "when the first order or implant record appears",
-   "without": "when the invoice arrives after the cases"
+   "without": "when the invoice arrives after the cases",
+   "report": {
+    "lead": "A daily check for items with no value analysis approval flags a new device on its first order or implant record, before the first case or the invoice.",
+    "title": "Unapproved items seen, last 7 days",
+    "cols": [
+     "Item",
+     "First seen",
+     "Where",
+     "Approved",
+     "Spend so far"
+    ],
+    "rows": [
+     [
+      "Expandable cage, Maker A",
+      "Mar 2",
+      "Epic implant log",
+      "No",
+      "$18,400"
+     ],
+     [
+      "Wound dressing, Maker B",
+      "Mar 1",
+      "Purchase order",
+      "Yes",
+      "$2,100"
+     ],
+     [
+      "Mesh, Maker C",
+      "Feb 27",
+      "Invoice",
+      "Yes",
+      "$5,600"
+     ]
+    ],
+    "from": "ERP orders and invoices plus Epic's implant log, matched to the approval list by maker identifier (GUDID) as well as your own item code."
+   }
   },
   "H8": {
    "watch": "Implants logged in Epic against the invoice, the contract cap and the lot and serial captured, plus consigned stock on hand and rep credentials.",
@@ -359,7 +674,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the week the bill-only invoice arrives",
-   "without": "at an audit, or when a recall notice shows up"
+   "without": "at an audit, or when a recall notice shows up",
+   "report": {
+    "lead": "A weekly check of bill-only invoices against the implant log and the contract cap catches an over-cap price and a missing serial number when the invoice lands.",
+    "title": "Bill-only implants vs cap, this week",
+    "cols": [
+     "Implant",
+     "Cap",
+     "Billed",
+     "Serial logged",
+     "Over cap"
+    ],
+    "rows": [
+     [
+      "Hip stem, Maker A",
+      "$3,900",
+      "$4,650",
+      "Missing",
+      "+$750"
+     ],
+     [
+      "Hip cup, Maker A",
+      "$2,100",
+      "$2,100",
+      "Yes",
+      "$0"
+     ],
+     [
+      "Spine screw, Maker B",
+      "$610",
+      "$625",
+      "Yes",
+      "+$15"
+     ]
+    ],
+    "from": "Epic's implant log matched to the bill-only invoice in the ERP by catalog number, lot or serial and surgery date, then priced against the cap."
+   }
   },
   "H9": {
    "watch": "Items opened but unused per procedure, and how many near-duplicate commodity items you buy for the same use.",
@@ -374,7 +724,42 @@
    ],
    "method": "Ranking",
    "seen": "within days, as cases are logged",
-   "without": "at an annual cleanup, if at all"
+   "without": "at an annual cleanup, if at all",
+   "report": {
+    "lead": "A weekly ranking of items opened but unused, by surgeon and procedure, shows waste within days of the cases rather than at an annual cleanup.",
+    "title": "Opened but unused, last 30 days",
+    "cols": [
+     "Item",
+     "Opened",
+     "Unused",
+     "Waste cost",
+     "Top surgeon"
+    ],
+    "rows": [
+     [
+      "Spine screw 6.5 mm",
+      "214",
+      "61",
+      "$9,150",
+      "Surgeon B"
+     ],
+     [
+      "Hip liner 36 mm",
+      "96",
+      "6",
+      "$1,380",
+      "Surgeon D"
+     ],
+     [
+      "Suture anchor",
+      "180",
+      "9",
+      "$810",
+      "Surgeon A"
+     ]
+    ],
+    "from": "Epic's case supply records with their wasted flags, joined to surgeon and procedure and priced at Epic's standard cost."
+   }
   },
   "H10": {
    "watch": "Single-source items, days of supply on hand, supplier fill rate and the procedures each item blocks.",
@@ -390,7 +775,42 @@
    ],
    "method": "Ranking",
    "seen": "when fill rate slips or an 856 ship notice runs late",
-   "without": "when the case is cancelled"
+   "without": "when the case is cancelled",
+   "report": {
+    "lead": "A weekly single-source report ranks items by the cases they block and shows days on hand, so a thin supply shows before a case is cancelled.",
+    "title": "Single-source items at risk, this week",
+    "cols": [
+     "Item",
+     "Makers",
+     "Days on hand",
+     "Fill rate",
+     "Cases/month"
+    ],
+    "rows": [
+     [
+      "Guide catheter 6Fr",
+      "1",
+      "6",
+      "71%",
+      "85"
+     ],
+     [
+      "Dialysis tubing set",
+      "1",
+      "24",
+      "96%",
+      "40"
+     ],
+     [
+      "Bone cement, 40 g",
+      "2",
+      "31",
+      "98%",
+      "120"
+     ]
+    ],
+    "from": "ERP item master and stock counts, maker identifiers (GUDID) to count true second sources, ship notices (856) for fill rate, and Epic case counts."
+   }
   },
   "H11": {
    "watch": "Total cost of ownership for equipment tied to consumables, plus service contract end dates and repair spend.",
@@ -405,7 +825,42 @@
    ],
    "method": "Trend projection",
    "seen": "months before a service renewal",
-   "without": "when the renewal invoice arrives"
+   "without": "when the renewal invoice arrives",
+   "report": {
+    "lead": "A monthly equipment report sets consumables and repair spend beside each service contract end date, so a renewal is re-bid before the invoice arrives.",
+    "title": "Equipment cost and service dates, 2027",
+    "cols": [
+     "Equipment",
+     "Service ends",
+     "Consumables/yr",
+     "Repairs YTD",
+     "Re-bid by"
+    ],
+    "rows": [
+     [
+      "Scanner 2, Maker A",
+      "May 30",
+      "$640K",
+      "$88K",
+      "Mar 1"
+     ],
+     [
+      "Infusion pumps, Maker B",
+      "Dec 31",
+      "$390K",
+      "$12K",
+      "Sep 30"
+     ],
+     [
+      "Endoscopes, Maker C",
+      "Nov 15",
+      "$210K",
+      "$41K",
+      "Aug 15"
+     ]
+    ],
+    "from": "ERP invoice lines for consumables linked by hand to each piece of equipment, plus service end dates and repair orders from the ERP and contracts."
+   }
   },
   "H12": {
    "watch": "Your paid device price per procedure against the payment for that DRG, or the device offset for device-intensive outpatient APCs.",
@@ -420,7 +875,42 @@
    ],
    "method": "Variance against peers",
    "seen": "when the annual payment rules are published",
-   "without": "when margin per case falls"
+   "without": "when margin per case falls",
+   "report": {
+    "lead": "A report run when annual payment rules are published sets device cost beside the Medicare payment per procedure, so thin margin shows before cases lose money.",
+    "title": "Device cost against payment, per case",
+    "cols": [
+     "Procedure",
+     "Payment",
+     "Device cost",
+     "Left after device",
+     "Cases/yr"
+    ],
+    "rows": [
+     [
+      "Spinal cord stimulator, ASC",
+      "$31,100",
+      "$28,500",
+      "$2,600",
+      "120"
+     ],
+     [
+      "Knee, surgery center",
+      "$9,800",
+      "$6,100",
+      "$3,700",
+      "410"
+     ],
+     [
+      "Knee, hospital outpatient",
+      "$14,400",
+      "$6,100",
+      "$8,300",
+      "260"
+     ]
+    ],
+    "from": "Implant prices from ERP invoices matched to Epic cases, set beside Medicare's payment and CMS's device cost estimate for each procedure."
+   }
   },
   "G1": {
    "watch": "Each category's award structure against what members actually bought, by supplier, plus how much of each supplier's volume comes from a single plant or site.",
@@ -434,7 +924,42 @@
    ],
    "method": "Ranking",
    "seen": "each quarter, when fee reports land",
-   "without": "at the bid, from the suppliers' own claims"
+   "without": "at the bid, from the suppliers' own claims",
+   "report": {
+    "lead": "A quarterly award-concentration report shows which sole awards rest on one plant or owner while members buy elsewhere, a quarter before the next bid.",
+    "title": "Award concentration by category, Q3",
+    "cols": [
+     "Category",
+     "Winner",
+     "Share of buys",
+     "From one plant",
+     "Owner of top 3"
+    ],
+    "rows": [
+     [
+      "Exam gloves",
+      "Maker A (sole)",
+      "58%",
+      "81%",
+      "Maker A"
+     ],
+     [
+      "Suture",
+      "Maker C",
+      "64%",
+      "34%",
+      "3 owners"
+     ],
+     [
+      "Sterilization wrap",
+      "Maker D",
+      "71%",
+      "28%",
+      "2 owners"
+     ]
+    ],
+    "from": "Makers' quarterly fee reports by member site, with each maker's parent company from the device ID database (GUDID) and plant from FDA establishment registration."
+   }
   },
   "G2": {
    "watch": "Each committed member's on-contract share of spend in the program category, against the committed share, and whether it can ship and receive the volume.",
@@ -449,7 +974,42 @@
    ],
    "method": "Trend projection",
    "seen": "one to two months before the true-up",
-   "without": "at the annual true-up, when tiers are already lost"
+   "without": "at the annual true-up, when tiers are already lost",
+   "report": {
+    "lead": "A monthly commitment tracker projects each member's on-contract share to year end, with its backorders, so misses caused by supply separate from choice.",
+    "title": "Drape commitment, 90% target, year to date",
+    "cols": [
+     "Member",
+     "On-contract",
+     "Projected",
+     "Backorder days",
+     "Gap"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "78%",
+      "81%",
+      "2",
+      "-9 pts"
+     ],
+     [
+      "Member 2210",
+      "88%",
+      "90%",
+      "1",
+      "0 pts"
+     ],
+     [
+      "Member 0877",
+      "86%",
+      "87%",
+      "14",
+      "-3 pts"
+     ]
+    ],
+    "from": "Makers' fee reports by member site, joined to the roster's letters of commitment and the distributor's backorder and fill-rate figures shared with you."
+   }
   },
   "G3": {
    "watch": "Fees reported by each supplier against fees owed, matched to the member sales that earned them, and each share-back paid to the right entity.",
@@ -464,7 +1024,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "within the quarter the report arrives",
-   "without": "at the annual fee audit or a member complaint"
+   "without": "at the annual fee audit or a member complaint",
+   "report": {
+    "lead": "A quarterly fee reconciliation lines up each maker's reported fees with the 4.5% owed on resales, so a short-paid fee shows within weeks, not at the audit.",
+    "title": "Fees owed vs reported, Q3",
+    "cols": [
+     "Maker",
+     "Resales",
+     "Fee owed",
+     "Fee reported",
+     "Gap"
+    ],
+    "rows": [
+     [
+      "Maker B",
+      "$8.2M",
+      "$369K",
+      "$291K",
+      "-$78K"
+     ],
+     [
+      "Maker A",
+      "$12.6M",
+      "$567K",
+      "$567K",
+      "$0"
+     ],
+     [
+      "Maker E",
+      "$3.1M",
+      "$140K",
+      "$137K",
+      "-$3K"
+     ]
+    ],
+    "from": "Makers' fee reports matched to distributors' resale reports (867) by member site, then to what the GPO booked and paid out."
+   }
   },
   "G5": {
    "watch": "How a new supplier's product performs at member sites once it is on trial: usage, invoice price, returns and any recall or safety notice.",
@@ -480,7 +1075,42 @@
    ],
    "method": "Before-and-after test",
    "seen": "weeks into the pilot, as invoices post",
-   "without": "at the end of the pilot, from member opinion"
+   "without": "at the end of the pilot, from member opinion",
+   "report": {
+    "lead": "A weekly pilot scorecard shows price, usage, returns and safety notices at each trial site, so a weak product is seen weeks in, not at the pilot's end.",
+    "title": "Catheter pilot scorecard, week 6",
+    "cols": [
+     "Pilot site",
+     "Units used",
+     "Price vs contract",
+     "Returns",
+     "Safety notices"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "420",
+      "+$1.80",
+      "9 (2.1%)",
+      "1 open"
+     ],
+     [
+      "Member 2210",
+      "385",
+      "$0.00",
+      "2 (0.5%)",
+      "0"
+     ],
+     [
+      "Member 0877",
+      "150",
+      "$0.00",
+      "1 (0.7%)",
+      "0"
+     ]
+    ],
+    "from": "Trial purchases shared by pilot members, matched to the contract price and to FDA recall report entries by maker, description and catalog number."
+   }
   },
   "G6": {
    "watch": "Award results by supplier, with the GPO's own-label and equity-linked suppliers flagged, comparing price and member-site performance against rival bids.",
@@ -494,7 +1124,42 @@
    ],
    "method": "Variance against peers",
    "seen": "when each award is made",
-   "without": "after a complaint or press story"
+   "without": "after a complaint or press story",
+   "report": {
+    "lead": "A per-award conflict register lists each win by a supplier tied to the GPO and its price gap to rival bids, so a reviewer checks it at award time.",
+    "title": "Awards to GPO-linked suppliers, this year",
+    "cols": [
+     "Award",
+     "Link",
+     "Won price",
+     "Best rival",
+     "Gap"
+    ],
+    "rows": [
+     [
+      "Exam gloves",
+      "Own label",
+      "$6.40",
+      "$6.05",
+      "+$0.35"
+     ],
+     [
+      "Sterilization wrap",
+      "Board member",
+      "$21.50",
+      "$21.70",
+      "-$0.20"
+     ],
+     [
+      "Tray liners",
+      "Equity stake",
+      "$3.10",
+      "$3.12",
+      "-$0.02"
+     ]
+    ],
+    "from": "Award and price records from your contracts, joined to a hand-kept list of GPO stakes, own labels and board ties held by legal."
+   }
   },
   "G7": {
    "watch": "Single-source items and plants behind many items, with member stock, backorders and open recalls, so a shortage is seen early.",
@@ -508,7 +1173,42 @@
    ],
    "method": "Anomaly flag",
    "seen": "when late acknowledgments and short ships start",
-   "without": "when members call about empty shelves"
+   "without": "when members call about empty shelves",
+   "report": {
+    "lead": "A weekly single-source watch ranks items by members depending on one maker, with late acknowledgments, so a shortage shows before members call.",
+    "title": "Single-source items at risk, this week",
+    "cols": [
+     "Item",
+     "Members",
+     "Plants",
+     "Late acks",
+     "Open recalls"
+    ],
+    "rows": [
+     [
+      "Procedure kit tray",
+      "46",
+      "1",
+      "7 of 12",
+      "1"
+     ],
+     [
+      "Culture bottle",
+      "38",
+      "2",
+      "1 of 14",
+      "0"
+     ],
+     [
+      "N95 mask",
+      "52",
+      "3",
+      "0 of 20",
+      "0"
+     ]
+    ],
+    "from": "Device ID database (GUDID) maker and item numbers matched to member items, plus backorder messages (855, 856) members or distributors share, and the FDA recall report."
+   }
   },
   "G8": {
    "watch": "Which members use the benchmark and data services, what savings they act on, and whether fees for them overlap with fees members already pay.",
@@ -523,7 +1223,42 @@
    ],
    "method": "Variance against peers",
    "seen": "as members load invoices each month",
-   "without": "at renewal, when a CFO asks what was received"
+   "without": "at renewal, when a CFO asks what was received",
+   "report": {
+    "lead": "A monthly benchmark-usage report shows which members act on the data service and where its fee overlaps with fees they already pay, before renewal.",
+    "title": "Benchmark service use, last 90 days",
+    "cols": [
+     "Member",
+     "Logins",
+     "Savings acted on",
+     "Overlap fees",
+     "Data permission"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "3",
+      "$0",
+      "$48K",
+      "Yes"
+     ],
+     [
+      "Member 2210",
+      "41",
+      "$212K",
+      "$0",
+      "Yes"
+     ],
+     [
+      "Member 0877",
+      "17",
+      "$64K",
+      "$9K",
+      "Pending"
+     ]
+    ],
+    "from": "Members' contract prices and invoice lines normalized by unit of measure, with each member's permission flag and service-line usage from your own systems."
+   }
   },
   "G9": {
    "watch": "Each member's realized savings against its contract prices, its compliance, service issues and any signs it is shopping around.",
@@ -538,7 +1273,42 @@
    ],
    "method": "Trend projection",
    "seen": "a quarter or more before the renewal",
-   "without": "when the member sends an RFP"
+   "without": "when the member sends an RFP",
+   "report": {
+    "lead": "A quarterly member savings statement flags falling spend and rising off-contract buying, so you see a member shopping around before its RFP.",
+    "title": "Member savings and risk, trailing year",
+    "cols": [
+     "Member",
+     "Savings",
+     "Off-contract",
+     "Spend trend",
+     "Price load lag"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "$410K",
+      "31% (+9)",
+      "-14%",
+      "118 days"
+     ],
+     [
+      "Member 2210",
+      "$1.2M",
+      "12% (+1)",
+      "+4%",
+      "9 days"
+     ],
+     [
+      "Member 0877",
+      "$690K",
+      "18% (+3)",
+      "-2%",
+      "21 days"
+     ]
+    ],
+    "from": "Members' shared invoice lines priced against list or prior price, with the GPO roster, contract load dates and your own account notes."
+   }
   },
   "G10": {
    "watch": "Every fee and share-back paid, by supplier and member, with the disclosure each one needs, and open regulator or committee requests.",
@@ -552,7 +1322,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "within the quarter fees are booked",
-   "without": "when a regulator or committee asks"
+   "without": "when a regulator or committee asks",
+   "report": {
+    "lead": "A quarterly fee ledger flags member agreements missing fee terms and fees without a covered sale, so a regulator's request is answered in days.",
+    "title": "Fee disclosure gaps, this quarter",
+    "cols": [
+     "Issue",
+     "Agreements",
+     "Fees",
+     "Safe harbor",
+     "Fix by"
+    ],
+    "rows": [
+     [
+      "No fee terms in agreement",
+      "14",
+      "$212K",
+      "Missing",
+      "Jan 15"
+     ],
+     [
+      "Fee on non-member buys",
+      "3",
+      "$38K",
+      "Not covered",
+      "Jan 31"
+     ],
+     [
+      "Data fee grows with sales",
+      "5",
+      "$96K",
+      "Review",
+      "Feb 15"
+     ]
+    ],
+    "from": "Makers' fee reports and fee agreements, matched to the GPO roster and member contracts, with a legal field kept by hand for old agreements."
+   }
   },
   "G11": {
    "watch": "Implant spend by member and construct, with invoice prices above contract on bill-only items and each tier's cap against actual local prices.",
@@ -566,7 +1371,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the month the member's invoice file is loaded",
-   "without": "at a quarterly review, after the case is long paid"
+   "without": "at a quarterly review, after the case is long paid",
+   "report": {
+    "lead": "A monthly implant price check matches member invoices, bill-only lines included, to each tier's cap, so broken caps show the month the file loads.",
+    "title": "Knee implants vs tier caps, this month",
+    "cols": [
+     "Member",
+     "Cases",
+     "Avg billed",
+     "Tier cap",
+     "Over cap"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "64",
+      "$5,240",
+      "$4,600",
+      "+$640"
+     ],
+     [
+      "Member 2210",
+      "88",
+      "$4,590",
+      "$4,600",
+      "-$10"
+     ],
+     [
+      "Member 0877",
+      "37",
+      "$4,610",
+      "$4,600",
+      "+$10"
+     ]
+    ],
+    "from": "Members' shared invoice lines, including bill-only invoices, matched by catalog number to the contract or local-tier price on the case date."
+   }
   },
   "G12": {
    "watch": "Purchases by surgery centers, practices and home care sites against the tier and order minimums that fit them, and who is buying through a hospital tier.",
@@ -580,7 +1420,42 @@
    ],
    "method": "Ranking",
    "seen": "as each site's first orders post",
-   "without": "when a site complains about price or minimums"
+   "without": "when a site complains about price or minimums",
+   "report": {
+    "lead": "A monthly small-site tier report shows surgery centers and practices on the wrong tier or under order minimums as their first orders post.",
+    "title": "Non-hospital sites by tier fit, last 60 days",
+    "cols": [
+     "Site",
+     "Type",
+     "Current tier",
+     "Fits",
+     "Monthly spend"
+    ],
+    "rows": [
+     [
+      "Site 5120",
+      "Surgery center",
+      "Hospital Gold",
+      "Center tier",
+      "$84K"
+     ],
+     [
+      "Site 5188",
+      "Practice",
+      "Practice",
+      "Practice",
+      "$6.1K"
+     ],
+     [
+      "Site 5203",
+      "Home care",
+      "Practice",
+      "Below $5K min",
+      "$2.3K"
+     ]
+    ],
+    "from": "A site roster with location numbers (GLN) and size, matched to each site's purchases in makers' fee reports and to the tier and minimums it is on."
+   }
   },
   "D1": {
    "watch": "Cost per use of each own-brand item against the brand it replaces, by account, and the effect on the customer's contract tier.",
@@ -595,7 +1470,42 @@
    ],
    "method": "Ranking",
    "seen": "when the account's item mix is first loaded",
-   "without": "when the customer's tier is lost at year end"
+   "without": "when the customer's tier is lost at year end",
+   "report": {
+    "lead": "A weekly own-brand crosswalk report shows cost per use and tier effect by account before you pitch, instead of after a customer loses a tier at year end.",
+    "title": "Own-brand swaps by account, this quarter",
+    "cols": [
+     "Account",
+     "Item swap",
+     "Saving/use",
+     "Tier after",
+     "Tier gap"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "Gloves M, own brand",
+      "$0.02",
+      "Falls to Tier 2",
+      "$18,400 short"
+     ],
+     [
+      "Member 2210",
+      "Gown L, own brand",
+      "$0.31",
+      "Tier 1 held",
+      "None"
+     ],
+     [
+      "Member 0877",
+      "Foley tray 16Fr",
+      "$0.44",
+      "Tier 1 held",
+      "None"
+     ]
+    ],
+    "from": "Your invoice lines joined to a hand-built item equivalency list with boxes, cases and eaches converted, then checked against the GPO roster's tiers."
+   }
   },
   "D3": {
    "watch": "Fees billed against the terms the customer signed, by account and by order, including waived fees and returns of unopened stock.",
@@ -609,7 +1519,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the day the invoice posts",
-   "without": "when the customer disputes the fee or a quarterly review finds the leak"
+   "without": "when the customer disputes the fee or a quarterly review finds the leak",
+   "report": {
+    "lead": "A fee check run when each invoice posts matches every fee to the customer's signed terms and surfaces missing, wrong and waived fees at once, not at a dispute.",
+    "title": "Fees against signed terms, this week",
+    "cols": [
+     "Account",
+     "Fee",
+     "Signed term",
+     "Billed",
+     "Gap"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "Small order",
+      "Under $250: $25",
+      "$0",
+      "$25 x 14 orders"
+     ],
+     [
+      "Member 2210",
+      "Rush",
+      "$40, no waiver",
+      "$40",
+      "None"
+     ],
+     [
+      "Member 0877",
+      "Small order",
+      "Under $250: $25",
+      "$25",
+      "None"
+     ]
+    ],
+    "from": "Your invoices matched to a fee-terms list for each account, keyed by fee type, threshold, amount and waiver, plus order totals from the ERP."
+   }
   },
   "D4": {
    "watch": "Fill rate counted on lines ordered, with each substitution and stockout traced to a par level, backorder or warehouse miss.",
@@ -624,7 +1569,42 @@
    ],
    "method": "Variance against peers",
    "seen": "the day the order is acknowledged",
-   "without": "when the customer's service review arrives"
+   "without": "when the customer's service review arrives",
+   "report": {
+    "lead": "A daily fill-rate report counts a line as filled only if the item ordered arrived, so substitutions and misses show the day the order is acknowledged.",
+    "title": "Fill rate on lines ordered, yesterday",
+    "cols": [
+     "Item",
+     "Lines",
+     "Filled as ordered",
+     "Substituted",
+     "Fill rate"
+    ],
+    "rows": [
+     [
+      "Exam gloves M, box",
+      "220",
+      "151",
+      "48",
+      "69%"
+     ],
+     [
+      "Chest tube 28Fr",
+      "12",
+      "11",
+      "0",
+      "92%"
+     ],
+     [
+      "Foley tray 16Fr",
+      "95",
+      "92",
+      "2",
+      "97%"
+     ]
+    ],
+    "from": "Hospital purchase orders (850) compared line by line with your acknowledgments (855) and ship notices (856), with the warehouse system's stock and par levels."
+   }
   },
   "D5": {
    "watch": "Landed cost per item against the price billed, with allocation history by account, so surcharges and shortage shares can be shown to the customer.",
@@ -639,7 +1619,42 @@
    ],
    "method": "Trend projection",
    "seen": "when the maker's price file lands",
-   "without": "when margin falls or the customer disputes a price"
+   "without": "when margin falls or the customer disputes a price",
+   "report": {
+    "lead": "A report run when each maker's price file lands traces the change to landed cost and the invoice, so surcharges can be justified before a customer audits them.",
+    "title": "Landed cost against price billed, this week",
+    "cols": [
+     "Item",
+     "Landed cost",
+     "Billed",
+     "Margin",
+     "Surcharge"
+    ],
+    "rows": [
+     [
+      "Exam gloves M, box",
+      "$5.90",
+      "$6.05",
+      "2.5%",
+      "$0.40 tariff"
+     ],
+     [
+      "IV fluid 1L, case",
+      "$31.20",
+      "$38.00",
+      "18%",
+      "None"
+     ],
+     [
+      "Gauze 4x4, case",
+      "$12.10",
+      "$15.60",
+      "22%",
+      "None"
+     ]
+    ],
+    "from": "Makers' price files (832) joined to your landed cost from the ERP, then to the invoice lines billed, with each account's past order history alongside."
+   }
   },
   "D6": {
    "watch": "Maker program payments against the performance you delivered, with the share of each rebate tied to accounts bought on contract.",
@@ -654,7 +1669,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "when the maker's program report posts",
-   "without": "at the quarterly program statement"
+   "without": "at the quarterly program statement",
+   "report": {
+    "lead": "A monthly rebate report ties each maker program payment to the sales that earned it, and flags off-contract sales before a chargeback reverses the rebate.",
+    "title": "Maker rebates by earning sales, last quarter",
+    "cols": [
+     "Program",
+     "Paid",
+     "Earned by",
+     "Off-contract",
+     "At risk"
+    ],
+    "rows": [
+     [
+      "Maker A glove share",
+      "$62,000",
+      "$1.9M sales",
+      "$310,000",
+      "$10,100"
+     ],
+     [
+      "Maker B catalog fee",
+      "$18,000",
+      "$0.7M sales",
+      "$0",
+      "$0"
+     ],
+     [
+      "Maker C volume tier",
+      "$24,500",
+      "$1.2M sales",
+      "$20,000",
+      "$410"
+     ]
+    ],
+    "from": "Makers' program reports and your resale reports (867) joined to the invoice lines that earned them, checked against the GPO roster for contract eligibility."
+   }
   },
   "D7": {
    "watch": "Cost per line of each warehouse, restocking and courier service against what the customer pays, by site and unit of measure.",
@@ -670,7 +1720,42 @@
    ],
    "method": "Optimization",
    "seen": "before the bid is priced",
-   "without": "when the first year's margin is reviewed"
+   "without": "when the first year's margin is reviewed",
+   "report": {
+    "lead": "A cost-to-serve report built before a logistics bid is priced shows the cost per line by site and unit of measure, so the bid holds after award.",
+    "title": "Logistics bid cost per line, pre-bid",
+    "cols": [
+     "Service",
+     "Site",
+     "Unit",
+     "Cost/line",
+     "Bid/line"
+    ],
+    "rows": [
+     [
+      "Restocking",
+      "Hospital 5",
+      "Each",
+      "$3.40",
+      "$2.10"
+     ],
+     [
+      "Restocking",
+      "Hospital 5",
+      "Case",
+      "$1.20",
+      "$1.60"
+     ],
+     [
+      "Courier",
+      "Hospital 5",
+      "Box",
+      "$2.05",
+      "$2.45"
+     ]
+    ],
+    "from": "Pick, ship and receipt records from the warehouse system joined to courier costs and the customer's committed volume, summed per line and unit of measure."
+   }
   },
   "D8": {
    "watch": "Renewal value to each account by year: savings delivered, fill rate, billing errors and GPO fees paid, set against a rival's offer.",
@@ -685,7 +1770,42 @@
    ],
    "method": "Ranking",
    "seen": "months before the renewal bid",
-   "without": "when the customer asks for bids"
+   "without": "when the customer asks for bids",
+   "report": {
+    "lead": "A renewal value report built months ahead shows what the markup bought and what a rival's lower markup would cost in fees and tier, before the customer asks for bids.",
+    "title": "Renewal value by offer, annual",
+    "cols": [
+     "Offer",
+     "Markup",
+     "GPO fees",
+     "Tier lost",
+     "Total cost"
+    ],
+    "rows": [
+     [
+      "Rival bid",
+      "3.1%",
+      "+$41,000",
+      "Tier 1 to 2",
+      "+$26,000"
+     ],
+     [
+      "Your renewal",
+      "4.2%",
+      "$0",
+      "None",
+      "Baseline"
+     ],
+     [
+      "Your renewal, 3 yr",
+      "3.9%",
+      "$0",
+      "None",
+      "-$12,000"
+     ]
+    ],
+    "from": "One account's last year of invoices, chargebacks, disputes and fill rate from the ERP, set against the rival's offer and the GPO roster's tiers."
+   }
   },
   "D9": {
    "watch": "Order size, delivery window and payment days for each surgery center or home account, against what it costs to serve.",
@@ -701,7 +1821,42 @@
    ],
    "method": "Optimization",
    "seen": "when the first orders arrive",
-   "without": "when the account's margin or payment is reviewed"
+   "without": "when the account's margin or payment is reviewed",
+   "report": {
+    "lead": "A first-90-days report on each new surgery center shows order size, delivery window, payment days and price file against cost to serve, before the next group is quoted.",
+    "title": "New surgery centers, first 90 days",
+    "cols": [
+     "Center",
+     "Avg order",
+     "Cost to serve",
+     "Pay days",
+     "Price file"
+    ],
+    "rows": [
+     [
+      "Center A",
+      "$310",
+      "$46 per order",
+      "58",
+      "Loaded 3 wks late"
+     ],
+     [
+      "Center B",
+      "$1,240",
+      "$38 per order",
+      "34",
+      "Correct tier"
+     ],
+     [
+      "Center C",
+      "$890",
+      "$41 per order",
+      "29",
+      "Correct tier"
+     ]
+    ],
+    "from": "Your orders and delivery costs from the ERP and warehouse system, accounts receivable for payment days, and each site's contract price file."
+   }
   },
   "D10": {
    "watch": "Days of stock, expiry dates and counts of consigned items by customer, against the par level and the physical count.",
@@ -716,7 +1871,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "at each count",
-   "without": "when the customer's year-end count disagrees"
+   "without": "when the customer's year-end count disagrees",
+   "report": {
+    "lead": "A count-day report compares each consignment count with what you shipped, used and returned, so every gap has a source before the year-end count disagrees.",
+    "title": "Consignment counts against records, Mar 2",
+    "cols": [
+     "Customer",
+     "Counted",
+     "Expected",
+     "Gap",
+     "Expiring 60 days"
+    ],
+    "rows": [
+     [
+      "Member 1043",
+      "412",
+      "468",
+      "-56",
+      "$7,800"
+     ],
+     [
+      "Member 2210",
+      "190",
+      "192",
+      "-2",
+      "$300"
+     ],
+     [
+      "Member 0877",
+      "75",
+      "75",
+      "0",
+      "$0"
+     ]
+    ],
+    "from": "Counts taken at each customer joined to shipped, used and returned quantities and expiry dates from your own warehouse system."
+   }
   },
   "D11": {
    "watch": "Lots shipped by customer and location, matched against recall notices, with credit expected from the maker for returned stock.",
@@ -731,7 +1921,42 @@
    ],
    "method": "Reconciliation rule",
    "seen": "the day the maker's recall notice arrives (the FDA report comes weeks later)",
-   "without": "when the maker or a hospital calls you"
+   "without": "when the maker or a hospital calls you",
+   "report": {
+    "lead": "A recall match run the day a maker's notice arrives names every customer and location that received the lots within hours, weeks before the FDA recall report posts.",
+    "title": "Recall notice match, received today",
+    "cols": [
+     "Lot",
+     "Customers",
+     "Units",
+     "Backorder subs",
+     "Credit due"
+    ],
+    "rows": [
+     [
+      "Lot 4471, syringe 10 mL",
+      "14",
+      "3,200",
+      "600",
+      "$4,480"
+     ],
+     [
+      "Lot 4472, syringe 10 mL",
+      "0",
+      "0",
+      "0",
+      "$0"
+     ],
+     [
+      "Lot 4468, syringe 10 mL",
+      "2",
+      "180",
+      "0",
+      "$252"
+     ]
+    ],
+    "from": "The maker's recall notice, with its free-form lot list cleaned, matched to lot-level pick and ship records in the warehouse system, including backorder substitutes."
+   }
   },
   "D12": {
    "watch": "Cost to serve by account and by order: lines per order, order size, returns, delivery miles and manual orders by fax.",
@@ -747,7 +1972,42 @@
    ],
    "method": "Ranking",
    "seen": "within a month of the orders",
-   "without": "when annual account profitability is run"
+   "without": "when annual account profitability is run",
+   "report": {
+    "lead": "A monthly cost-to-serve report by account and order type shows which accounts lose money, using direct costs only, before annual profitability is run.",
+    "title": "Cost to serve by account, last month",
+    "cols": [
+     "Account",
+     "Orders/wk",
+     "Lines/order",
+     "Cost/order",
+     "Margin"
+    ],
+    "rows": [
+     [
+      "Member 0877, rural",
+      "14",
+      "1.8",
+      "$52",
+      "-$19 per order"
+     ],
+     [
+      "Member 2210",
+      "6",
+      "14",
+      "$61",
+      "$88 per order"
+     ],
+     [
+      "Member 1043",
+      "9",
+      "11",
+      "$58",
+      "$74 per order"
+     ]
+    ],
+    "from": "Your orders, returns and fax entries from the ERP joined to delivery miles and handling costs from the warehouse system, kept as direct costs."
+   }
   }
  }
 }
