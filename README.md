@@ -1,5 +1,7 @@
 # Supply Chain
 
+**Play it: [nakhg.github.io/supply-chain-game](https://nakhg.github.io/supply-chain-game/)**
+
 A browser game about who keeps the hospital supply dollar. Play a health system, a group purchasing organization (GPO) or a distributor. Each round deals five situations from that player's set, drawn at random, and you choose a move in each.
 
 - **Margin is the score.** Each move adds to or takes from your organization's margin: cost taken out per case for a health system, net fees for a GPO, gross margin after cost to serve for a distributor.
