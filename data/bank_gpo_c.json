@@ -4,7 +4,7 @@
   "role": "gpo",
   "play": "G4",
   "title": "A member's local deal",
-  "situation": "A member hospital negotiated its own price on surgical gloves, 6% below your contract tier, and wants to leave your glove contract. Its volume helps keep your whole membership on the top tier, and you earn a fee on contract sales.",
+  "situation": "A member hospital negotiated its own price on surgical gloves, 2% below your contract tier, and wants to leave your glove contract. Its volume helps keep your whole membership on the top tier, and you earn a fee on contract sales.",
   "options": [
    {
     "text": "Let it go local and keep the relationship warm.",
@@ -13,10 +13,10 @@
     "why": "The member is happy and you lose its fee. If enough members do the same, the tier slips for everyone."
    },
    {
-    "text": "Show it the full math against the 6%.",
+    "text": "Show it the full math against the 2%.",
     "margin": 2,
     "trust": 0,
-    "why": "Many local discounts shrink once the share-back and the tier are counted. If the member still comes out ahead, you've learned your tier price is the problem."
+    "why": "A 2% local discount can shrink to nothing once the member's lost share-back and any tier price change are counted. If the member still comes out ahead, your tier price is the problem."
    },
    {
     "text": "Threaten to cut its share-back on every category.",
@@ -32,7 +32,7 @@
    }
   ],
   "kind": "close",
-  "flip": "If the local price still wins after the member counts its lost share-back and the tier risk, the local deal is better for it, and pressing harder costs you the member."
+  "flip": "If the local discount were large, say 6%, it would beat any share-back, and the better move is taking the local offer to the maker that holds your contract and asking why it is undercutting its own deal."
  },
  {
   "id": "gpo-G3-c09",
@@ -45,13 +45,13 @@
     "text": "Use the audit right and send an auditor.",
     "margin": 2,
     "trust": 0,
-    "why": "Under-reported sales mean fees you were owed and members' share-backs they didn't get. The maker expects audits it agreed to, even when it doesn't like them."
+    "why": "You may find under-reported sales, and you pay for an audit that mostly turns up timing and off-contract items. The maker holding your only implant contract remembers it."
    },
    {
-    "text": "Send the maker your members' data and ask it to reconcile.",
-    "margin": 1,
+    "text": "Reconcile with the maker using your members' data.",
+    "margin": 2,
     "trust": 1,
-    "why": "Most makers fix a gap they're shown. You may recover less than an audit would find."
+    "why": "Most of a gap like this is off-contract items, timing and distributor pricing. What survives the reconciliation is fees you were owed, and the maker usually pays it."
    },
    {
     "text": "Let it go to protect the implant contract.",
@@ -67,7 +67,7 @@
    }
   ],
   "kind": "close",
-  "flip": "If your contract gave you no audit right over sales reports, asking the maker to reconcile would be the only route, and a hard push would put the implant contract at risk."
+  "flip": "If the gap survives removing off-contract and timing items, send the auditor."
  },
  {
   "id": "gpo-G8-c10",

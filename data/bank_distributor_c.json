@@ -10,7 +10,7 @@
     "text": "Fix the setup and resubmit the backlog.",
     "margin": 2,
     "trust": 1,
-    "why": "One fix stops two-thirds of the rejections at the source. The backlog goes back out corrected, and most of it gets paid."
+    "why": "One fix stops two-thirds of the rejections at the source. The backlog goes back out corrected, and most of it gets paid, except lines past the makers' resubmission windows."
    },
    {
     "text": "Keep resubmitting only the ones over $500.",
@@ -48,16 +48,22 @@
     "why": "You recover about $5,400 and spend roughly 150 hours doing it."
    },
    {
-    "text": "Write them off and track the rate by maker.",
+    "text": "Write them off; track the rate.",
     "margin": 1,
     "trust": 1,
     "why": "The hours go where they pay. If a new pattern appears in the tracking, you fix it at the source."
    },
    {
     "text": "Bill the hospitals for the difference.",
-    "margin": 1,
+    "margin": 0,
     "trust": -2,
-    "why": "The hospitals didn't cause the rejections and won't pay for them. Some start pricing your rivals."
+    "why": "The hospitals didn't cause these rejections and won't pay for them. Some start pricing your rivals."
+   },
+   {
+    "text": "Resubmit them all unchanged in one batch.",
+    "margin": 1,
+    "trust": -1,
+    "why": "A few get paid on the second try. Most come back rejected, and the makers start reviewing your claims more closely."
    }
   ],
   "kind": "close",
@@ -77,7 +83,7 @@
     "why": "If the maker decides a management agreement isn't control, every chargeback is denied and you carry the difference."
    },
    {
-    "text": "Bill at list until the maker confirms, then credit the difference back.",
+    "text": "Bill non-contract prices until the maker confirms, then credit the difference.",
     "margin": 1,
     "trust": 1,
     "why": "The rural hospital pays more for a few weeks and gets it back. You carry no denied chargebacks."
@@ -91,5 +97,40 @@
   ],
   "kind": "close",
   "flip": "If the maker confirms in writing that its contract covers managed hospitals, billing at contract prices from Monday is safe."
+ },
+ {
+  "id": "distributor-D8-c16",
+  "role": "distributor",
+  "play": "D8",
+  "title": "A customer switches GPOs",
+  "kind": "close",
+  "situation": "A hospital customer moves to a new GPO on the first of the month and asks you to bill the new GPO's prices from that day. Three makers have confirmed the new contract's start date in writing. Two haven't.",
+  "options": [
+   {
+    "text": "Bill new prices on everything from the first and file chargebacks.",
+    "margin": 2,
+    "trust": -1,
+    "why": "The customer is happy. The two unconfirmed makers backdate their starts, and thousands of chargebacks reverse."
+   },
+   {
+    "text": "Bill new prices only for the three confirmed makers.",
+    "margin": 2,
+    "trust": 0,
+    "why": "The customer gets most of its savings on day one, and you carry no unconfirmed chargebacks. The two stragglers get credited once they confirm."
+   },
+   {
+    "text": "Bill old prices on everything until all five makers confirm.",
+    "margin": 1,
+    "trust": 1,
+    "why": "No chargeback risk. The customer pays more for weeks and asks why three makers' prices didn't move."
+   },
+   {
+    "text": "Ask the new GPO to confirm for the makers.",
+    "margin": 0,
+    "trust": 0,
+    "why": "The GPO can't confirm for a maker, and the start date drifts."
+   }
+  ],
+  "flip": "If all five makers confirmed in writing, billing new prices on everything from the first would be safe."
  }
 ]
