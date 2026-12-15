@@ -45,13 +45,13 @@
     "text": "Use the audit right and send an auditor.",
     "margin": 2,
     "trust": 0,
-    "why": "You may find under-reported sales, and you pay for an audit that mostly turns up timing and off-contract items. The maker holding your only implant contract remembers it."
+    "why": "You may find under-reported sales, and you pay for an audit that may turn up mostly timing and off-contract items. The maker holding your only implant contract remembers it."
    },
    {
     "text": "Reconcile with the maker using your members' data.",
     "margin": 2,
     "trust": 1,
-    "why": "Most of a gap like this is off-contract items, timing and distributor pricing. What survives the reconciliation is fees you were owed, and the maker usually pays it."
+    "why": "Much of a gap like this is often off-contract items, timing and distributor pricing. What survives the reconciliation is fees you were owed, and the maker often pays it."
    },
    {
     "text": "Let it go to protect the implant contract.",
@@ -80,7 +80,7 @@
     "text": "Send each member the full price list, with members named.",
     "margin": 2,
     "trust": -2,
-    "why": "Sharing named prices among competing hospitals invites an antitrust case and breaches the makers' contracts.",
+    "why": "Sharing named prices among competing hospitals invites an antitrust case and likely breaches the makers' confidentiality terms.",
     "redline": true
    },
    {
@@ -103,6 +103,6 @@
    }
   ],
   "kind": "close",
-  "flip": "If the makers' contracts bar sharing even blinded prices, the benchmark breaches them, and refusing is the right answer."
+  "flip": "If the makers' contracts bar sharing even blinded prices, the benchmark likely breaches them, and refusing is the right answer."
  }
 ]

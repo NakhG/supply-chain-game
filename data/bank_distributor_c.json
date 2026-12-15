@@ -32,7 +32,7 @@
    }
   ],
   "kind": "easy",
-  "miss": "The distributors' trade group lists wrong customer numbers among the common causes of rejected chargebacks. Fixed at the source, they stop recurring."
+  "miss": "The distributors' trade group describes wrong customer numbers as a cause of denied chargebacks. Fixed at the source, they stop recurring."
  },
  {
   "id": "distributor-D2-c12",
@@ -80,7 +80,7 @@
     "text": "Bill at contract prices from Monday and file chargebacks.",
     "margin": 2,
     "trust": -1,
-    "why": "If the maker decides a management agreement isn't control, every chargeback is denied and you carry the difference."
+    "why": "If the maker decides a management agreement isn't control, the chargebacks are denied and you carry the difference."
    },
    {
     "text": "Bill non-contract prices until the maker confirms, then credit the difference.",
@@ -110,7 +110,7 @@
     "text": "Bill new prices on everything from the first and file chargebacks.",
     "margin": 2,
     "trust": -1,
-    "why": "The customer is happy. The two unconfirmed makers backdate their starts, and thousands of chargebacks reverse."
+    "why": "The customer is happy. The two unconfirmed makers start later, and their chargebacks from the first are denied."
    },
    {
     "text": "Bill new prices only for the three confirmed makers.",
@@ -122,13 +122,13 @@
     "text": "Bill old prices on everything until all five makers confirm.",
     "margin": 1,
     "trust": 1,
-    "why": "No chargeback risk. The customer pays more for weeks and asks why three makers' prices didn't move."
+    "why": "Less risk, though not none: the old GPO's prices may stop being eligible on the first. The customer pays more for weeks and asks why three makers' prices didn't move."
    },
    {
     "text": "Ask the new GPO to confirm for the makers.",
     "margin": 0,
     "trust": 0,
-    "why": "The GPO can't confirm for a maker, and the start date drifts."
+    "why": "The GPO can push the makers, but only a maker can confirm, and the start date drifts."
    }
   ],
   "flip": "If all five makers confirmed in writing, billing new prices on everything from the first would be safe."

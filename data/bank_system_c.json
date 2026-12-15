@@ -22,7 +22,7 @@
     "text": "Short-pay every line to $33 without telling the distributor.",
     "margin": 2,
     "trust": -1,
-    "why": "You get the money. The distributor can't match the short payments, and your orders start landing on hold."
+    "why": "You get the money. The distributor can't match the short payments, and your orders can land on hold."
    },
    {
     "text": "Ask the distributor to review its own pricing.",
@@ -32,7 +32,7 @@
    }
   ],
   "kind": "easy",
-  "miss": "Matching an invoice to its order misses the error when the order carries the wrong price too. A large GPO calls this the pricing disconnect: order and invoice agree, and both miss the contract."
+  "miss": "Matching an invoice to its order misses the error when the order carries the wrong price too. GPOs and supply-data vendors describe this pattern: order and invoice agree, and both miss the contract."
  },
  {
   "id": "system-H1-c02",
@@ -45,7 +45,7 @@
     "text": "File the full claim under the audit clause.",
     "margin": 2,
     "trust": 0,
-    "why": "The audit clause outlasts the dispute window and says overcharges it finds get refunded. The distributor pays, and pushes back on the oldest months it can no longer charge back to the maker."
+    "why": "The audit clause outlasts the dispute window and says overcharges it finds get refunded. You have the stronger argument, and the distributor likely pays, pushing back on the oldest months it can no longer charge back to the maker."
    },
    {
     "text": "Claim only the last 90 days.",
@@ -74,7 +74,7 @@
   "role": "system",
   "play": "H3",
   "title": "A device credit nobody reported",
-  "situation": "A maker replaced a failed defibrillator under warranty and credited you 70% of its cost. Your billing team didn't report the credit on the Medicare claim. It's the second miss from the same team this year.",
+  "situation": "A maker replaced a failed defibrillator under warranty and credited you 70% of the replacement's cost. Your billing team didn't report the credit on the Medicare claim. It's the second miss from the same team this year.",
   "options": [
    {
     "text": "Refund this claim, fix the claim form, and move on to other work.",
@@ -98,7 +98,7 @@
     "text": "Leave the claim as it was filed.",
     "margin": 2,
     "trust": -2,
-    "why": "Keeping a Medicare overpayment you know about past the deadline turns a billing error into a false claims problem.",
+    "why": "Keeping a Medicare overpayment you know about past the deadline can turn a billing error into a false claims problem.",
     "redline": true
    }
   ],
@@ -110,13 +110,13 @@
   "role": "system",
   "play": "H2",
   "title": "Peers pay less, and you have a clause",
-  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion kit than similar hospitals. Your contract with the maker has a most-favored-customer clause: it promises you the best price it gives any comparable buyer.",
+  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion implant set than similar hospitals. Your contract with the maker has a most-favored-customer clause: it promises you the best price it gives any comparable buyer.",
   "options": [
    {
     "text": "Invoke the clause.",
     "margin": 2,
     "trust": 0,
-    "why": "You get the lower price going forward, and a back-credit if the clause provides one. The maker will argue the other buyers aren't comparable on volume or commitment, and that's where the case gets decided."
+    "why": "You ask the maker to certify its best price, or to open its pricing to an audit, without showing the benchmark. You get the lower price going forward, and a back-credit if the clause provides one."
    },
    {
     "text": "Raise it at renewal next year.",
@@ -128,13 +128,13 @@
     "text": "Show the maker the benchmark, with the other hospitals named.",
     "margin": 1,
     "trust": -2,
-    "why": "Benchmark subscriptions usually bar showing the data to a maker at all. The hospitals that shared prices stop sharing, and the maker learns who pays what."
+    "why": "Benchmark subscriptions often bar showing the data to a maker at all. The hospitals that shared prices stop sharing, and the maker learns who pays what."
    },
    {
     "text": "Accept the price and keep the maker on side for now.",
     "margin": -1,
     "trust": 1,
-    "why": "The kit keeps costing $1,250 more, and the clause goes unused."
+    "why": "The set keeps costing $1,250 more, and the clause goes unused."
    }
   ],
   "kind": "close",
@@ -145,7 +145,7 @@
   "role": "system",
   "play": "H2",
   "title": "Peers pay less, and you have no clause",
-  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion kit than similar hospitals. Your contract with the maker has no price protection or most-favored-customer clause, and it renews in five months.",
+  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion implant set than similar hospitals. Your contract with the maker has no price protection or most-favored-customer clause, and it renews in five months.",
   "options": [
    {
     "text": "Demand a refund of the difference for the past year.",
@@ -154,7 +154,7 @@
     "why": "The maker points out there's nothing in the contract to refund. The ask sours the renewal you're about to open."
    },
    {
-    "text": "Take the benchmark into the renewal and put the kit out to bid.",
+    "text": "Take the benchmark into the renewal and put the set out to bid.",
     "margin": 2,
     "trust": 0,
     "why": "A benchmark showing peers pay less moves price at renewal. Two makers bidding against each other move it further."
@@ -166,10 +166,10 @@
     "why": "Makers resist the clause, so it costs you some of the price cut. The next gap you find becomes money owed."
    },
    {
-    "text": "Stop ordering the kit until the maker cuts the price.",
+    "text": "Stop ordering the set until the maker cuts the price.",
     "margin": 1,
     "trust": -1,
-    "why": "The maker blinks on price for a quarter. Spine cases scheduled on that kit get moved, and your surgeons blame supply chain."
+    "why": "The maker blinks on price for a quarter. Spine cases scheduled on that set get moved, and your surgeons blame supply chain."
    }
   ],
   "kind": "close",
@@ -186,13 +186,13 @@
     "text": "Sign the firm's business associate agreement; send the minimum.",
     "margin": 2,
     "trust": 0,
-    "why": "Recovery firms keep these agreements ready, so it takes days. The firm sees the minimum it needs, and paid implants with no matching case come back as credits."
+    "why": "Signing can take days to weeks, depending on whose template legal insists on. The firm sees the minimum it needs, and paid implants with no matching case come back as credits."
    },
    {
     "text": "Remove the patient names and send the firm the whole log.",
     "margin": 2,
     "trust": -2,
-    "why": "Lot numbers and surgery dates are still identifiers under HIPAA, so this is patient data sent without an agreement. Regulators have settled cases over exactly this.",
+    "why": "Lot numbers and surgery dates are still identifiers under HIPAA, so this is patient data sent without an agreement. Regulators have settled cases over patient data given to a vendor without an agreement.",
     "redline": true
    },
    {
@@ -279,7 +279,7 @@
     "why": "The GPO helps, on its own schedule, and the deadline is yours."
    }
   ],
-  "miss": "Earned rebates go unpaid when nobody tracks the tier and the claim deadline."
+  "miss": "Earned rebates that need a claim go unpaid when nobody tracks the tier and the claim deadline."
  },
  {
   "id": "system-H1-c15",
