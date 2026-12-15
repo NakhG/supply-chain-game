@@ -209,10 +209,49 @@
     }
    ],
    "overheat": "A health system moves its business to a rival at renewal."
+  },
+  {
+   "id": "analyst",
+   "name": "Independent analyst",
+   "example": "one person with Claude Code and a library of tested queries",
+   "what": "Works for whichever of the other three is owed money it hasn't found: a hospital its suppliers overbilled, a distributor whose chargebacks makers rejected, a GPO whose members drifted off contract. Sells results, not hours, and builds each job once so the next one is faster.",
+   "goal": "Earn more than a salary from money you find and collect, without crossing a legal line or burning the clients and referrals you live on.",
+   "plays": [
+    {
+     "id": "A1",
+     "name": "Pick the client",
+     "summary": "Go where money is owed and nobody has the staff to find it: independent hospitals, surgery centers, smaller distributors."
+    },
+    {
+     "id": "A2",
+     "name": "Price the work",
+     "summary": "Take a share of what comes back when there is a recovery, a fixed fee when the answer is a decision, and never pay tied to purchases you steer."
+    },
+    {
+     "id": "A3",
+     "name": "Get the data",
+     "summary": "Ask for the few files the job needs, under the right agreement, and never use a former employer's or another client's data."
+    },
+    {
+     "id": "A4",
+     "name": "Claim what you can collect",
+     "summary": "Check every finding before it leaves you, and lead with overcharges a contract proves, not gaps against peers."
+    },
+    {
+     "id": "A5",
+     "name": "Collect the money",
+     "summary": "Chase each open credit until it posts, because your fee posts with it."
+    },
+    {
+     "id": "A6",
+     "name": "Build it once",
+     "summary": "Reuse your mappings and queries across clients on the same systems, never their prices."
+    }
+   ]
   }
  ],
  "rules": {
-  "money": "Margin is your score: what each move adds to your organization's margin this year and next. For a health system that is cost taken out per case; for a GPO, fees net of what it returns to members; for a distributor, gross margin after the cost to serve.",
+  "money": "Margin is your score: what each move adds to your organization's margin this year and next. For a health system that is cost taken out per case; for a GPO, fees net of what it returns to members; for a distributor, gross margin after the cost to serve; for an independent analyst, the fees you keep.",
   "heat": "Heat is the goodwill a move burns with customers, surgeons, members or regulators. You can survive a little, but it rarely pays for itself: let the gauge fill and the relationship breaks, which costs margin. Moves that build goodwill cool it down.",
   "redline": "A few moves cross a legal or patient-safety line. Those cost margin at once, whatever they earned.",
   "renewal": "Heat still on the gauge at the end comes due at renewal and costs margin too."

@@ -70,13 +70,14 @@ let year = location.hash === "#2032" ? 2032 : 2027;
 const openModel = location.hash === "#model";
 
 let side = null;                                      // chosen on the landing page before Start
+const yr = () => (side === "analyst" ? 2027 : year);  // the analyst has 2027 situations only, for now
 function pick() {
   const choose = (fn) => () => { const y = window.scrollY; fn(); pick(); window.scrollTo(0, y); };
   const sideName = side ? D.players.find((p) => p.id === side).name.replace(/ \(.*\)$/, "").toLowerCase() : null;
   app.replaceChildren(el("article", {},
-    el("p", { class: "eyebrow" }, "Three players, one supply dollar"),
+    el("p", { class: "eyebrow" }, "Three players, one supply dollar, and the analyst they hire"),
     el("h1", {}, "Keep more of the hospital supply dollar without breaking the relationship"),
-    el("p", { class: "deck" }, "You run supply for a hospital, its purchasing group or its distributor. All three want more of the same supply dollar. Most of what you face comes down to a simple question, such as whether you paid what you agreed for what you used. Contracts, fees, rebates and Medicare's rules make the answer hard to see."),
+    el("p", { class: "deck" }, "You run supply for a hospital, its purchasing group or its distributor. All three want more of the same supply dollar. Most of what you face comes down to a simple question, such as whether you paid what you agreed for what you used. Contracts, fees, rebates and Medicare's rules make the answer hard to see. Or play the independent analyst who finds the money the other three are owed, and keeps a share."),
 
     el("h2", { class: "g-step" }, el("span", {}, "1"), "Choose your side"),
     el("div", { class: "g-roles" }, ...D.players.map((p) =>
@@ -87,10 +88,10 @@ function pick() {
         el("p", { class: "g-goal" }, el("strong", {}, "Your goal: "), p.goal)))),
 
     el("h2", { class: "g-step" }, el("span", {}, "2"), "Choose a year"),
-    el("div", { class: "g-years" }, ...[[2027, "Today's market"], [2032, "Five years on, if current trends hold"]].map(([y, sub]) =>
-      el("button", { class: `g-year${y === year ? " on" : ""}`, "aria-pressed": y === year ? "true" : "false", onclick: choose(() => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); }) },
+    el("div", { class: "g-years" }, ...[[2027, "Today's market"], [2032, side === "analyst" ? "Not yet written for the analyst" : "Five years on, if current trends hold"]].map(([y, sub]) =>
+      el("button", { class: `g-year${y === yr() ? " on" : ""}`, "aria-pressed": y === yr() ? "true" : "false", disabled: side === "analyst" && y === 2032, onclick: choose(() => { year = y; history.replaceState(null, "", y === 2032 ? "#2032" : "#"); }) },
         el("strong", {}, String(y)), el("span", {}, sub)))),
-    year === 2032 ? el("p", { class: "g-goal g-2032" }, el("strong", {}, "2032 edition. "), "Surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
+    yr() === 2032 ? el("p", { class: "g-goal g-2032" }, el("strong", {}, "2032 edition. "), "Surgery and heart procedures keep leaving the hospital, Medicare bundles carry the implant risk, tariffs and nearshoring reshape supply, AI agents do much of the buying, and every implant is tracked. Each situation names the trend behind it. These are projections, not forecasts.") : null,
 
     el("h2", { class: "g-step" }, el("span", {}, "3"), "Play five situations"),
     el("ul", { class: "rules" },
@@ -99,7 +100,7 @@ function pick() {
       el("li", { class: "r-red" }, el("strong", {}, "Red lines"), ` (illegal or unsafe moves) cost margin −${REDLINE_COST} at once.`)),
     el("details", { class: "g-more" }, el("summary", {}, "More on the rules"),
       el("p", {}, D.rules.money), el("p", {}, D.rules.heat, " ", D.rules.renewal), el("p", {}, D.rules.redline)),
-    el("button", { class: "g-start", disabled: !side, onclick: () => side && start(side) }, side ? `Start as the ${sideName} in ${year} →` : "Choose a side to start"),
+    el("button", { class: "g-start", disabled: !side, onclick: () => side && start(side) }, side ? `Start as the ${sideName} in ${yr()} →` : "Choose a side to start"),
 
     el("p", { class: "muted small g-foot" }, "Situations are illustrative, written from practitioners' experience and reviewed for accuracy; the numbers in them are examples, not data. Companies named above are examples of each type, not characters in the game. ",
       el("a", { href: PLAYBOOK, target: "_blank", rel: "noopener" }, "The playbook behind the game →")),
@@ -140,7 +141,7 @@ function tablesLine(st) {
 function model(focus = null, back = null) {
   const T = D.model.tables, cards = D.model.cards;
   const head = el("tr", {}, el("th", {}, "Play"), ...T.map((t) => el("th", { class: `rot${t.id === focus ? " on" : ""}`, title: t.name }, el("span", {}, t.id))));
-  const rows = D.players.flatMap((p) => [el("tr", { class: "grp" }, el("th", { colspan: T.length + 1 }, p.name)),
+  const rows = D.players.filter((p) => p.plays.some((pl) => cards[pl.id])).flatMap((p) => [el("tr", { class: "grp" }, el("th", { colspan: T.length + 1 }, p.name)),
     ...p.plays.map((pl) => { const c = cards[pl.id]; return el("tr", {}, el("th", { title: c ? c.watch : "" }, `${pl.id} ${pl.name}`),
       ...T.map((t) => el("td", { class: t.id === focus ? "on" : "" }, c && c.tables.includes(t.id) ? "●" : ""))); })]);
   const tableRow = (t) => el("tr", { id: `t-${t.id}`, class: t.id === focus ? "on" : "" },
@@ -165,6 +166,7 @@ function model(focus = null, back = null) {
 }
 
 function start(role) {
+  const year = yr();
   play({ role, year, hand: deal(D, role, year), i: 0, money: 0, heat: 0, burned: 0, overheats: 0, redlines: 0, log: [] });
   window.scrollTo(0, 0);
 }
