@@ -34,7 +34,7 @@ p { margin: 0 0 12px; }
 .g-years { display: flex; gap: 8px; margin: 14px 0 6px; }
 .g-year { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
 .g-year.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.g-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.g-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
 .g-role { display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, transform .15s; }
 .g-role:hover, .g-role:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
 .g-role p { font-size: 13.5px; line-height: 1.5; margin: 0 0 8px; color: var(--muted); }
@@ -125,4 +125,3 @@ p { margin: 0 0 12px; }
 .g-start:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .g-foot { margin-top: 8px; }
 @media (max-width: 520px) { .g-year { flex: 1 1 0; min-width: 0; } .g-start { max-width: none; } }
-.g-year:disabled { opacity: 0.45; cursor: not-allowed; }
