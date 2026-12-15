@@ -125,3 +125,5 @@ p { margin: 0 0 12px; }
 .g-start:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .g-foot { margin-top: 8px; }
 @media (max-width: 520px) { .g-year { flex: 1 1 0; min-width: 0; } .g-start { max-width: none; } }
+.g-flip { font-size: 14px; border-left: 3px solid var(--accent); padding-left: 10px; }
+.g-flip.easy { border-left-color: var(--good, #2f7d4f); }

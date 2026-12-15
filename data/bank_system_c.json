@@ -1,0 +1,247 @@
+[
+ {
+  "id": "system-H1-c01",
+  "role": "system",
+  "play": "H1",
+  "title": "The invoice matches the order, and both are wrong",
+  "situation": "Your payables system pays an invoice when it matches the purchase order and the receipt. A sample of 200 lines from last quarter shows the order and the invoice agreeing at $41 a unit for a wound dressing your contract prices at $33. The item master still carries last year's price.",
+  "options": [
+   {
+    "text": "Keep paying on the three-way match, as the system is set up to.",
+    "margin": -1,
+    "trust": 0,
+    "why": "Every check passes, and you keep paying $8 a unit over contract."
+   },
+   {
+    "text": "Check invoices against the contract and claim the gap.",
+    "margin": 2,
+    "trust": 0,
+    "why": "The contract is the only record that says $33. Fixing the item master stops new errors, and the claim covers the old ones."
+   },
+   {
+    "text": "Short-pay every line to $33 without telling the distributor.",
+    "margin": 2,
+    "trust": -1,
+    "why": "You get the money. The distributor can't match the short payments, and your orders start landing on hold."
+   },
+   {
+    "text": "Ask the distributor to review its own pricing.",
+    "margin": 1,
+    "trust": 1,
+    "why": "It fixes the lines you showed it. Nobody checks the rest."
+   }
+  ],
+  "kind": "easy",
+  "miss": "Matching an invoice to the order misses the error when the order carries the wrong price too. One supply-data vendor reports contract price exceptions above 16% of lines among its hospital customers."
+ },
+ {
+  "id": "system-H1-c02",
+  "role": "system",
+  "play": "H1",
+  "title": "Overbilled, but past the dispute window",
+  "situation": "An audit finds your distributor billed $47,000 above contract on catheters over 14 months. The contract says invoice disputes must be raised within 90 days. A separate clause gives you the right to audit pricing for two years.",
+  "options": [
+   {
+    "text": "File the full claim under the audit clause.",
+    "margin": 2,
+    "trust": 0,
+    "why": "The audit clause outlasts the dispute window, so all 14 months are in scope. The distributor's contract team reads the same clause and credits it, with some grumbling."
+   },
+   {
+    "text": "Claim only the last 90 days.",
+    "margin": 1,
+    "trust": 1,
+    "why": "You get about a fifth of it and the distributor is relieved. The audit clause you negotiated goes unused."
+   },
+   {
+    "text": "Drop it and keep the relationship smooth.",
+    "margin": -1,
+    "trust": 1,
+    "why": "Nothing changes at the distributor, including the price file."
+   },
+   {
+    "text": "Deduct the $47,000 from next month's payment.",
+    "margin": 2,
+    "trust": -1,
+    "why": "You get the money. The distributor's receivables team flags a short payment it can't match, and your account goes on hold while it sorts it out."
+   }
+  ],
+  "kind": "close",
+  "flip": "Without the separate audit clause, the 90-day window controls, and claiming only the recent invoices is the move you can defend."
+ },
+ {
+  "id": "system-H3-c03",
+  "role": "system",
+  "play": "H3",
+  "title": "A device credit nobody reported",
+  "situation": "A maker replaced a failed defibrillator under warranty and credited you 70% of its cost. Your billing team didn't report the credit on the Medicare claim. It's the second miss from the same team this year.",
+  "options": [
+   {
+    "text": "Refund this claim, fix the claim form, and move on.",
+    "margin": 1,
+    "trust": -1,
+    "why": "One overpayment is fixed. Two misses from one team point to a process gap, and you're now on notice to look for related ones."
+   },
+   {
+    "text": "Refund it, then check the team's other device claims.",
+    "margin": 1,
+    "trust": 1,
+    "why": "Medicare's rule pauses the 60-day refund clock for up to 180 days while you look for related overpayments. You fix the process and refund once, with the full count."
+   },
+   {
+    "text": "Order a full six-year review of every device claim.",
+    "margin": 0,
+    "trust": 1,
+    "why": "Thorough, and expensive for a problem that so far sits in one team's last year."
+   },
+   {
+    "text": "Leave the claim as it was filed.",
+    "margin": 2,
+    "trust": -2,
+    "why": "Keeping a Medicare overpayment you know about past the deadline turns a billing error into a false claims problem.",
+    "redline": true
+   }
+  ],
+  "kind": "close",
+  "flip": "If the miss was one person's one-time error that is already fixed, refunding the single claim and writing down why is enough."
+ },
+ {
+  "id": "system-H2-c04",
+  "role": "system",
+  "play": "H2",
+  "title": "Peers pay less, and you have a clause",
+  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion kit than similar hospitals. Your contract with the maker has a most-favored-customer clause: it promises you the best price it gives any comparable buyer.",
+  "options": [
+   {
+    "text": "Invoke the clause and ask for the difference back.",
+    "margin": 2,
+    "trust": 0,
+    "why": "The clause turns a benchmark into money owed. The maker will ask for proof of a comparable buyer, and that's where the case gets argued."
+   },
+   {
+    "text": "Raise it at renewal next year.",
+    "margin": 1,
+    "trust": 1,
+    "why": "You get a better price from next year and leave this year's difference with the maker."
+   },
+   {
+    "text": "Show the maker the benchmark, with the other hospitals named.",
+    "margin": 1,
+    "trust": -2,
+    "why": "Those prices came to you in confidence. The hospitals that shared them stop sharing, and the maker learns who pays what."
+   },
+   {
+    "text": "Accept the price and keep the maker on side for now.",
+    "margin": -1,
+    "trust": 1,
+    "why": "The kit keeps costing $1,250 more, and the clause goes unused."
+   }
+  ],
+  "kind": "close",
+  "flip": "Without a most-favored-customer clause, the gap is no money owed, only an argument for renewal."
+ },
+ {
+  "id": "system-H2-c05",
+  "role": "system",
+  "play": "H2",
+  "title": "Peers pay less, and you have no clause",
+  "situation": "A price benchmark shows you pay $1,250 more per spinal fusion kit than similar hospitals. Your contract with the maker has no price protection or most-favored-customer clause, and it renews in five months.",
+  "options": [
+   {
+    "text": "Demand a refund of the difference for the past year.",
+    "margin": 1,
+    "trust": -1,
+    "why": "The maker points out there's nothing in the contract to refund. The ask sours the renewal you're about to open."
+   },
+   {
+    "text": "Take the benchmark into the renewal and put the kit out to bid.",
+    "margin": 2,
+    "trust": 0,
+    "why": "A benchmark showing peers pay less moves price at renewal. Two makers bidding against each other move it further."
+   },
+   {
+    "text": "Ask for a most-favored-customer clause in the renewal, along with a lower price.",
+    "margin": 1,
+    "trust": 1,
+    "why": "Makers resist the clause, so it costs you some of the price cut. The next gap you find becomes money owed."
+   },
+   {
+    "text": "Say nothing until renewal.",
+    "margin": 0,
+    "trust": 1,
+    "why": "You lose nothing and gain five months to prepare, but you arrive with no bid."
+   }
+  ],
+  "kind": "close",
+  "flip": "With a most-favored-customer clause in the current contract, the gap would be money owed now, not only a renewal argument."
+ },
+ {
+  "id": "system-H8-c06",
+  "role": "system",
+  "play": "H8",
+  "title": "Patient data for the bill-only audit",
+  "situation": "You want two years of bill-only implant invoices checked against the caps your value analysis committee set. The invoices list a catalog number, a lot, a date and a price. The operating room log that ties each one to a case carries patient names. An outside recovery firm offers to do the work for a share of what it finds.",
+  "options": [
+   {
+    "text": "Sign a business associate agreement and give the firm the full log.",
+    "margin": 1,
+    "trust": 0,
+    "why": "It works, after a few weeks with legal. The firm now holds patient data it mostly didn't need."
+   },
+   {
+    "text": "Strip the patient fields, then let the firm match.",
+    "margin": 2,
+    "trust": 0,
+    "why": "Most bill-only lines match on catalog number, lot and date alone. You work the few that don't match in-house."
+   },
+   {
+    "text": "Email the log to the firm now and sign the agreement later.",
+    "margin": 2,
+    "trust": -2,
+    "why": "Sending patient records to a contractor with no business associate agreement is a reportable breach. Regulators have settled cases over exactly this.",
+    "redline": true
+   },
+   {
+    "text": "Do the whole audit in-house, using the full operating room log.",
+    "margin": 1,
+    "trust": 1,
+    "why": "No patient data leaves and the share stays with you. It takes your team months it doesn't have spare."
+   }
+  ],
+  "kind": "close",
+  "flip": "If the invoices can't be matched to cases without a patient identifier, the firm needs the log, and the business associate agreement comes first."
+ },
+ {
+  "id": "system-H1-c07",
+  "role": "system",
+  "play": "H1",
+  "title": "A number that looks too good",
+  "situation": "Your analyst's new matching report says suture overbilling came to $640,000 last year. Total suture spending was $900,000. The CFO meeting is tomorrow.",
+  "options": [
+   {
+    "text": "Send the $640,000 to the CFO.",
+    "margin": 2,
+    "trust": -2,
+    "why": "The contract prices each suture and the invoices bill by the box of 36. The distributor spots it in a minute, and the CFO doubts your next report."
+   },
+   {
+    "text": "Send it as an estimate, subject to review.",
+    "margin": 1,
+    "trust": -1,
+    "why": "The CFO hears $640,000 anyway. When it shrinks, so does the CFO's faith in the report."
+   },
+   {
+    "text": "Check the units before it goes anywhere.",
+    "margin": 1,
+    "trust": 1,
+    "why": "The report compared a per-suture contract price with a per-box invoice price. Fixed, the overbilling is $19,000, and every line holds up."
+   },
+   {
+    "text": "Drop sutures from the report.",
+    "margin": 0,
+    "trust": 0,
+    "why": "You lose the $19,000 that was there."
+   }
+  ]
+ }
+]

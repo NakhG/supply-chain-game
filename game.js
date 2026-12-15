@@ -34,7 +34,7 @@ const best = (s) => s.options.reduce((b, o, i, a) => {
 async function load() {
   const get = (f, empty = []) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
   const players = await get("players.json", {});
-  const banks = (await Promise.all(players.players.flatMap((p) => [get(`bank_${p.id}_a.json`), get(`bank_${p.id}_b.json`), get(`y2032/bank_${p.id}.json`)]))).flat();
+  const banks = (await Promise.all(players.players.flatMap((p) => [get(`bank_${p.id}_a.json`), get(`bank_${p.id}_b.json`), get(`bank_${p.id}_c.json`), get(`y2032/bank_${p.id}.json`)]))).flat();
   return { ...players, banks, trends: await get("y2032/trends.json", {}), model: await get("model.json", { tables: [], cards: {} }), glossary: (await get("glossary.json")).map((g) => ({ ...g, rx: new RegExp(g.re, "i") })) };
 }
 
@@ -243,6 +243,8 @@ function play(st) {
     card.append(el("div", { class: `g-result${isBest ? " good" : ""}` },
       el("p", {}, el("strong", {}, `${isBest ? "Best move." : "Your move."} Margin ${sign(o.margin)}, heat ${o.redline ? "n/a" : sign(dh)}${dh > 0 ? " (goodwill burned)" : dh < 0 ? " (goodwill built)" : ""}. `), o.why),
       isBest ? null : el("p", {}, el("strong", {}, `Best move: ${s.options[b].text} `), s.options[b].why),
+      s.kind === "close" && s.flip ? el("p", { class: "g-flip" }, el("strong", {}, "Close call. "), "What would change the answer: ", s.flip) : null,
+      s.kind === "easy" ? el("p", { class: "g-flip easy" }, el("strong", {}, "Easy money. "), s.miss || "The fix is known. Most organizations still miss it.") : null,
       el("p", { class: "muted small" }, el("strong", {}, `The play: ${pl.name}. `), pl.summary),
       dataCard(s.play),
       s.trend && D.trends[s.trend] ? el("p", { class: "muted small" }, el("strong", {}, "The 2032 trend: "), D.trends[s.trend], ".") : null,

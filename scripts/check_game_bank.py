@@ -30,6 +30,12 @@ for f in sorted(G.glob("bank_*.json")) + sorted(G.glob("y2032/bank_*.json")):
             if o[b]["trust"] < 0: e("best option loses trust")
         if not any(x["margin"] > 0 and x["trust"] < 0 for x in o): e("no tempting option")
         if any(x.get("redline") and x["trust"] != -2 for x in o): e("redline on an option that is not trust -2")
+        if s.get("kind") not in (None, "easy", "close"): e("kind must be easy or close")
+        if s.get("kind") == "close":
+            if not s.get("flip"): e("close call needs a flip line")
+            t2 = sorted(x["margin"] + x["trust"] for x in o if x["trust"] >= 0)
+            if len(t2) < 2 or t2[-2] < t2[-1] - 1: e("close call needs a runner-up within 1 point")
+        if s.get("kind") == "easy" and not s.get("miss"): e("easy money needs a miss line")
         text = " ".join([s.get("title", ""), s.get("situation", "")] + [x.get("text", "") + " " + x.get("why", "") for x in o])
         if bad.search(text): e(f"style: {bad.search(text).group(0)!r}")
         if names.search(text): e(f"names a company: {names.search(text).group(0)}")

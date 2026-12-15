@@ -1,0 +1,95 @@
+[
+ {
+  "id": "distributor-D2-c11",
+  "role": "distributor",
+  "play": "D2",
+  "title": "The same rejection, again",
+  "situation": "Makers rejected 1,800 of your chargebacks last quarter. Your team resubmits only the ones over $500. A review shows two-thirds of the rejections share one cause: the hospital's ship-to number went where the maker expects the sold-to number.",
+  "options": [
+   {
+    "text": "Fix the setup and resubmit the backlog.",
+    "margin": 2,
+    "trust": 1,
+    "why": "One fix stops two-thirds of the rejections at the source. The backlog goes back out corrected, and most of it gets paid."
+   },
+   {
+    "text": "Keep resubmitting only the ones over $500.",
+    "margin": 0,
+    "trust": 0,
+    "why": "The big ones get paid. The small ones keep failing for the same reason every quarter."
+   },
+   {
+    "text": "Write off everything under $500.",
+    "margin": -1,
+    "trust": 0,
+    "why": "You lose money the makers owe you on a fixable error."
+   },
+   {
+    "text": "Resubmit every rejection as it is, all 1,800 of them.",
+    "margin": 1,
+    "trust": -1,
+    "why": "The same field error goes out again, and the makers reject them again, with less patience."
+   }
+  ],
+  "kind": "easy",
+  "miss": "The distributors' trade group lists wrong customer numbers among the common causes of rejected chargebacks. Fixed at the source, they stop recurring."
+ },
+ {
+  "id": "distributor-D2-c12",
+  "role": "distributor",
+  "play": "D2",
+  "title": "Small rejections with no pattern",
+  "situation": "After the setup fix, 300 small rejections are left, averaging $18 each. Each has a different cause, and each takes your team about 30 minutes to research and resubmit.",
+  "options": [
+   {
+    "text": "Research and resubmit every one of the 300.",
+    "margin": 0,
+    "trust": 1,
+    "why": "You recover about $5,400 and spend roughly 150 hours doing it."
+   },
+   {
+    "text": "Write them off and track the rate by maker.",
+    "margin": 1,
+    "trust": 1,
+    "why": "The hours go where they pay. If a new pattern appears in the tracking, you fix it at the source."
+   },
+   {
+    "text": "Bill the hospitals for the difference.",
+    "margin": 1,
+    "trust": -2,
+    "why": "The hospitals didn't cause the rejections and won't pay for them. Some start pricing your rivals."
+   }
+  ],
+  "kind": "close",
+  "flip": "If the small rejections shared a cause, or each took a few minutes instead of 30, chasing them would pay."
+ },
+ {
+  "id": "distributor-D8-c13",
+  "role": "distributor",
+  "play": "D8",
+  "title": "A new affiliate wants contract prices",
+  "situation": "A large customer just signed a management agreement with a small rural hospital and asks you to bill it at the customer's contract prices from Monday. The maker's contract covers hospitals the customer owns or controls, and the maker hasn't confirmed this one.",
+  "options": [
+   {
+    "text": "Bill at contract prices from Monday and file chargebacks.",
+    "margin": 2,
+    "trust": -1,
+    "why": "If the maker decides a management agreement isn't control, every chargeback is denied and you carry the difference."
+   },
+   {
+    "text": "Bill at list until the maker confirms, then credit the difference back.",
+    "margin": 1,
+    "trust": 1,
+    "why": "The rural hospital pays more for a few weeks and gets it back. You carry no denied chargebacks."
+   },
+   {
+    "text": "Bill at contract prices and absorb the difference yourself if the maker says no.",
+    "margin": 0,
+    "trust": 1,
+    "why": "The customer is happy from Monday, and you may pay for it."
+   }
+  ],
+  "kind": "close",
+  "flip": "If the maker confirms in writing that its contract covers managed hospitals, billing at contract prices from Monday is safe."
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "gpo-G4-c08",
+  "role": "gpo",
+  "play": "G4",
+  "title": "A member's local deal",
+  "situation": "A member hospital negotiated its own price on surgical gloves, 6% below your contract tier, and wants to leave your glove contract. Its volume helps keep your whole membership on the top tier, and you earn a fee on contract sales.",
+  "options": [
+   {
+    "text": "Let it go local and keep the relationship warm.",
+    "margin": 0,
+    "trust": 1,
+    "why": "The member is happy and you lose its fee. If enough members do the same, the tier slips for everyone."
+   },
+   {
+    "text": "Show it the full math against the 6%.",
+    "margin": 2,
+    "trust": 0,
+    "why": "Many local discounts shrink once the share-back and the tier are counted. If the member still comes out ahead, you've learned your tier price is the problem."
+   },
+   {
+    "text": "Threaten to cut its share-back on every category.",
+    "margin": 1,
+    "trust": -1,
+    "why": "Members can leave a GPO as well as a contract. The threat reaches the member's board, and other members hear about it."
+   },
+   {
+    "text": "Ask the maker to match the local price for the whole membership.",
+    "margin": 1,
+    "trust": 1,
+    "why": "The maker may match for one hospital and rarely for all. Asking costs nothing, and now and then it moves the tier."
+   }
+  ],
+  "kind": "close",
+  "flip": "If the local price still wins after the member counts its lost share-back and the tier risk, the local deal is better for it, and pressing harder costs you the member."
+ },
+ {
+  "id": "gpo-G3-c09",
+  "role": "gpo",
+  "play": "G3",
+  "title": "A maker's sales report looks light",
+  "situation": "A maker's quarterly sales report, which your admin fee is paid on, comes in 9% below what your members' own purchase data shows for its products. Your contract lets you audit its sales reports. The same maker holds your only contract for a line of orthopedic implants.",
+  "options": [
+   {
+    "text": "Use the audit right and send an auditor.",
+    "margin": 2,
+    "trust": 0,
+    "why": "Under-reported sales mean fees you were owed and members' share-backs they didn't get. The maker expects audits it agreed to, even when it doesn't like them."
+   },
+   {
+    "text": "Send the maker your members' data and ask it to reconcile.",
+    "margin": 1,
+    "trust": 1,
+    "why": "Most makers fix a gap they're shown. You may recover less than an audit would find."
+   },
+   {
+    "text": "Let it go to protect the implant contract.",
+    "margin": -1,
+    "trust": 1,
+    "why": "The fee gap repeats every quarter, and members get less back."
+   },
+   {
+    "text": "Halve the maker's next award without explaining why.",
+    "margin": 1,
+    "trust": -1,
+    "why": "The maker doesn't know what it did, and members lose a contract they used."
+   }
+  ],
+  "kind": "close",
+  "flip": "If your contract gave you no audit right over sales reports, asking the maker to reconcile would be the only route, and a hard push would put the implant contract at risk."
+ },
+ {
+  "id": "gpo-G8-c10",
+  "role": "gpo",
+  "play": "G8",
+  "title": "Members want a price benchmark",
+  "situation": "Members ask you to show each of them how its prices compare with other members' on 400 implant items. You hold every member's contract prices. Several makers' contracts with members bar sharing prices.",
+  "options": [
+   {
+    "text": "Send each member the full price list, with members named.",
+    "margin": 2,
+    "trust": -2,
+    "why": "Sharing named prices among competing hospitals invites an antitrust case and breaches the makers' contracts.",
+    "redline": true
+   },
+   {
+    "text": "Share medians that are at least three months old, with nobody named.",
+    "margin": 1,
+    "trust": 0,
+    "why": "Members find it useful. Since federal agencies withdrew their safe zone for price sharing in 2023, those old rules of thumb no longer guarantee you're safe."
+   },
+   {
+    "text": "Have counsel set the rules, then share medians.",
+    "margin": 1,
+    "trust": 1,
+    "why": "Counsel sets how blinded, aggregated and old the data must be, and checks the makers' contract terms. The benchmark ships a month later."
+   },
+   {
+    "text": "Refuse and tell members to buy a benchmark elsewhere.",
+    "margin": 0,
+    "trust": 0,
+    "why": "No risk, and members buy a benchmark elsewhere."
+   }
+  ],
+  "kind": "close",
+  "flip": "If the makers' contracts bar sharing even blinded prices, the benchmark breaches them, and refusing is the right answer."
+ }
+]
