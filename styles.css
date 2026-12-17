@@ -127,3 +127,8 @@ p { margin: 0 0 12px; }
 @media (max-width: 520px) { .g-year { flex: 1 1 0; min-width: 0; } .g-start { max-width: none; } }
 .g-flip { font-size: 14px; border-left: 3px solid var(--accent); padding-left: 10px; }
 .g-flip.easy { border-left-color: var(--good, #2f7d4f); }
+.g-ex { margin: 14px 0 22px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.g-ex-lead { font-weight: 600; margin: 4px 0; }
+.g-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+.g-chips a { text-decoration: none; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.g-joins { padding-left: 18px; } .g-joins li { margin: 8px 0; }

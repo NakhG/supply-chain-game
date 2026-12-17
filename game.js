@@ -112,6 +112,12 @@ function pick() {
 const TBL = () => Object.fromEntries(D.model.tables.map((t) => [t.id, t]));
 const toModel = (id) => (e) => { e.preventDefault(); model(id); };
 
+const reportFig = (r) => el("figure", { class: "g-report" },
+  el("figcaption", {}, r.title, el("span", {}, "illustrative")),
+  el("div", { class: "g-scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, ...r.cols.map((h) => el("th", {}, h)))),
+    el("tbody", {}, ...r.rows.map((row, i) => el("tr", { class: i === 0 ? "hit" : "" }, ...row.map((v) => el("td", {}, v))))))));
+
 // After each answer: what data would have shown this situation coming, and how early.
 function dataCard(playId) {
   const c = D.model.cards[playId], r = c && c.report;
@@ -119,11 +125,7 @@ function dataCard(playId) {
   return el("details", { class: "g-data" },
     el("summary", {}, "The report that would have caught this"),
     el("p", {}, r.lead),
-    el("figure", { class: "g-report" },
-      el("figcaption", {}, r.title, el("span", {}, "illustrative")),
-      el("div", { class: "g-scroll" }, el("table", {},
-        el("thead", {}, el("tr", {}, ...r.cols.map((h) => el("th", {}, h)))),
-        el("tbody", {}, ...r.rows.map((row, i) => el("tr", { class: i === 0 ? "hit" : "" }, ...row.map((v) => el("td", {}, v)))))))),
+    reportFig(r),
     el("p", { class: "muted small" }, el("strong", {}, "Built from: "), r.from, " ",
       el("a", { href: "#model", onclick: (e) => { e.preventDefault(); model(); } }, "The data model →")));
 }
@@ -135,6 +137,14 @@ function tablesLine(st) {
     "The same tables serve all three players, which is the point of building them once. ",
     el("a", { href: "#model", onclick: (e) => { e.preventDefault(); model(null, st); } }, "See the data model →"));
 }
+
+const EXAMPLES = [["system", "H6"], ["gpo", "G3"], ["distributor", "D2"]];
+const JOINS = [
+  ["Item to item.", "The hospital, distributor and maker each number the same product differently and sell it by the each, box or case. xref_item maps them through the GS1 device identifier and GUDID's packaging levels, so a box price is never compared with an each price."],
+  ["Price on the day.", "Contract prices change by tier and date. dim_contract_price keeps every price with its effective dates, so an invoice is checked against the price in force when the order was placed."],
+  ["Site to member.", "Chargebacks and fees hang on which site bought and whether it was on the GPO roster that day. dim_facility and the roster events carry each site's identifiers and membership dates."],
+  ["Implant to invoice.", "Bill-only implants never pass through receiving. fct_case_supply links Epic's implant log to the invoice that paid for it by catalog number, lot or serial and surgery date."],
+];
 
 // One data model behind every play: the tables, and which plays use which.
 function model(focus = null, back = null) {
@@ -148,9 +158,23 @@ function model(focus = null, back = null) {
     el("td", {}, String(Object.values(cards).filter((c) => c.tables.includes(t.id)).length)));
   app.replaceChildren(el("article", {},
     el("p", { class: "eyebrow" }, "The analytics behind the game"),
-    el("h1", {}, "One data model would have flagged most of these situations early"),
-    el("p", { class: "deck" }, `Every situation in the game shows up first in data the players already hold: the hospital's ERP (usually Workday, Oracle or Infor), Epic's surgical and implant records, case costing, the X12 orders, invoices and chargebacks that move between companies, GPO fee reports and FDA's device and recall data. These ${T.length} tables serve all three players. Table and message names come from public documentation (Epic's EHI export specification, Oracle's PeopleSoft documentation, X12 and HIDA guidance, NLM's AccessGUDID and FDA); anything not publicly documented is described generically.`),
+    el("h1", {}, "Simple questions, records that don't line up"),
+    el("p", { class: "deck" }, `Most situations in the game come down to a plain question: did we pay the price we agreed, for what we actually used, and did everyone get credited? The answer already sits in systems hospitals, GPOs and distributors run. It is hard to get because each system names items, sites and prices its own way. This is the data model that joins them: ${T.length} tables, shared by all three players.`),
+    el("h2", {}, "Three examples, one per player"),
+    ...EXAMPLES.map(([pid, playId]) => { const c = cards[playId], p = D.players.find((x) => x.id === pid), pl = p.plays.find((x) => x.id === playId);
+      return el("section", { class: "g-ex" },
+        el("p", { class: "eyebrow" }, `${p.name} · ${pl.name}`),
+        el("p", { class: "g-ex-lead" }, c.report.lead),
+        reportFig(c.report),
+        el("p", { class: "small" }, el("strong", {}, "What makes it hard: "), c.catch),
+        el("p", { class: "small" }, el("strong", {}, "How it's built: "), c.build),
+        el("p", { class: "g-chips" }, ...c.tables.map((id) => el("a", { href: `#t-${id}`, onclick: toModel(id) }, el("code", {}, id))))); }),
+    el("h2", {}, "Four joins do most of the work"),
+    el("ul", { class: "g-joins" }, ...JOINS.map(([h, t]) => el("li", {}, el("strong", {}, h), " ", t))),
+    el("p", { class: "muted small" }, "Table and message names come from public documentation: Epic's EHI export specification, Oracle's PeopleSoft documentation, X12 and HIDA guidance, NLM's AccessGUDID and FDA. Anything not publicly documented is described generically. The sample reports are illustrative. The public half of this, a tested pipeline from CMS files to every number on a site, is ",
+      el("a", { href: "https://nakhg.github.io/hospital-cards/#/build", target: "_blank", rel: "noopener" }, "Hospital Supply Spending's build page"), "."),
     el("h2", {}, "Which plays use which tables"),
+    el("p", { class: "muted small" }, "All 36 plays draw on the same tables. Tap a table name below to see its grain and source."),
     el("div", { class: "g-scroll" }, el("table", { class: "g-grid" }, el("thead", {}, head), el("tbody", {}, ...rows))),
     el("h2", {}, "The tables"),
     el("div", { class: "g-scroll" }, el("table", { class: "g-tables" },
