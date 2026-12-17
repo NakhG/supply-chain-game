@@ -146,6 +146,38 @@ const JOINS = [
   ["Implant to invoice.", "Bill-only implants never pass through receiving. fct_case_supply links Epic's implant log to the invoice that paid for it by catalog number, lot or serial and surgery date."],
 ];
 
+const WAVES = [
+  ["Price check", "Did we pay the contract price?", ["fct_invoice_line", "dim_contract_price", "dim_contract", "xref_item", "dim_item", "dim_facility", "dim_supplier", "fct_po_line"]],
+  ["Credits and fees", "Did everyone get the money they were owed?", ["fct_credit_memo", "fct_rebate_accrual", "fct_fee_trace", "fct_member_roster_event", "fct_chargeback"]],
+  ["Shipping and recalls", "Did what we ordered arrive, and is any of it recalled?", ["fct_receipt", "fct_shipment_service", "fct_inventory", "fct_recall"]],
+  ["Cases and cost", "What did each surgery use, and what does serving each customer cost?", ["fct_case_supply", "dim_surgeon", "dim_procedure", "fct_case_cost", "fct_cost_to_serve"]],
+];
+const METRICS = [
+  ["Price variance", "invoice price minus the contract price in force on the order date, times quantity, by supplier", "fct_invoice_line, dim_contract_price, xref_item"],
+  ["On-contract spend", "share of spend on items with an active contract price for that site on that day", "fct_invoice_line, dim_contract_price, dim_facility"],
+  ["Unclaimed credits", "rebates earned at the tier reached minus rebates paid, plus device credits due minus credits posted", "fct_rebate_accrual, fct_credit_memo, fct_case_supply"],
+  ["Admin fee gap", "fees owed on members' purchases minus fees the maker reported", "fct_fee_trace, fct_invoice_line, dim_contract"],
+  ["Chargeback rejection rate", "rejected claim dollars over claimed dollars, by reason", "fct_chargeback, dim_facility"],
+  ["Implant cost against cap", "paid implant cost per case minus the committee's cap, by surgeon", "fct_case_supply, fct_invoice_line, dim_surgeon"],
+  ["Fill rate", "lines shipped complete on the first shipment over lines ordered", "fct_shipment_service, fct_po_line"],
+];
+// The price-check core as a star: the invoice line in the middle, what it joins to around it.
+function starSvg() {
+  const NS = "http://www.w3.org/2000/svg", mk = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; };
+  const svg = mk("svg", { viewBox: "0 0 360 300", class: "g-star", role: "img", "aria-label": "Star diagram: the invoice line joined to contract price, item crosswalk, facility, supplier, order line and case supplies" });
+  const C = [180, 150], N = [
+    ["dim_contract_price", 80, 40, "contract + item + date"], ["xref_item", 280, 40, "item + unit"],
+    ["dim_facility", 60, 150, "site + date"], ["dim_supplier", 300, 150, "supplier"],
+    ["fct_po_line", 80, 260, "PO line"], ["fct_case_supply", 280, 260, "case + lot"]];
+  for (const [, x, y, k] of N) { svg.append(mk("line", { x1: C[0], y1: C[1], x2: x, y2: y, class: "edge" }));
+    svg.append(mk("text", { x: (C[0] + x) / 2, y: (C[1] + y) / 2 - 4, class: "k", "text-anchor": "middle" }, k)); }
+  const box = (id, x, y, w) => { const f = id.startsWith("fct"); svg.append(mk("rect", { x: x - w / 2, y: y - 14, width: w, height: 28, rx: 4, class: f ? "fct" : "dim" }));
+    svg.append(mk("text", { x, y: y + 4, "text-anchor": "middle", class: "n" }, id)); };
+  for (const [id, x, y] of N) box(id, x, y, 118);
+  box("fct_invoice_line", C[0], C[1], 112);
+  return svg;
+}
+
 // One data model behind every play: the tables, and which plays use which.
 function model(focus = null, back = null) {
   const T = D.model.tables, cards = D.model.cards;
@@ -154,12 +186,13 @@ function model(focus = null, back = null) {
     ...p.plays.map((pl) => { const c = cards[pl.id]; return el("tr", {}, el("th", { title: c ? c.watch : "" }, `${pl.id} ${pl.name}`),
       ...T.map((t) => el("td", { class: t.id === focus ? "on" : "" }, c && c.tables.includes(t.id) ? "●" : ""))); })]);
   const tableRow = (t) => el("tr", { id: `t-${t.id}`, class: t.id === focus ? "on" : "" },
-    el("td", {}, el("code", {}, t.id), el("br"), el("span", { class: "muted small" }, t.name)), el("td", {}, t.grain), el("td", {}, t.source),
+    el("td", {}, el("code", {}, t.id), el("br"), el("span", { class: "muted small" }, t.name)), el("td", {}, t.grain, t.dated ? el("span", { class: "muted small" }, " · dated versions") : ""), el("td", {}, el("code", {}, t.key.join(" + ")), t.joins.length ? el("span", { class: "muted small" }, el("br"), "joins on ", t.joins.join(", ")) : ""), el("td", {}, t.source),
     el("td", {}, String(Object.values(cards).filter((c) => c.tables.includes(t.id)).length)));
   app.replaceChildren(el("article", {},
     el("p", { class: "eyebrow" }, "The analytics behind the game"),
     el("h1", {}, "Simple questions, records that don't line up"),
     el("p", { class: "deck" }, `Most situations in the game come down to a plain question: did we pay the price we agreed, for what we actually used, and did everyone get credited? The answer already sits in systems hospitals, GPOs and distributors run. It is hard to get because each system names items, sites and prices its own way. This is the data model that joins them: ${T.length} tables, shared by all three players.`),
+    el("p", { class: "muted small" }, "It is a design. The data sits in private systems, so the tables are specified here, not built. The public half, built and tested, is on Hospital Supply Spending."),
     el("h2", {}, "Three examples, one per player"),
     ...EXAMPLES.map(([pid, playId]) => { const c = cards[playId], p = D.players.find((x) => x.id === pid), pl = p.plays.find((x) => x.id === playId);
       return el("section", { class: "g-ex" },
@@ -173,14 +206,25 @@ function model(focus = null, back = null) {
     el("ul", { class: "g-joins" }, ...JOINS.map(([h, t]) => el("li", {}, el("strong", {}, h), " ", t))),
     el("p", { class: "muted small" }, "Table and message names come from public documentation: Epic's EHI export specification, Oracle's PeopleSoft documentation, X12 and HIDA guidance, NLM's AccessGUDID and FDA. Anything not publicly documented is described generically. The sample reports are illustrative. The public half of this, a tested pipeline from CMS files to every number on a site, is ",
       el("a", { href: "https://nakhg.github.io/hospital-cards/#/build", target: "_blank", rel: "noopener" }, "Hospital Supply Spending's build page"), "."),
-    el("h2", {}, "Which plays use which tables"),
-    el("p", { class: "muted small" }, "All 36 plays draw on the same tables. Tap a table name below to see its grain and source."),
-    el("div", { class: "g-scroll" }, el("table", { class: "g-grid" }, el("thead", {}, head), el("tbody", {}, ...rows))),
+    el("h2", {}, "Build it in four steps"),
+    el("p", {}, "Each step answers one more plain question. The invoice line, contract price, site and item crosswalk show up in 17 to 23 of the 36 plays, so they come first."),
+    starSvg(),
+    el("p", { class: "muted small" }, "Step 1 as a star: the invoice line in the middle, each line labelled with the key it joins on. Plain boxes describe things; tinted boxes record what happened."),
+    el("ol", { class: "g-waves" }, ...(() => { const have = new Set(); return WAVES.map(([name, q, ids]) => { ids.forEach((i) => have.add(i));
+      const n = Object.values(cards).filter((c) => c.tables.every((t) => have.has(t))).length;
+      return el("li", {}, el("strong", {}, `${name}. `), q, el("br"), el("span", { class: "muted small" }, `Adds ${ids.length} tables. Plays fully answerable: ${n} of 36. `),
+        el("span", { class: "g-chips" }, ...ids.map((id) => el("a", { href: `#t-${id}`, onclick: toModel(id) }, el("code", {}, id))))); }); })()),
+    el("h2", {}, "Metrics on top"),
+    el("p", {}, "Reports read from a short list of metrics, each defined once with its unit, range and caveats, so every team and any AI assistant computes them the same way. Hospital Supply Spending does this for its public numbers on its ",
+      el("a", { href: "https://nakhg.github.io/hospital-cards/#/build", target: "_blank", rel: "noopener" }, "build page"), "."),
+    el("ul", { class: "g-joins" }, ...METRICS.map(([n, def, t]) => el("li", {}, el("strong", {}, `${n}: `), def, ". ", el("span", { class: "muted small" }, t)))),
+    el("details", { class: "g-more" }, el("summary", {}, "Which plays use which tables"),
+      el("div", { class: "g-scroll" }, el("table", { class: "g-grid" }, el("thead", {}, head), el("tbody", {}, ...rows)))),
     el("h2", {}, "The tables"),
     el("div", { class: "g-scroll" }, el("table", { class: "g-tables" },
-      el("thead", {}, el("tr", {}, el("th", {}, "Table"), el("th", {}, "One row per"), el("th", {}, "Built from"), el("th", {}, "Plays"))),
-      el("tbody", {}, el("tr", { class: "grp" }, el("th", { colspan: 4 }, "Dimensions: what things are")), ...T.filter((t) => t.kind === "dim").map(tableRow),
-        el("tr", { class: "grp" }, el("th", { colspan: 4 }, "Facts: what happened")), ...T.filter((t) => t.kind === "fct").map(tableRow)))),
+      el("thead", {}, el("tr", {}, el("th", {}, "Table"), el("th", {}, "One row per"), el("th", {}, "Key"), el("th", {}, "Built from"), el("th", {}, "Plays"))),
+      el("tbody", {}, el("tr", { class: "grp" }, el("th", { colspan: 5 }, "Dimensions: what things are")), ...T.filter((t) => t.kind === "dim").map(tableRow),
+        el("tr", { class: "grp" }, el("th", { colspan: 5 }, "Facts: what happened")), ...T.filter((t) => t.kind === "fct").map(tableRow)))),
     el("div", { class: "g-again" },
       back ? el("button", { class: "g-next", onclick: () => end({ ...back, money: back.money + back.heat * RENEWAL_COST }) }, "← Back to your score") : null,
       el("button", { class: back ? "g-next alt" : "g-next", onclick: () => { history.replaceState(null, "", "#"); pick(); } }, "Play the game"))));

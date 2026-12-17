@@ -9,7 +9,12 @@
    "players": [
     "system",
     "distributor"
-   ]
+   ],
+   "key": [
+    "item_id"
+   ],
+   "joins": [],
+   "dated": true
   },
   {
    "id": "xref_item",
@@ -21,18 +26,55 @@
     "system",
     "gpo",
     "distributor"
+   ],
+   "key": [
+    "item_id",
+    "id_type",
+    "source_id"
+   ],
+   "joins": [
+    "item_id"
    ]
+  },
+  {
+   "id": "dim_contract",
+   "name": "Contract",
+   "kind": "dim",
+   "grain": "one contract (GPO or local)",
+   "source": "GPO contract system and the hospital's contract management system: supplier, tiers and their thresholds, admin fee rate, start and end dates, renewal notice, audit and most-favored-customer clauses",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ],
+   "key": [
+    "contract_id"
+   ],
+   "joins": [
+    "supplier_id"
+   ],
+   "dated": true
   },
   {
    "id": "dim_contract_price",
    "name": "Contract price",
    "kind": "dim",
-   "grain": "item × supplier × unit of measure × effective dates",
+   "grain": "contract × item × unit of measure × effective dates",
    "source": "ERP item-supplier price (PeopleSoft PS_ITM_VNDR_UOM_PR) loaded from contracts and the 832 catalog; makers' 845 price authorizations",
    "players": [
     "system",
     "gpo",
     "distributor"
+   ],
+   "key": [
+    "contract_id",
+    "item_id",
+    "uom",
+    "effective_from"
+   ],
+   "joins": [
+    "contract_id",
+    "item_id"
    ]
   },
   {
@@ -45,7 +87,12 @@
     "system",
     "gpo",
     "distributor"
-   ]
+   ],
+   "key": [
+    "facility_id"
+   ],
+   "joins": [],
+   "dated": true
   },
   {
    "id": "dim_supplier",
@@ -57,7 +104,12 @@
     "system",
     "gpo",
     "distributor"
-   ]
+   ],
+   "key": [
+    "supplier_id"
+   ],
+   "joins": [],
+   "dated": true
   },
   {
    "id": "dim_surgeon",
@@ -67,7 +119,11 @@
    "source": "Epic provider on the surgical log",
    "players": [
     "system"
-   ]
+   ],
+   "key": [
+    "surgeon_id"
+   ],
+   "joins": []
   },
   {
    "id": "dim_procedure",
@@ -77,7 +133,11 @@
    "source": "Epic surgical log",
    "players": [
     "system"
-   ]
+   ],
+   "key": [
+    "procedure_id"
+   ],
+   "joins": []
   },
   {
    "id": "fct_po_line",
@@ -88,6 +148,17 @@
    "players": [
     "system",
     "distributor"
+   ],
+   "key": [
+    "po_id",
+    "line_nbr",
+    "sched_nbr"
+   ],
+   "joins": [
+    "item_id",
+    "supplier_id",
+    "facility_id",
+    "contract_id"
    ]
   },
   {
@@ -99,6 +170,16 @@
    "players": [
     "system",
     "distributor"
+   ],
+   "key": [
+    "receipt_id",
+    "line_nbr"
+   ],
+   "joins": [
+    "po_id",
+    "line_nbr",
+    "item_id",
+    "facility_id"
    ]
   },
   {
@@ -110,6 +191,19 @@
    "players": [
     "system",
     "distributor"
+   ],
+   "key": [
+    "invoice_id",
+    "line_nbr"
+   ],
+   "joins": [
+    "po_id",
+    "line_nbr",
+    "item_id",
+    "supplier_id",
+    "facility_id",
+    "contract_id",
+    "case_id"
    ]
   },
   {
@@ -121,6 +215,15 @@
    "players": [
     "system",
     "distributor"
+   ],
+   "key": [
+    "item_id",
+    "location_id",
+    "date"
+   ],
+   "joins": [
+    "item_id",
+    "facility_id"
    ]
   },
   {
@@ -132,6 +235,15 @@
    "players": [
     "system",
     "distributor"
+   ],
+   "key": [
+    "po_id",
+    "line_nbr",
+    "ship_date"
+   ],
+   "joins": [
+    "item_id",
+    "facility_id"
    ]
   },
   {
@@ -142,6 +254,19 @@
    "source": "Epic OR_LOG, OR_LNLG_IMPLANTS, OR_IMP, OR_LOG_COSTS_CHARGES (standard cost, used against wasted)",
    "players": [
     "system"
+   ],
+   "key": [
+    "case_id",
+    "item_id",
+    "action",
+    "lot_serial"
+   ],
+   "joins": [
+    "case_id",
+    "item_id",
+    "surgeon_id",
+    "procedure_id",
+    "facility_id"
    ]
   },
   {
@@ -152,6 +277,14 @@
    "source": "Strata or another costing system, 30 to 60 days after discharge; Medicare bundle reconciliation",
    "players": [
     "system"
+   ],
+   "key": [
+    "case_id"
+   ],
+   "joins": [
+    "surgeon_id",
+    "procedure_id",
+    "facility_id"
    ]
   },
   {
@@ -162,6 +295,13 @@
    "source": "Distributor's warehouse labor, carrier invoices and general ledger, allocated to order lines",
    "players": [
     "distributor"
+   ],
+   "key": [
+    "order_line_id",
+    "cost_driver"
+   ],
+   "joins": [
+    "facility_id"
    ]
   },
   {
@@ -172,6 +312,59 @@
    "source": "Acquisition cost and contract price; 844 claim; 849 response",
    "players": [
     "distributor"
+   ],
+   "key": [
+    "claim_id",
+    "line_nbr"
+   ],
+   "joins": [
+    "contract_id",
+    "item_id",
+    "facility_id",
+    "invoice_id"
+   ]
+  },
+  {
+   "id": "fct_credit_memo",
+   "name": "Credit memo",
+   "kind": "fct",
+   "grain": "credit memo line",
+   "source": "Supplier and distributor credit memos in accounts payable: price corrections, returns, and device credits for recalled or failed implants",
+   "players": [
+    "system",
+    "distributor"
+   ],
+   "key": [
+    "credit_memo_id",
+    "line_nbr"
+   ],
+   "joins": [
+    "supplier_id",
+    "facility_id",
+    "item_id",
+    "invoice_id",
+    "case_id"
+   ]
+  },
+  {
+   "id": "fct_rebate_accrual",
+   "name": "Rebate accrual",
+   "kind": "fct",
+   "grain": "contract × site × period",
+   "source": "Tier spend computed from invoice lines, the rebate earned at that tier, and what the supplier actually paid; GPO share-back statements",
+   "players": [
+    "system",
+    "gpo",
+    "distributor"
+   ],
+   "key": [
+    "contract_id",
+    "facility_id",
+    "period"
+   ],
+   "joins": [
+    "contract_id",
+    "facility_id"
    ]
   },
   {
@@ -183,6 +376,15 @@
    "players": [
     "gpo",
     "distributor"
+   ],
+   "key": [
+    "report_id",
+    "line_nbr"
+   ],
+   "joins": [
+    "supplier_id",
+    "facility_id",
+    "contract_id"
    ]
   },
   {
@@ -193,6 +395,15 @@
    "source": "GPO roster: joins, exits, tier activations and letters of commitment",
    "players": [
     "gpo"
+   ],
+   "key": [
+    "facility_id",
+    "event_date",
+    "event_type"
+   ],
+   "joins": [
+    "facility_id",
+    "contract_id"
    ]
   },
   {
@@ -205,6 +416,14 @@
     "system",
     "gpo",
     "distributor"
+   ],
+   "key": [
+    "recall_id",
+    "lot_serial"
+   ],
+   "joins": [
+    "item_id",
+    "supplier_id"
    ]
   }
  ],
@@ -320,7 +539,8 @@
     "fct_invoice_line",
     "fct_chargeback",
     "dim_facility",
-    "xref_item"
+    "xref_item",
+    "fct_credit_memo"
    ],
    "method": "Reconciliation rule",
    "seen": "the day the invoice posts",
@@ -370,7 +590,8 @@
     "dim_contract_price",
     "xref_item",
     "dim_supplier",
-    "fct_po_line"
+    "fct_po_line",
+    "dim_contract"
    ],
    "method": "Reconciliation rule",
    "seen": "the day the voucher posts in PS_VOUCHER_LINE",
@@ -419,7 +640,8 @@
     "dim_contract_price",
     "fct_invoice_line",
     "dim_supplier",
-    "fct_po_line"
+    "fct_po_line",
+    "dim_contract"
    ],
    "method": "Trend projection",
    "seen": "months before the end date or notice window",
@@ -469,7 +691,9 @@
     "dim_contract_price",
     "fct_case_supply",
     "fct_recall",
-    "dim_supplier"
+    "dim_supplier",
+    "fct_credit_memo",
+    "fct_rebate_accrual"
    ],
    "method": "Trend projection",
    "seen": "as spend nears a threshold or the maker's recall notice arrives",
@@ -519,7 +743,9 @@
     "dim_contract_price",
     "fct_fee_trace",
     "dim_facility",
-    "dim_supplier"
+    "dim_supplier",
+    "dim_contract",
+    "fct_rebate_accrual"
    ],
    "method": "Variance against peers",
    "seen": "each quarter, when the GPO's fee report arrives",
@@ -540,7 +766,7 @@
       "1.2%",
       "3.1%",
       "71%",
-      "-$140 each"
+      "−$140 each"
      ],
      [
       "Surgical gowns",
@@ -554,7 +780,7 @@
       "3.0%",
       "3.1%",
       "96%",
-      "-$0.05 each"
+      "−$0.05 each"
      ]
     ],
     "from": "ERP invoice lines tagged on or off the GPO contract, the GPO's own fee report, and local quotes keyed in by buyers."
@@ -569,7 +795,8 @@
     "fct_po_line",
     "fct_shipment_service",
     "dim_contract_price",
-    "xref_item"
+    "xref_item",
+    "fct_credit_memo"
    ],
    "method": "Reconciliation rule",
    "seen": "the day the invoice or 856 ship notice arrives",
@@ -670,7 +897,8 @@
     "dim_contract_price",
     "fct_inventory",
     "xref_item",
-    "dim_supplier"
+    "dim_supplier",
+    "fct_credit_memo"
    ],
    "method": "Reconciliation rule",
    "seen": "the week the bill-only invoice arrives",
@@ -821,7 +1049,8 @@
     "dim_item",
     "dim_supplier",
     "dim_contract_price",
-    "fct_case_supply"
+    "fct_case_supply",
+    "dim_contract"
    ],
    "method": "Trend projection",
    "seen": "months before a service renewal",
@@ -920,7 +1149,8 @@
     "fct_fee_trace",
     "dim_supplier",
     "dim_contract_price",
-    "xref_item"
+    "xref_item",
+    "dim_contract"
    ],
    "method": "Ranking",
    "seen": "each quarter, when fee reports land",
@@ -970,7 +1200,8 @@
     "fct_member_roster_event",
     "dim_facility",
     "fct_shipment_service",
-    "dim_contract_price"
+    "dim_contract_price",
+    "dim_contract"
    ],
    "method": "Trend projection",
    "seen": "one to two months before the true-up",
@@ -1020,7 +1251,8 @@
     "fct_invoice_line",
     "dim_supplier",
     "dim_facility",
-    "fct_member_roster_event"
+    "fct_member_roster_event",
+    "fct_rebate_accrual"
    ],
    "method": "Reconciliation rule",
    "seen": "within the quarter the report arrives",
@@ -1041,7 +1273,7 @@
       "$8.2M",
       "$369K",
       "$291K",
-      "-$78K"
+      "−$78K"
      ],
      [
       "Maker A",
@@ -1055,7 +1287,7 @@
       "$3.1M",
       "$140K",
       "$137K",
-      "-$3K"
+      "−$3K"
      ]
     ],
     "from": "Makers' fee reports matched to distributors' resale reports (867) by member site, then to what the GPO booked and paid out."
@@ -1120,7 +1352,8 @@
     "dim_supplier",
     "dim_contract_price",
     "fct_fee_trace",
-    "xref_item"
+    "xref_item",
+    "dim_contract"
    ],
    "method": "Variance against peers",
    "seen": "when each award is made",
@@ -1148,14 +1381,14 @@
       "Board member",
       "$21.50",
       "$21.70",
-      "-$0.20"
+      "−$0.20"
      ],
      [
       "Tray liners",
       "Equity stake",
       "$3.10",
       "$3.12",
-      "-$0.02"
+      "−$0.02"
      ]
     ],
     "from": "Award and price records from your contracts, joined to a hand-kept list of GPO stakes, own labels and board ties held by legal."
@@ -1367,7 +1600,8 @@
     "fct_invoice_line",
     "dim_contract_price",
     "xref_item",
-    "dim_facility"
+    "dim_facility",
+    "dim_contract"
    ],
    "method": "Reconciliation rule",
    "seen": "the month the member's invoice file is loaded",
@@ -1395,7 +1629,7 @@
       "88",
       "$4,590",
       "$4,600",
-      "-$10"
+      "−$10"
      ],
      [
       "Member 0877",
@@ -1665,7 +1899,8 @@
     "fct_fee_trace",
     "fct_invoice_line",
     "dim_contract_price",
-    "dim_facility"
+    "dim_facility",
+    "fct_rebate_accrual"
    ],
    "method": "Reconciliation rule",
    "seen": "when the maker's program report posts",
@@ -1766,7 +2001,8 @@
     "fct_chargeback",
     "fct_shipment_service",
     "dim_contract_price",
-    "dim_facility"
+    "dim_facility",
+    "dim_contract"
    ],
    "method": "Ranking",
    "seen": "months before the renewal bid",
@@ -1801,7 +2037,7 @@
       "3.9%",
       "$0",
       "None",
-      "-$12,000"
+      "−$12,000"
      ]
     ],
     "from": "One account's last year of invoices, chargebacks, disputes and fill rate from the ERP, set against the rival's offer and the GPO roster's tiers."
@@ -1989,7 +2225,7 @@
       "14",
       "1.8",
       "$52",
-      "-$19 per order"
+      "−$19 per order"
      ],
      [
       "Member 2210",

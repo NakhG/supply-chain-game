@@ -132,3 +132,12 @@ p { margin: 0 0 12px; }
 .g-chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
 .g-chips a { text-decoration: none; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; }
 .g-joins { padding-left: 18px; } .g-joins li { margin: 8px 0; }
+
+.g-star { display: block; width: 100%; max-width: 520px; margin: 16px auto 4px; }
+.g-star .edge { stroke: var(--muted); stroke-width: 1.5; }
+.g-star rect.dim { fill: var(--panel, #fff); stroke: var(--muted); stroke-width: 1.5; }
+.g-star rect.fct { fill: color-mix(in srgb, var(--warm) 22%, var(--bg, #fff)); stroke: var(--warm); stroke-width: 1.5; }
+.g-star text { font-family: ui-monospace, Menlo, Consolas, monospace; fill: currentColor; }
+.g-star text.n { font-size: 10px; }
+.g-star text.k { font-size: 9.5px; fill: var(--muted); font-family: inherit; paint-order: stroke; stroke: var(--bg, #fff); stroke-width: 3px; }
+.g-waves li { margin-bottom: 12px; }
