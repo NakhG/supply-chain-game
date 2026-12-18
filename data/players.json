@@ -3,9 +3,9 @@
   {
    "id": "system",
    "name": "Health system",
-   "what": "A group of hospitals and surgery centers under one owner. It buys implants, supplies and services, mostly through contracts a GPO negotiates and products a distributor delivers, and its surgeons choose many of the costliest items by brand.",
+   "what": "Hospitals and surgery centers under one owner. It buys through GPO contracts and a distributor, and its surgeons pick many of the costliest items.",
    "example": "a nonprofit system of a dozen hospitals",
-   "goal": "Lower what you spend on supplies per case without hurting patient care, your surgeons' trust or the supplier relationships you depend on.",
+   "goal": "Spend less on supplies per case without hurting care or the relationships you depend on.",
    "plays": [
     {
      "id": "H1",
@@ -73,9 +73,9 @@
   {
    "id": "gpo",
    "name": "Group purchasing organization (GPO)",
-   "what": "A company that negotiates supply contracts on behalf of many member hospitals at once. Suppliers pay it administrative fees on what members buy, commonly 3% or less, and it returns part of those fees to members as share-backs. Federal law protects those fees only with written agreements and disclosure to members.",
+   "what": "Negotiates supply contracts for many hospitals at once. Suppliers pay it a fee on what members buy, usually 3% or less, and it shares some back.",
    "example": "national GPOs such as Vizient, Premier or HealthTrust",
-   "goal": "Grow the spend that flows through your contracts and the fees it earns, while members keep trusting that your contracts beat what they could get alone, and while you stay inside the law.",
+   "goal": "Grow the spend through your contracts while members still believe they beat going alone, and stay inside the law.",
    "plays": [
     {
      "id": "G1",
@@ -143,9 +143,9 @@
   {
    "id": "distributor",
    "name": "Distributor and logistics provider",
-   "what": "A company that buys products from manufacturers, stores them and delivers them to hospitals, often under a multi-year prime vendor agreement. Many also make their own private-label products, and some run a hospital's warehouse and internal delivery as a third-party logistics provider (3PL). It earns a markup on what it sells, fees for services, and payments from manufacturers.",
+   "what": "Buys from manufacturers and delivers to hospitals, often sells its own private-label products, and may run a hospital's warehouse. It earns markups, service fees and payments from manufacturers.",
    "example": "distributors such as Medline or Cardinal Health",
-   "goal": "Grow profitable volume and keep customers renewing, without service failures, billing surprises or quality problems that cost you the account.",
+   "goal": "Grow profitable volume and keep customers renewing, without service failures or billing surprises.",
    "plays": [
     {
      "id": "D1",
