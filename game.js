@@ -148,11 +148,12 @@ const JOINS = [
 
 const WAVES = [
   ["Price check", "Did we pay the contract price?", ["fct_invoice_line", "dim_contract_price", "dim_contract", "xref_item", "dim_item", "dim_facility", "dim_supplier", "fct_po_line"]],
-  ["Credits and fees", "Did everyone get the money they were owed?", ["fct_credit_memo", "fct_rebate_accrual", "fct_fee_trace", "fct_member_roster_event", "fct_chargeback"]],
+  ["Credits, fees and savings", "Did everyone get the money they were owed, and did the savings we signed for show up?", ["fct_credit_memo", "fct_rebate_accrual", "fct_savings_initiative", "fct_fee_trace", "fct_member_roster_event", "fct_chargeback"]],
   ["Shipping and recalls", "Did what we ordered arrive, and is any of it recalled?", ["fct_receipt", "fct_shipment_service", "fct_inventory", "fct_recall"]],
   ["Cases and cost", "What did each surgery use, and what does serving each customer cost?", ["fct_case_supply", "dim_surgeon", "dim_procedure", "fct_case_cost", "fct_cost_to_serve"]],
 ];
 const METRICS = [
+  ["Savings realized", "savings measured on invoices against each initiative's baseline, over the savings expected when it was approved; the gap splits into price drift, off-contract buying and volume change", "fct_savings_initiative, fct_invoice_line, dim_contract_price"],
   ["Price variance", "invoice price minus the contract price in force on the order date, times quantity, by supplier", "fct_invoice_line, dim_contract_price, xref_item"],
   ["On-contract spend", "share of spend on items with an active contract price for that site on that day", "fct_invoice_line, dim_contract_price, dim_facility"],
   ["Unclaimed credits", "rebates earned at the tier reached minus rebates paid, plus device credits due minus credits posted", "fct_rebate_accrual, fct_credit_memo, fct_case_supply"],

@@ -368,6 +368,27 @@
    ]
   },
   {
+   "id": "fct_savings_initiative",
+   "name": "Savings initiative",
+   "kind": "fct",
+   "grain": "savings initiative × month",
+   "source": "The value analysis and sourcing pipeline: each approved initiative with its baseline price and volume, expected savings and start date. Realized savings are recomputed each month from invoice lines against that baseline.",
+   "players": [
+    "system",
+    "gpo"
+   ],
+   "key": [
+    "initiative_id",
+    "month"
+   ],
+   "joins": [
+    "contract_id",
+    "item_id",
+    "facility_id",
+    "supplier_id"
+   ]
+  },
+  {
    "id": "fct_fee_trace",
    "name": "Fee and sales trace",
    "kind": "fct",
@@ -439,7 +460,8 @@
     "dim_contract_price",
     "dim_surgeon",
     "dim_procedure",
-    "fct_case_cost"
+    "fct_case_cost",
+    "fct_savings_initiative"
    ],
    "method": "Variance against peers",
    "seen": "the week the invoice arrives; the surgeon view 30 to 60 days after discharge",
@@ -641,7 +663,8 @@
     "fct_invoice_line",
     "dim_supplier",
     "fct_po_line",
-    "dim_contract"
+    "dim_contract",
+    "fct_savings_initiative"
    ],
    "method": "Trend projection",
    "seen": "months before the end date or notice window",
@@ -948,7 +971,8 @@
     "dim_item",
     "dim_procedure",
     "dim_surgeon",
-    "fct_inventory"
+    "fct_inventory",
+    "fct_savings_initiative"
    ],
    "method": "Ranking",
    "seen": "within days, as cases are logged",
@@ -1452,7 +1476,8 @@
     "dim_contract_price",
     "xref_item",
     "dim_facility",
-    "dim_item"
+    "dim_item",
+    "fct_savings_initiative"
    ],
    "method": "Variance against peers",
    "seen": "as members load invoices each month",
