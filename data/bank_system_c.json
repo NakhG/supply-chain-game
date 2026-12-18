@@ -315,5 +315,40 @@
    }
   ],
   "flip": "If a second maker's stapler already works for the procedure, claiming the full $120,000 is the better move and the hint loses its force."
+ },
+ {
+  "id": "system-H6-c17",
+  "role": "system",
+  "play": "H6",
+  "title": "The savings that never showed up",
+  "situation": "Last spring your value analysis committee moved all three of your hospitals to a cheaper surgical stapler, worth $600,000 a year, and finance put that in the budget. Nine months in, invoices show $210,000 saved against $450,000 expected. At one hospital the item master never got the contract price for two of the new staplers, so they are ordered and invoiced above contract. At another, surgeons' preference cards still list the old staplers. Surgical volume is down 8%.",
+  "options": [
+   {
+    "text": "Report the $600,000 as on track; habits will catch up.",
+    "margin": -1,
+    "trust": 0,
+    "why": "Nothing changes on the item master or the cards. Finance finds the gap at year end, when supply spending runs over budget, and discounts the next savings you report."
+   },
+   {
+    "text": "Trace the gap on the invoices, fix the causes, and report realized savings monthly.",
+    "margin": 2,
+    "trust": 0,
+    "why": "About $36,000 of the shortfall is the volume drop, savings that were never there to collect. The rest is the missing contract price and the old cards, and both take weeks to fix. The overbilled lines can be claimed under the contract, and finance hears the real number from you first."
+   },
+   {
+    "text": "Block the old staplers in the item master at all three hospitals, starting tomorrow morning.",
+    "margin": 1,
+    "trust": -1,
+    "why": "The old staplers stop shipping. Surgeons find out when a case cart arrives without theirs, and the missing contract price keeps overcharging you on the new ones."
+   },
+   {
+    "text": "Cut the target to what the invoices show and move on.",
+    "margin": 0,
+    "trust": 1,
+    "why": "The report is honest. The missing price and the old cards keep costing you more than $20,000 a month."
+   }
+  ],
+  "kind": "easy",
+  "miss": "Savings are usually counted when a conversion or contract is approved, not when invoices show the new price. Consulting firms that advise health systems describe this as the gap between identified and realized savings."
  }
 ]
